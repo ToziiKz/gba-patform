@@ -1,0 +1,48 @@
+# ⚡ GBA PLATFORM - SYSTEM CONTEXT
+
+## 1. PROJECT IDENTITY
+- **Name:** Groupement Bruche Ackerland (GBA).
+- **Type:** Plateforme Club Élite (Vitrine + E-commerce + Intranet).
+- **Vibe:** "Monumental", "Cyber-Sport", "Dark Mode" (Public), "Paper/Light" (Admin).
+- **Colors:**
+  - Public: `#020202` (Fond), `#0065BD` (Bleu GBA/Néon), White.
+  - Admin: `#f7f5ef` (Fond Papier), Slate-900 (Texte).
+- **Fonts:** `Teko` (Titres Upper), `Inter` (Corps), `Cinzel` (Narratif/Luxe).
+
+## 2. TECH STACK (STRICT)
+- **Framework:** Next.js 16 (App Router).
+- **Language:** TypeScript.
+- **Styling:** Tailwind CSS v4.
+- **Animations:** Framer Motion (Indispensable).
+- **Backend:** Supabase (Auth & DB).
+- **Icons:** Lucide React.
+
+## 3. FILE STRUCTURE & ARCHITECTURE
+- `app/page.tsx` -> **HOME** (Public). Dark Mode. Hero Parallax, Marquee, News 3D.
+- `app/boutique/page.tsx` -> **SHOP** (Public). Dark Mode. Grid Produits, Capsules.
+- `app/login/page.tsx` -> **GATE** (Auth). Dark Mode. Transition vers l'intranet.
+- `app/dashboard/` -> **INTRANET** (Privé). Light Mode.
+  - `effectif/page.tsx`: Gestion joueurs, cartes interactives.
+- `utils/supabase.ts` -> Client Supabase.
+
+## 4. DATABASE SCHEMA (Supabase)
+- **joueurs:** `id`, `nom`, `prenom`, `poste`, `numero`, `team_id`.
+- **equipes:** `id`, `nom`.
+- **matchs:** `id`, `date`, `adversaire`, `score`.
+- **news:** `id`, `titre`, `image_url`.
+
+## 5. CODING RULES (NON-NEGOTIABLE)
+1.  **SURGICAL MODE 🔪:** Ne jamais réécrire un fichier entier. Donner UNIQUEMENT le bloc modifié avec des repères clairs.
+2.  **REVERSIBILITY:** Ne jamais supprimer une feature sans commenter d'abord.
+3.  **UI INTEGRITY:**
+    - Le site PUBLIC doit rester `#020202`.
+    - L'INTRANET doit rester `#f7f5ef`.
+4.  **DATA:** Pas de JSON en dur pour les données dynamiques (Matchs, Joueurs). Utiliser Supabase ou API.
+
+## 6. CURRENT STATUS (Updated: 2026-01-06)
+- [x] Home Page (Elite Design).
+- [x] Boutique (Vitrine).
+- [x] Login Page (UI Only, Logic connected to Supabase).
+- [x] Dashboard Effectif (UI Card Player).
+- [ ] Scraping FFF (Script JS existant mais pas encore intégré en API Route).
+- [ ] Filtrage Effectif par Coach (Logique `team_id` à implémenter).
