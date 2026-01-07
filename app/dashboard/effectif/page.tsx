@@ -3,7 +3,9 @@
 import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { supabase } from '@/utils/supabase'
+import { useRouter } from 'next/navigation'
+// MODIFICATION 1 : On utilise le bon client navigateur
+import { createClient } from '@/utils/supabase/client'
 import {
   ArrowLeft,
   Shield,
@@ -11,7 +13,8 @@ import {
   User,
   Users,
   Lock,
-  Eye
+  Eye,
+  LogOut
 } from 'lucide-react'
 import { Teko, Inter, Cinzel } from 'next/font/google'
 import { motion, useMotionTemplate, useMotionValue } from 'framer-motion'
@@ -20,13 +23,12 @@ const teko = Teko({ subsets: ['latin'], weight: ['400', '500', '600', '700'] })
 const inter = Inter({ subsets: ['latin'] })
 const cinzel = Cinzel({ subsets: ['latin'], weight: ['400', '600', '700'] })
 
-// --- COMPOSANT CARTE JOUEUR ---
+// --- COMPOSANT CARTE JOUEUR (Inchangé) ---
 function PlayerCard({ joueur }: { joueur: any }) {
   const mouseX = useMotionValue(0)
   const mouseY = useMotionValue(0)
 
   const teamLabel = joueur.equipes?.nom || joueur.equipes?.short_name || ''
-  // J'ai aussi corrigé ici : on ne cherche plus 'categorie' dans equipes car ça n'existe pas
   const categoryLabel = joueur['sous-categorie'] || ''
 
   function handleMouseMove({ currentTarget, clientX, clientY }: any) {
@@ -93,11 +95,11 @@ function PlayerCard({ joueur }: { joueur: any }) {
             {joueur.numero || '--'}
           </div>
           <div className="relative z-10 w-20 h-20 bg-gradient-to-b from-white to-slate-100 rounded-full flex items-center justify-center border border-slate-200 shadow-xl group-hover:scale-110 transition-transform duration-500 overflow-hidden">
-             {joueur.photo_url ? (
-                 <Image src={joueur.photo_url} alt={joueur.nom} fill className="object-cover" />
-             ) : (
-                 <User size={36} className="text-slate-500" />
-             )}
+              {joueur.photo_url ? (
+                  <Image src={joueur.photo_url} alt={joueur.nom} fill className="object-cover" />
+              ) : (
+                  <User size={36} className="text-slate-500" />
+              )}
           </div>
         </div>
 
@@ -122,19 +124,32 @@ function PlayerCard({ joueur }: { joueur: any }) {
 
 // --- PAGE PRINCIPALE ---
 export default function EffectifPage() {
+  const router = useRouter()
+  // MODIFICATION 2 : Initialisation du client local
+  const supabase = createClient()
+
   const [joueurs, setJoueurs] = useState<any[]>([])
   const [loading, setLoading] = useState(true)
   const [teamInfo, setTeamInfo] = useState<any>(null)
   const [isLocked, setIsLocked] = useState(false)
   const [isAdminMode, setIsAdminMode] = useState(false)
+  const [userEmail, setUserEmail] = useState<string>('')
 
   useEffect(() => {
     async function getMySquad() {
       try {
         setLoading(true)
         
+        // Ce client local (supabase) sait lire les cookies, donc il trouvera l'user
         const { data: { user } } = await supabase.auth.getUser()
-        if (!user) return
+        
+        if (!user) {
+            // Pas de redirect violent pour éviter la boucle infinie
+            setLoading(false)
+            return
+        }
+        
+        setUserEmail(user.email || '')
 
         const { data: profile, error: profileError } = await supabase
           .from('profiles')
@@ -143,7 +158,7 @@ export default function EffectifPage() {
           .single()
 
         if (profileError || !profile) {
-          console.error("Impossible de récupérer le profil:", profileError)
+          console.error("Problème profil:", profileError)
           return
         }
 
@@ -155,12 +170,9 @@ export default function EffectifPage() {
 
         if (profile.role === 'admin') {
             setIsAdminMode(true)
-            console.log("Mode Admin : Chargement global")
-
-            // --- CORRECTION ICI : On a retiré 'categorie' de la liste des colonnes demandées ---
             const { data: allPlayers, error: adminError } = await supabase
                 .from('joueurs')
-                .select('*, equipes(nom, short_name)') // <--- C'est ici que ça plantait
+                .select('*, equipes(nom, short_name)')
                 .order('equipe_id', { ascending: true })
                 .order('nom', { ascending: true })
 
@@ -173,10 +185,9 @@ export default function EffectifPage() {
             const myTeamId = profile.equipe_id
             
             if (myTeamId) {
-                // --- CORRECTION ICI AUSSI ---
                 const { data: myPlayers, error: playersError } = await supabase
                     .from('joueurs')
-                    .select('*, equipes(nom, short_name)') // On demande uniquement ce qui existe
+                    .select('*, equipes(nom, short_name)')
                     .eq('equipe_id', myTeamId)
                     .order('nom', { ascending: true })
 
@@ -205,11 +216,14 @@ export default function EffectifPage() {
     getMySquad()
   }, [])
 
+  // MODIFICATION 3 : La déconnexion fonctionne maintenant car elle utilise le bon client
+  const handleSignOut = async () => {
+    await supabase.auth.signOut()
+    router.refresh() // Rafraîchit le routeur pour que le Middleware voie que le cookie est parti
+    router.push('/')
+  }
 
-  const modules = [
-    { title: 'Effectif', description: 'Fiches, postes, numeros et disponibilites.', icon: Users, accent: 'text-[#0065BD]', href: '/dashboard/effectif', status: 'Actif' },
-  ]
-
+  // --- RENDU BLOCAGE (Si compte non validé) ---
   if (isLocked) {
     return (
       <main className={`min-h-screen flex items-center justify-center bg-[#0a0a0a] text-white ${inter.className}`}>
@@ -226,13 +240,16 @@ export default function EffectifPage() {
                 <div className="text-[10px] uppercase tracking-[0.3em] text-amber-500/60 font-bold border-t border-white/5 pt-6">
                     Groupement Bruche Ackerland
                 </div>
-                <Link href="/" className="text-xs text-slate-600 hover:text-white transition-colors">Retour à l'accueil</Link>
+                <button onClick={handleSignOut} className="text-xs text-red-400 hover:text-red-300 transition-colors mt-2">
+                    Se déconnecter
+                </button>
             </div>
         </div>
       </main>
     )
   }
 
+  // --- RENDU PRINCIPAL ---
   return (
     <main className={`min-h-screen relative overflow-hidden bg-[#f7f5ef] text-slate-900 ${inter.className} selection:bg-[#0065BD] selection:text-white`}>
       <div className="absolute inset-0 pointer-events-none">
@@ -265,14 +282,34 @@ export default function EffectifPage() {
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
-            <div className="flex items-center gap-2 px-4 py-2 bg-white/80 rounded-full border border-slate-200 text-xs uppercase tracking-[0.3em] text-slate-500">
-              <Shield size={14} className="text-[#0065BD]" /> GBA official
-            </div>
-            <div className="flex items-center gap-2 px-4 py-2 bg-white/80 rounded-full border border-slate-200 text-xs uppercase tracking-[0.3em] text-slate-500">
-              <TrendingUp size={14} className="text-emerald-600" /> Saison 2025-2026
+          {/* --- BLOC INFO USER & DÉCONNEXION --- */}
+          <div className="flex flex-col items-end gap-3">
+            <div className="flex items-center gap-3 px-5 py-3 bg-white/80 rounded-2xl border border-slate-200 shadow-sm backdrop-blur-sm">
+                <div className="flex flex-col text-right">
+                    <span className="text-[9px] uppercase tracking-widest text-slate-400 font-bold mb-0.5">
+                        Connecté en tant que
+                    </span>
+                    <span className="text-xs font-bold text-[#0065BD]">
+                        {userEmail || 'Chargement...'}
+                    </span>
+                    {teamInfo && (
+                        <span className="text-[10px] uppercase tracking-wider text-slate-500 mt-0.5 border-t border-slate-200 pt-0.5">
+                             {isAdminMode ? 'Super Admin' : `Staff : ${teamInfo.nom}`}
+                        </span>
+                    )}
+                </div>
+                <div className="w-px h-8 bg-slate-200 mx-1"></div>
+                <button 
+                    onClick={handleSignOut}
+                    className="group flex flex-col items-center justify-center text-red-500 hover:text-red-600 transition-colors"
+                    title="Se déconnecter"
+                >
+                    <LogOut size={18} className="group-hover:scale-110 transition-transform"/>
+                    <span className="text-[8px] uppercase font-bold tracking-widest mt-1 opacity-60 group-hover:opacity-100">Sortir</span>
+                </button>
             </div>
           </div>
+
         </header>
 
         <section className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

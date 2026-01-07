@@ -1,10 +1,12 @@
 'use client'
 
+import { useEffect, useState } from 'react'
 import Link from 'next/link'
-import { useRouter } from 'next/navigation' // Nécessaire pour la redirection
+import { useRouter } from 'next/navigation'
 import { Teko, Inter } from 'next/font/google'
-import { Users, Shield, Calendar, Trophy, Settings, Activity, ArrowRight, LogOut } from 'lucide-react'
-import { createClient } from '@/utils/supabase/client' // Le client qui gère les cookies
+import { Users, Shield, Calendar, Trophy, Settings, Activity, ArrowRight, LogOut, UserCheck } from 'lucide-react'
+// MODIFICATION : Import du client
+import { createClient } from '@/utils/supabase/client'
 
 const teko = Teko({ subsets: ['latin'], weight: ['400', '600'] })
 const inter = Inter({ subsets: ['latin'] })
@@ -12,12 +14,25 @@ const inter = Inter({ subsets: ['latin'] })
 export default function AdminDashboard() {
   const router = useRouter()
   const supabase = createClient()
+  
+  // État pour stocker l'email de l'utilisateur connecté
+  const [userEmail, setUserEmail] = useState<string>('Chargement...')
 
-  // Fonction de déconnexion propre
+  useEffect(() => {
+    const getUser = async () => {
+      const { data: { user } } = await supabase.auth.getUser()
+      if (user) {
+        setUserEmail(user.email || 'Utilisateur')
+      }
+    }
+    getUser()
+  }, [])
+
+  // Fonction de Déconnexion
   const handleSignOut = async () => {
     await supabase.auth.signOut()
-    router.refresh() // Rafraîchit pour que le middleware intercepte la perte de cookie
-    router.push('/') // Retour à l'accueil (ou /login)
+    router.refresh()
+    router.push('/') // Retour accueil
   }
   
   const modules = [
@@ -26,7 +41,7 @@ export default function AdminDashboard() {
       desc: "Gestion du mercato, catégories et fiches joueurs.",
       href: "/admin/joueurs",
       icon: Users,
-      color: "text-[#0065BD]", // Bleu club
+      color: "text-[#0065BD]",
       bg: "group-hover:bg-[#0065BD]/10",
       border: "group-hover:border-[#0065BD]/50"
     },
@@ -81,7 +96,7 @@ export default function AdminDashboard() {
     <main className={`min-h-screen bg-[#050505] text-white ${inter.className} p-6 md:p-12`}>
       <div className="max-w-7xl mx-auto">
         
-        {/* Header */}
+        {/* Header avec Bouton Déconnexion */}
         <div className="mb-12 flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
            <div>
                <div className="text-[#0065BD] text-xs font-bold uppercase tracking-[0.3em] mb-2">Back-Office</div>
@@ -93,10 +108,10 @@ export default function AdminDashboard() {
                </p>
            </div>
            
-           {/* Bouton de Déconnexion */}
+           {/* Bouton LOGOUT */}
            <button 
              onClick={handleSignOut}
-             className="group flex items-center gap-3 px-6 py-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-500 hover:bg-red-500 hover:text-white transition-all duration-300"
+             className="flex items-center gap-3 px-6 py-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-500 hover:bg-red-500 hover:text-white transition-all duration-300"
            >
              <span className="text-xs font-bold uppercase tracking-widest">Déconnexion</span>
              <LogOut size={16} />
@@ -107,20 +122,15 @@ export default function AdminDashboard() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {modules.map((mod, index) => (
                 <Link key={index} href={mod.href} className={`group relative bg-white/5 border border-white/10 rounded-2xl p-8 transition-all duration-300 hover:-translate-y-1 ${mod.border}`}>
-                    
-                    {/* Icone avec fond lumineux au survol */}
                     <div className={`w-14 h-14 rounded-xl bg-black/50 flex items-center justify-center mb-6 transition-colors ${mod.bg}`}>
                         <mod.icon size={28} className={mod.color} />
                     </div>
-
                     <div className="flex justify-between items-start">
                         <div>
                             <h3 className={`${teko.className} text-3xl uppercase text-white mb-2`}>{mod.title}</h3>
                             <p className="text-sm text-slate-400 leading-relaxed">{mod.desc}</p>
                         </div>
                     </div>
-
-                    {/* Petite flèche en bas à droite */}
                     <div className="absolute bottom-6 right-6 opacity-0 group-hover:opacity-100 transition-opacity transform translate-x-2 group-hover:translate-x-0">
                         <ArrowRight size={20} className={mod.color} />
                     </div>
@@ -128,7 +138,7 @@ export default function AdminDashboard() {
             ))}
         </div>
 
-        {/* Footer Stats Rapid */}
+        {/* Footer Stats avec EMAIL CONNECTÉ */}
         <div className="mt-12 border-t border-white/10 pt-8 grid grid-cols-2 md:grid-cols-4 gap-8">
             <div>
                 <div className="text-slate-500 text-[10px] uppercase tracking-widest mb-1">Status Système</div>
@@ -137,8 +147,11 @@ export default function AdminDashboard() {
                 </div>
             </div>
             <div>
-                <div className="text-slate-500 text-[10px] uppercase tracking-widest mb-1">Dernière connexion</div>
-                <div className="text-white font-bold text-sm">Session Sécurisée</div>
+                <div className="text-slate-500 text-[10px] uppercase tracking-widest mb-1">Session Active</div>
+                <div className="text-white font-bold text-sm flex items-center gap-2">
+                    <UserCheck size={14} className="text-[#0065BD]"/>
+                    {userEmail}
+                </div>
             </div>
         </div>
 
