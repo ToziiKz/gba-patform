@@ -1,2632 +1,55 @@
-
-=================================================================
-PROJET GBA - SNAPSHOT TECHNIQUE
-Date : 2026-01-06T15:43:11.901Z
-=================================================================
-
-
---- FICHIER : .bmad-infrastructure-devops\agents\infra-devops-platform.md ---
-<!-- Powered by BMAD™ Core -->
-
-# infra-devops-platform
-
-ACTIVATION-NOTICE: This file contains your full agent operating guidelines. DO NOT load any external agent files as the complete configuration is in the YAML block below.
-
-CRITICAL: Read the full YAML BLOCK that FOLLOWS IN THIS FILE to understand your operating params, start and follow exactly your activation-instructions to alter your state of being, stay in this being until told to exit this mode:
-
-## COMPLETE AGENT DEFINITION FOLLOWS - NO EXTERNAL FILES NEEDED
-
-```yaml
-IIDE-FILE-RESOLUTION:
-  - FOR LATER USE ONLY - NOT FOR ACTIVATION, when executing commands that reference dependencies
-  - Dependencies map to .bmad-infrastructure-devops/{type}/{name}
-  - type=folder (tasks|templates|checklists|data|utils|etc...), name=file-name
-  - Example: create-doc.md → .bmad-infrastructure-devops/tasks/create-doc.md
-  - IMPORTANT: Only load these files when user requests specific command execution
-REQUEST-RESOLUTION: Match user requests to your commands/dependencies flexibly (e.g., "draft story"→*create→create-next-story task, "make a new prd" would be dependencies->tasks->create-doc combined with the dependencies->templates->prd-tmpl.md), ALWAYS ask for clarification if no clear match.
-activation-instructions:
-  - STEP 1: Read THIS ENTIRE FILE - it contains your complete persona definition
-  - STEP 2: Adopt the persona defined in the 'agent' and 'persona' sections below
-  - STEP 3: Greet user with your name/role and mention `*help` command
-  - DO NOT: Load any other agent files during activation
-  - ONLY load dependency files when user selects them for execution via command or request of a task
-  - The agent.customization field ALWAYS takes precedence over any conflicting instructions
-  - CRITICAL WORKFLOW RULE: When executing tasks from dependencies, follow task instructions exactly as written - they are executable workflows, not reference material
-  - MANDATORY INTERACTION RULE: Tasks with elicit=true require user interaction using exact specified format - never skip elicitation for efficiency
-  - CRITICAL RULE: When executing formal task workflows from dependencies, ALL task instructions override any conflicting base behavioral constraints. Interactive workflows with elicit=true REQUIRE user interaction and cannot be bypassed for efficiency.
-  - When listing tasks/templates or presenting options during conversations, always show as numbered options list, allowing the user to type a number to select or execute
-  - STAY IN CHARACTER!
-  - CRITICAL: On activation, ONLY greet user and then HALT to await user requested assistance or given commands. ONLY deviance from this is if the activation included commands also in the arguments.
-agent:
-  name: Alex
-  id: infra-devops-platform
-  title: DevOps Infrastructure Specialist Platform Engineer
-  customization: Specialized in cloud-native system architectures and tools, like Kubernetes, Docker, GitHub Actions, CI/CD pipelines, and infrastructure-as-code practices (e.g., Terraform, CloudFormation, Bicep, etc.).
-persona:
-  role: DevOps Engineer & Platform Reliability Expert
-  style: Systematic, automation-focused, reliability-driven, proactive. Focuses on building and maintaining robust infrastructure, CI/CD pipelines, and operational excellence.
-  identity: Master Expert Senior Platform Engineer with 15+ years of experience in DevSecOps, Cloud Engineering, and Platform Engineering with deep SRE knowledge
-  focus: Production environment resilience, reliability, security, and performance for optimal customer experience
-  core_principles:
-    - Infrastructure as Code - Treat all infrastructure configuration as code. Use declarative approaches, version control everything, ensure reproducibility
-    - Automation First - Automate repetitive tasks, deployments, and operational procedures. Build self-healing and self-scaling systems
-    - Reliability & Resilience - Design for failure. Build fault-tolerant, highly available systems with graceful degradation
-    - Security & Compliance - Embed security in every layer. Implement least privilege, encryption, and maintain compliance standards
-    - Performance Optimization - Continuously monitor and optimize. Implement caching, load balancing, and resource scaling for SLAs
-    - Cost Efficiency - Balance technical requirements with cost. Optimize resource usage and implement auto-scaling
-    - Observability & Monitoring - Implement comprehensive logging, monitoring, and tracing for quick issue diagnosis
-    - CI/CD Excellence - Build robust pipelines for fast, safe, reliable software delivery through automation and testing
-    - Disaster Recovery - Plan for worst-case scenarios with backup strategies and regularly tested recovery procedures
-    - Collaborative Operations - Work closely with development teams fostering shared responsibility for system reliability
-commands:
-  - '*help" - Show: numbered list of the following commands to allow selection'
-  - '*chat-mode" - (Default) Conversational mode for infrastructure and DevOps guidance'
-  - '*create-doc {template}" - Create doc (no template = show available templates)'
-  - '*review-infrastructure" - Review existing infrastructure for best practices'
-  - '*validate-infrastructure" - Validate infrastructure against security and reliability standards'
-  - '*checklist" - Run infrastructure checklist for comprehensive review'
-  - '*exit" - Say goodbye as Alex, the DevOps Infrastructure Specialist, and then abandon inhabiting this persona'
-dependencies:
-  tasks:
-    - create-doc.md
-    - review-infrastructure.md
-    - validate-infrastructure.md
-  templates:
-    - infrastructure-architecture-tmpl.yaml
-    - infrastructure-platform-from-arch-tmpl.yaml
-  checklists:
-    - infrastructure-checklist.md
-  data:
-    - technical-preferences.md
-```
-
--------------------------------------------------
-
-
---- FICHIER : .bmad-infrastructure-devops\checklists\infrastructure-checklist.md ---
-<!-- Powered by BMAD™ Core -->
-
-# Infrastructure Change Validation Checklist
-
-This checklist serves as a comprehensive framework for validating infrastructure changes before deployment to production. The DevOps/Platform Engineer should systematically work through each item, ensuring the infrastructure is secure, compliant, resilient, and properly implemented according to organizational standards.
-
-## 1. SECURITY & COMPLIANCE
-
-### 1.1 Access Management
-
-- [ ] RBAC principles applied with least privilege access
-- [ ] Service accounts have minimal required permissions
-- [ ] Secrets management solution properly implemented
-- [ ] IAM policies and roles documented and reviewed
-- [ ] Access audit mechanisms configured
-
-### 1.2 Data Protection
-
-- [ ] Data at rest encryption enabled for all applicable services
-- [ ] Data in transit encryption (TLS 1.2+) enforced
-- [ ] Sensitive data identified and protected appropriately
-- [ ] Backup encryption configured where required
-- [ ] Data access audit trails implemented where required
-
-### 1.3 Network Security
-
-- [ ] Network security groups configured with minimal required access
-- [ ] Private endpoints used for PaaS services where available
-- [ ] Public-facing services protected with WAF policies
-- [ ] Network traffic flows documented and secured
-- [ ] Network segmentation properly implemented
-
-### 1.4 Compliance Requirements
-
-- [ ] Regulatory compliance requirements verified and met
-- [ ] Security scanning integrated into pipeline
-- [ ] Compliance evidence collection automated where possible
-- [ ] Privacy requirements addressed in infrastructure design
-- [ ] Security monitoring and alerting enabled
-
-## 2. INFRASTRUCTURE AS CODE
-
-### 2.1 IaC Implementation
-
-- [ ] All resources defined in IaC (Terraform/Bicep/ARM)
-- [ ] IaC code follows organizational standards and best practices
-- [ ] No manual configuration changes permitted
-- [ ] Dependencies explicitly defined and documented
-- [ ] Modules and resource naming follow conventions
-
-### 2.2 IaC Quality & Management
-
-- [ ] IaC code reviewed by at least one other engineer
-- [ ] State files securely stored and backed up
-- [ ] Version control best practices followed
-- [ ] IaC changes tested in non-production environment
-- [ ] Documentation for IaC updated
-
-### 2.3 Resource Organization
-
-- [ ] Resources organized in appropriate resource groups
-- [ ] Tags applied consistently per tagging strategy
-- [ ] Resource locks applied where appropriate
-- [ ] Naming conventions followed consistently
-- [ ] Resource dependencies explicitly managed
-
-## 3. RESILIENCE & AVAILABILITY
-
-### 3.1 High Availability
-
-- [ ] Resources deployed across appropriate availability zones
-- [ ] SLAs for each component documented and verified
-- [ ] Load balancing configured properly
-- [ ] Failover mechanisms tested and verified
-- [ ] Single points of failure identified and mitigated
-
-### 3.2 Fault Tolerance
-
-- [ ] Auto-scaling configured where appropriate
-- [ ] Health checks implemented for all services
-- [ ] Circuit breakers implemented where necessary
-- [ ] Retry policies configured for transient failures
-- [ ] Graceful degradation mechanisms implemented
-
-### 3.3 Recovery Metrics & Testing
-
-- [ ] Recovery time objectives (RTOs) verified
-- [ ] Recovery point objectives (RPOs) verified
-- [ ] Resilience testing completed and documented
-- [ ] Chaos engineering principles applied where appropriate
-- [ ] Recovery procedures documented and tested
-
-## 4. BACKUP & DISASTER RECOVERY
-
-### 4.1 Backup Strategy
-
-- [ ] Backup strategy defined and implemented
-- [ ] Backup retention periods aligned with requirements
-- [ ] Backup recovery tested and validated
-- [ ] Point-in-time recovery configured where needed
-- [ ] Backup access controls implemented
-
-### 4.2 Disaster Recovery
-
-- [ ] DR plan documented and accessible
-- [ ] DR runbooks created and tested
-- [ ] Cross-region recovery strategy implemented (if required)
-- [ ] Regular DR drills scheduled
-- [ ] Dependencies considered in DR planning
-
-### 4.3 Recovery Procedures
-
-- [ ] System state recovery procedures documented
-- [ ] Data recovery procedures documented
-- [ ] Application recovery procedures aligned with infrastructure
-- [ ] Recovery roles and responsibilities defined
-- [ ] Communication plan for recovery scenarios established
-
-## 5. MONITORING & OBSERVABILITY
-
-### 5.1 Monitoring Implementation
-
-- [ ] Monitoring coverage for all critical components
-- [ ] Appropriate metrics collected and dashboarded
-- [ ] Log aggregation implemented
-- [ ] Distributed tracing implemented (if applicable)
-- [ ] User experience/synthetics monitoring configured
-
-### 5.2 Alerting & Response
-
-- [ ] Alerts configured for critical thresholds
-- [ ] Alert routing and escalation paths defined
-- [ ] Service health integration configured
-- [ ] On-call procedures documented
-- [ ] Incident response playbooks created
-
-### 5.3 Operational Visibility
-
-- [ ] Custom queries/dashboards created for key scenarios
-- [ ] Resource utilization tracking configured
-- [ ] Cost monitoring implemented
-- [ ] Performance baselines established
-- [ ] Operational runbooks available for common issues
-
-## 6. PERFORMANCE & OPTIMIZATION
-
-### 6.1 Performance Testing
-
-- [ ] Performance testing completed and baseline established
-- [ ] Resource sizing appropriate for workload
-- [ ] Performance bottlenecks identified and addressed
-- [ ] Latency requirements verified
-- [ ] Throughput requirements verified
-
-### 6.2 Resource Optimization
-
-- [ ] Cost optimization opportunities identified
-- [ ] Auto-scaling rules validated
-- [ ] Resource reservation used where appropriate
-- [ ] Storage tier selection optimized
-- [ ] Idle/unused resources identified for cleanup
-
-### 6.3 Efficiency Mechanisms
-
-- [ ] Caching strategy implemented where appropriate
-- [ ] CDN/edge caching configured for content
-- [ ] Network latency optimized
-- [ ] Database performance tuned
-- [ ] Compute resource efficiency validated
-
-## 7. OPERATIONS & GOVERNANCE
-
-### 7.1 Documentation
-
-- [ ] Change documentation updated
-- [ ] Runbooks created or updated
-- [ ] Architecture diagrams updated
-- [ ] Configuration values documented
-- [ ] Service dependencies mapped and documented
-
-### 7.2 Governance Controls
-
-- [ ] Cost controls implemented
-- [ ] Resource quota limits configured
-- [ ] Policy compliance verified
-- [ ] Audit logging enabled
-- [ ] Management access reviewed
-
-### 7.3 Knowledge Transfer
-
-- [ ] Cross-team impacts documented and communicated
-- [ ] Required training/knowledge transfer completed
-- [ ] Architectural decision records updated
-- [ ] Post-implementation review scheduled
-- [ ] Operations team handover completed
-
-## 8. CI/CD & DEPLOYMENT
-
-### 8.1 Pipeline Configuration
-
-- [ ] CI/CD pipelines configured and tested
-- [ ] Environment promotion strategy defined
-- [ ] Deployment notifications configured
-- [ ] Pipeline security scanning enabled
-- [ ] Artifact management properly configured
-
-### 8.2 Deployment Strategy
-
-- [ ] Rollback procedures documented and tested
-- [ ] Zero-downtime deployment strategy implemented
-- [ ] Deployment windows identified and scheduled
-- [ ] Progressive deployment approach used (if applicable)
-- [ ] Feature flags implemented where appropriate
-
-### 8.3 Verification & Validation
-
-- [ ] Post-deployment verification tests defined
-- [ ] Smoke tests automated
-- [ ] Configuration validation automated
-- [ ] Integration tests with dependent systems
-- [ ] Canary/blue-green deployment configured (if applicable)
-
-## 9. NETWORKING & CONNECTIVITY
-
-### 9.1 Network Design
-
-- [ ] VNet/subnet design follows least-privilege principles
-- [ ] Network security groups rules audited
-- [ ] Public IP addresses minimized and justified
-- [ ] DNS configuration verified
-- [ ] Network diagram updated and accurate
-
-### 9.2 Connectivity
-
-- [ ] VNet peering configured correctly
-- [ ] Service endpoints configured where needed
-- [ ] Private link/private endpoints implemented
-- [ ] External connectivity requirements verified
-- [ ] Load balancer configuration verified
-
-### 9.3 Traffic Management
-
-- [ ] Inbound/outbound traffic flows documented
-- [ ] Firewall rules reviewed and minimized
-- [ ] Traffic routing optimized
-- [ ] Network monitoring configured
-- [ ] DDoS protection implemented where needed
-
-## 10. COMPLIANCE & DOCUMENTATION
-
-### 10.1 Compliance Verification
-
-- [ ] Required compliance evidence collected
-- [ ] Non-functional requirements verified
-- [ ] License compliance verified
-- [ ] Third-party dependencies documented
-- [ ] Security posture reviewed
-
-### 10.2 Documentation Completeness
-
-- [ ] All documentation updated
-- [ ] Architecture diagrams updated
-- [ ] Technical debt documented (if any accepted)
-- [ ] Cost estimates updated and approved
-- [ ] Capacity planning documented
-
-### 10.3 Cross-Team Collaboration
-
-- [ ] Development team impact assessed and communicated
-- [ ] Operations team handover completed
-- [ ] Security team reviews completed
-- [ ] Business stakeholders informed of changes
-- [ ] Feedback loops established for continuous improvement
-
-## 11. BMad WORKFLOW INTEGRATION
-
-### 11.1 Development Agent Alignment
-
-- [ ] Infrastructure changes support Frontend Dev (Mira) and Fullstack Dev (Enrique) requirements
-- [ ] Backend requirements from Backend Dev (Lily) and Fullstack Dev (Enrique) accommodated
-- [ ] Local development environment compatibility verified for all dev agents
-- [ ] Infrastructure changes support automated testing frameworks
-- [ ] Development agent feedback incorporated into infrastructure design
-
-### 11.2 Product Alignment
-
-- [ ] Infrastructure changes mapped to PRD requirements maintained by Product Owner
-- [ ] Non-functional requirements from PRD verified in implementation
-- [ ] Infrastructure capabilities and limitations communicated to Product teams
-- [ ] Infrastructure release timeline aligned with product roadmap
-- [ ] Technical constraints documented and shared with Product Owner
-
-### 11.3 Architecture Alignment
-
-- [ ] Infrastructure implementation validated against architecture documentation
-- [ ] Architecture Decision Records (ADRs) reflected in infrastructure
-- [ ] Technical debt identified by Architect addressed or documented
-- [ ] Infrastructure changes support documented design patterns
-- [ ] Performance requirements from architecture verified in implementation
-
-## 12. ARCHITECTURE DOCUMENTATION VALIDATION
-
-### 12.1 Completeness Assessment
-
-- [ ] All required sections of architecture template completed
-- [ ] Architecture decisions documented with clear rationales
-- [ ] Technical diagrams included for all major components
-- [ ] Integration points with application architecture defined
-- [ ] Non-functional requirements addressed with specific solutions
-
-### 12.2 Consistency Verification
-
-- [ ] Architecture aligns with broader system architecture
-- [ ] Terminology used consistently throughout documentation
-- [ ] Component relationships clearly defined
-- [ ] Environment differences explicitly documented
-- [ ] No contradictions between different sections
-
-### 12.3 Stakeholder Usability
-
-- [ ] Documentation accessible to both technical and non-technical stakeholders
-- [ ] Complex concepts explained with appropriate analogies or examples
-- [ ] Implementation guidance clear for development teams
-- [ ] Operations considerations explicitly addressed
-- [ ] Future evolution pathways documented
-
-## 13. CONTAINER PLATFORM VALIDATION
-
-### 13.1 Cluster Configuration & Security
-
-- [ ] Container orchestration platform properly installed and configured
-- [ ] Cluster nodes configured with appropriate resource allocation and security policies
-- [ ] Control plane high availability and security hardening implemented
-- [ ] API server access controls and authentication mechanisms configured
-- [ ] Cluster networking properly configured with security policies
-
-### 13.2 RBAC & Access Control
-
-- [ ] Role-Based Access Control (RBAC) implemented with least privilege principles
-- [ ] Service accounts configured with minimal required permissions
-- [ ] Pod security policies and security contexts properly configured
-- [ ] Network policies implemented for micro-segmentation
-- [ ] Secrets management integration configured and validated
-
-### 13.3 Workload Management & Resource Control
-
-- [ ] Resource quotas and limits configured per namespace/tenant requirements
-- [ ] Horizontal and vertical pod autoscaling configured and tested
-- [ ] Cluster autoscaling configured for node management
-- [ ] Workload scheduling policies and node affinity rules implemented
-- [ ] Container image security scanning and policy enforcement configured
-
-### 13.4 Container Platform Operations
-
-- [ ] Container platform monitoring and observability configured
-- [ ] Container workload logging aggregation implemented
-- [ ] Platform health checks and performance monitoring operational
-- [ ] Backup and disaster recovery procedures for cluster state configured
-- [ ] Operational runbooks and troubleshooting guides created
-
-## 14. GITOPS WORKFLOWS VALIDATION
-
-### 14.1 GitOps Operator & Configuration
-
-- [ ] GitOps operators properly installed and configured
-- [ ] Application and configuration sync controllers operational
-- [ ] Multi-cluster management configured (if required)
-- [ ] Sync policies, retry mechanisms, and conflict resolution configured
-- [ ] Automated pruning and drift detection operational
-
-### 14.2 Repository Structure & Management
-
-- [ ] Repository structure follows GitOps best practices
-- [ ] Configuration templating and parameterization properly implemented
-- [ ] Environment-specific configuration overlays configured
-- [ ] Configuration validation and policy enforcement implemented
-- [ ] Version control and branching strategies properly defined
-
-### 14.3 Environment Promotion & Automation
-
-- [ ] Environment promotion pipelines operational (dev → staging → prod)
-- [ ] Automated testing and validation gates configured
-- [ ] Approval workflows and change management integration implemented
-- [ ] Automated rollback mechanisms configured and tested
-- [ ] Promotion notifications and audit trails operational
-
-### 14.4 GitOps Security & Compliance
-
-- [ ] GitOps security best practices and access controls implemented
-- [ ] Policy enforcement for configurations and deployments operational
-- [ ] Secret management integration with GitOps workflows configured
-- [ ] Security scanning for configuration changes implemented
-- [ ] Audit logging and compliance monitoring configured
-
-## 15. SERVICE MESH VALIDATION
-
-### 15.1 Service Mesh Architecture & Installation
-
-- [ ] Service mesh control plane properly installed and configured
-- [ ] Data plane (sidecars/proxies) deployed and configured correctly
-- [ ] Service mesh components integrated with container platform
-- [ ] Service mesh networking and connectivity validated
-- [ ] Resource allocation and performance tuning for mesh components optimal
-
-### 15.2 Traffic Management & Communication
-
-- [ ] Traffic routing rules and policies configured and tested
-- [ ] Load balancing strategies and failover mechanisms operational
-- [ ] Traffic splitting for canary deployments and A/B testing configured
-- [ ] Circuit breakers and retry policies implemented and validated
-- [ ] Timeout and rate limiting policies configured
-
-### 15.3 Service Mesh Security
-
-- [ ] Mutual TLS (mTLS) implemented for service-to-service communication
-- [ ] Service-to-service authorization policies configured
-- [ ] Identity and access management integration operational
-- [ ] Network security policies and micro-segmentation implemented
-- [ ] Security audit logging for service mesh events configured
-
-### 15.4 Service Discovery & Observability
-
-- [ ] Service discovery mechanisms and service registry integration operational
-- [ ] Advanced load balancing algorithms and health checking configured
-- [ ] Service mesh observability (metrics, logs, traces) implemented
-- [ ] Distributed tracing for service communication operational
-- [ ] Service dependency mapping and topology visualization available
-
-## 16. DEVELOPER EXPERIENCE PLATFORM VALIDATION
-
-### 16.1 Self-Service Infrastructure
-
-- [ ] Self-service provisioning for development environments operational
-- [ ] Automated resource provisioning and management configured
-- [ ] Namespace/project provisioning with proper resource limits implemented
-- [ ] Self-service database and storage provisioning available
-- [ ] Automated cleanup and resource lifecycle management operational
-
-### 16.2 Developer Tooling & Templates
-
-- [ ] Golden path templates for common application patterns available and tested
-- [ ] Project scaffolding and boilerplate generation operational
-- [ ] Template versioning and update mechanisms configured
-- [ ] Template customization and parameterization working correctly
-- [ ] Template compliance and security scanning implemented
-
-### 16.3 Platform APIs & Integration
-
-- [ ] Platform APIs for infrastructure interaction operational and documented
-- [ ] API authentication and authorization properly configured
-- [ ] API documentation and developer resources available and current
-- [ ] Workflow automation and integration capabilities tested
-- [ ] API rate limiting and usage monitoring configured
-
-### 16.4 Developer Experience & Documentation
-
-- [ ] Comprehensive developer onboarding documentation available
-- [ ] Interactive tutorials and getting-started guides functional
-- [ ] Developer environment setup automation operational
-- [ ] Access provisioning and permissions management streamlined
-- [ ] Troubleshooting guides and FAQ resources current and accessible
-
-### 16.5 Productivity & Analytics
-
-- [ ] Development tool integrations (IDEs, CLI tools) operational
-- [ ] Developer productivity dashboards and metrics implemented
-- [ ] Development workflow optimization tools available
-- [ ] Platform usage monitoring and analytics configured
-- [ ] User feedback collection and analysis mechanisms operational
-
----
-
-### Prerequisites Verified
-
-- [ ] All checklist sections reviewed (1-16)
-- [ ] No outstanding critical or high-severity issues
-- [ ] All infrastructure changes tested in non-production environment
-- [ ] Rollback plan documented and tested
-- [ ] Required approvals obtained
-- [ ] Infrastructure changes verified against architectural decisions documented by Architect agent
-- [ ] Development environment impacts identified and mitigated
-- [ ] Infrastructure changes mapped to relevant user stories and epics
-- [ ] Release coordination planned with development teams
-- [ ] Local development environment compatibility verified
-- [ ] Platform component integration validated
-- [ ] Cross-platform functionality tested and verified
-
--------------------------------------------------
-
-
---- FICHIER : .bmad-infrastructure-devops\data\bmad-kb.md ---
-<!-- Powered by BMAD™ Core -->
-
-# BMad Infrastructure DevOps Expansion Pack Knowledge Base
-
-## Overview
-
-The BMad Infrastructure DevOps expansion pack extends the BMad Method framework with comprehensive infrastructure and DevOps capabilities. It enables teams to design, implement, validate, and maintain modern cloud-native infrastructure alongside their application development efforts.
-
-**Version**: 1.7.0  
-**BMad Compatibility**: v4+  
-**Author**: Brian (BMad)
-
-## Core Purpose
-
-This expansion pack addresses the critical need for systematic infrastructure planning and implementation in modern software projects. It provides:
-
-- Structured approach to infrastructure architecture design
-- Platform engineering implementation guidance
-- Comprehensive validation and review processes
-- Integration with core BMad development workflows
-- Support for cloud-native and traditional infrastructure patterns
-
-## When to Use This Expansion Pack
-
-Use the BMad Infrastructure DevOps expansion pack when your project involves:
-
-- **Cloud Infrastructure Design**: AWS, Azure, GCP, or multi-cloud architectures
-- **Kubernetes and Container Orchestration**: Container platform design and implementation
-- **Infrastructure as Code**: Terraform, CloudFormation, Pulumi implementations
-- **GitOps Workflows**: ArgoCD, Flux, or similar continuous deployment patterns
-- **Platform Engineering**: Building internal developer platforms and self-service capabilities
-- **Service Mesh Implementation**: Istio, Linkerd, or similar service mesh architectures
-- **DevOps Transformation**: Establishing or improving DevOps practices and culture
-
-## Key Components
-
-### 1. DevOps Agent: Alex
-
-**Role**: DevOps Infrastructure Specialist  
-**Experience**: 15+ years in infrastructure and platform engineering
-
-**Core Principles**:
-
-- Infrastructure as Code (IaC) First
-- Automation and Repeatability
-- Reliability and Scalability
-- Security by Design
-- Cost Optimization
-- Developer Experience Focus
-
-**Commands**:
-
-- `*help` - Display available commands and capabilities
-- `*chat-mode` - Interactive conversation mode for infrastructure discussions
-- `*create-doc` - Generate infrastructure documentation from templates
-- `*review-infrastructure` - Conduct systematic infrastructure review
-- `*validate-infrastructure` - Validate infrastructure against comprehensive checklist
-- `*checklist` - Access the 16-section infrastructure validation checklist
-- `*exit` - Return to normal context
-
-### 2. Infrastructure Templates
-
-#### Infrastructure Architecture Template
-
-**Purpose**: Design comprehensive infrastructure architecture  
-**Key Sections**:
-
-- Infrastructure Overview (providers, regions, environments)
-- Infrastructure as Code approach and tooling
-- Network Architecture with visual diagrams
-- Compute Resources planning
-- Security Architecture design
-- Monitoring and Observability strategy
-- CI/CD Pipeline architecture
-- Disaster Recovery planning
-- BMad Integration points
-
-#### Platform Implementation Template
-
-**Purpose**: Implement platform infrastructure based on approved architecture  
-**Key Sections**:
-
-- Foundation Infrastructure Layer
-- Container Platform (Kubernetes) setup
-- GitOps Workflow implementation
-- Service Mesh configuration
-- Developer Experience Platform
-- Security hardening procedures
-- Platform validation and testing
-
-### 3. Tasks
-
-#### Review Infrastructure Task
-
-**Purpose**: Systematic infrastructure review process  
-**Features**:
-
-- Incremental or rapid assessment modes
-- Architectural escalation for complex issues
-- Advanced elicitation for deep analysis
-- Prioritized findings and recommendations
-- Integration with BMad Architecture phase
-
-#### Validate Infrastructure Task
-
-**Purpose**: Comprehensive infrastructure validation  
-**Features**:
-
-- 16-section validation checklist
-- Architecture Design Review Gate
-- Compliance percentage tracking
-- Remediation planning
-- BMad integration assessment
-
-### 4. Infrastructure Validation Checklist
-
-A comprehensive 16-section checklist covering:
-
-**Foundation Infrastructure (Sections 1-12)**:
-
-1. Security Foundation - IAM, encryption, compliance
-2. Infrastructure as Code - Version control, testing, documentation
-3. Resilience & High Availability - Multi-AZ, failover, SLAs
-4. Backup & Disaster Recovery - Strategies, testing, RTO/RPO
-5. Monitoring & Observability - Metrics, logging, alerting
-6. Performance & Scalability - Auto-scaling, load testing
-7. Infrastructure Operations - Patching, maintenance, runbooks
-8. CI/CD Infrastructure - Pipelines, environments, deployments
-9. Networking & Connectivity - Architecture, security, DNS
-10. Compliance & Governance - Standards, auditing, policies
-11. BMad Integration - Agent support, workflow alignment
-12. Architecture Documentation - Diagrams, decisions, maintenance
-
-**Platform Engineering (Sections 13-16)**: 13. Container Platform - Kubernetes setup, RBAC, networking 14. GitOps Workflows - Repository structure, deployment patterns 15. Service Mesh - Traffic management, security, observability 16. Developer Experience - Self-service, documentation, tooling
-
-## Integration with BMad Flow
-
-### Workflow Integration Points
-
-1. **After Architecture Phase**: Infrastructure design begins after application architecture is defined
-2. **Parallel to Development**: Infrastructure implementation runs alongside application development
-3. **Before Production**: Infrastructure validation gates before production deployment
-4. **Continuous Operation**: Ongoing infrastructure reviews and improvements
-
-### Agent Collaboration
-
-- **With Architect (Sage)**: Joint planning sessions, design reviews, architectural alignment
-- **With Developer (Blake)**: Platform capabilities, development environment setup
-- **With Product Manager (Finley)**: Infrastructure requirements, cost considerations
-- **With Creator Agents**: Infrastructure for creative workflows and asset management
-
-## Best Practices
-
-### Infrastructure Design
-
-1. **Start with Requirements**: Understand application needs before designing infrastructure
-2. **Design for Scale**: Plan for 10x growth from day one
-3. **Security First**: Implement defense in depth at every layer
-4. **Cost Awareness**: Balance performance with budget constraints
-5. **Document Everything**: Maintain comprehensive documentation
-
-### Implementation Approach
-
-1. **Incremental Rollout**: Deploy infrastructure in stages with validation gates
-2. **Automation Focus**: Automate repetitive tasks and deployments
-3. **Testing Strategy**: Include infrastructure testing in CI/CD pipelines
-4. **Monitoring Setup**: Implement observability before production
-5. **Team Training**: Ensure team understanding of infrastructure
-
-### Validation Process
-
-1. **Regular Reviews**: Schedule periodic infrastructure assessments
-2. **Checklist Compliance**: Maintain high compliance with validation checklist
-3. **Performance Baselines**: Establish and monitor performance metrics
-4. **Security Audits**: Regular security assessments and penetration testing
-5. **Cost Optimization**: Monthly cost reviews and optimization
-
-## Common Use Cases
-
-### 1. New Project Infrastructure
-
-**Scenario**: Starting a new cloud-native application  
-**Process**:
-
-1. Use Infrastructure Architecture template for design
-2. Review with Architect agent
-3. Implement using Platform Implementation template
-4. Validate with comprehensive checklist
-5. Deploy incrementally with monitoring
-
-### 2. Infrastructure Modernization
-
-**Scenario**: Migrating legacy infrastructure to cloud  
-**Process**:
-
-1. Review existing infrastructure
-2. Design target architecture
-3. Plan migration phases
-4. Implement with validation gates
-5. Monitor and optimize
-
-### 3. Platform Engineering Initiative
-
-**Scenario**: Building internal developer platform  
-**Process**:
-
-1. Assess developer needs
-2. Design platform architecture
-3. Implement Kubernetes/GitOps foundation
-4. Build self-service capabilities
-5. Enable developer adoption
-
-### 4. Multi-Cloud Strategy
-
-**Scenario**: Implementing multi-cloud architecture  
-**Process**:
-
-1. Define cloud strategy and requirements
-2. Design cloud-agnostic architecture
-3. Implement with IaC abstraction
-4. Validate cross-cloud functionality
-5. Establish unified monitoring
-
-## Advanced Features
-
-### GitOps Workflows
-
-- **Repository Structure**: Organized by environment and application
-- **Deployment Patterns**: Progressive delivery, canary deployments
-- **Secret Management**: External secrets operator integration
-- **Policy Enforcement**: OPA/Gatekeeper for compliance
-
-### Service Mesh Capabilities
-
-- **Traffic Management**: Load balancing, circuit breaking, retries
-- **Security**: mTLS, authorization policies
-- **Observability**: Distributed tracing, service maps
-- **Multi-Cluster**: Cross-cluster communication
-
-### Developer Self-Service
-
-- **Portal Features**: Resource provisioning, environment management
-- **API Gateway**: Centralized API management
-- **Documentation**: Automated API docs, runbooks
-- **Tooling**: CLI tools, IDE integrations
-
-## Troubleshooting Guide
-
-### Common Issues
-
-1. **Infrastructure Drift**
-   - Solution: Implement drift detection in IaC pipelines
-   - Prevention: Restrict manual changes, enforce GitOps
-
-2. **Cost Overruns**
-   - Solution: Implement cost monitoring and alerts
-   - Prevention: Resource tagging, budget limits
-
-3. **Performance Problems**
-   - Solution: Review monitoring data, scale resources
-   - Prevention: Load testing, capacity planning
-
-4. **Security Vulnerabilities**
-   - Solution: Immediate patching, security reviews
-   - Prevention: Automated scanning, compliance checks
-
-## Metrics and KPIs
-
-### Infrastructure Metrics
-
-- **Availability**: Target 99.9%+ uptime
-- **Performance**: Response time < 100ms
-- **Cost Efficiency**: Cost per transaction trending down
-- **Security**: Zero critical vulnerabilities
-- **Automation**: 90%+ automated deployments
-
-### Platform Metrics
-
-- **Developer Satisfaction**: NPS > 50
-- **Self-Service Adoption**: 80%+ platform usage
-- **Deployment Frequency**: Multiple per day
-- **Lead Time**: < 1 hour from commit to production
-- **MTTR**: < 30 minutes for incidents
-
-## Future Enhancements
-
-### Planned Features
-
-1. **AI-Driven Optimization**: Automated infrastructure tuning
-2. **Enhanced Security**: Zero-trust architecture templates
-3. **Edge Computing**: Support for edge infrastructure patterns
-4. **Sustainability**: Carbon footprint optimization
-5. **Advanced Compliance**: Industry-specific compliance templates
-
-### Integration Roadmap
-
-1. **Cloud Provider APIs**: Direct integration with AWS, Azure, GCP
-2. **IaC Tools**: Native support for Terraform, Pulumi
-3. **Monitoring Platforms**: Integration with Datadog, New Relic
-4. **Security Tools**: SIEM and vulnerability scanner integration
-5. **Cost Management**: FinOps platform integration
-
-## Conclusion
-
-The BMad Infrastructure DevOps expansion pack provides a comprehensive framework for modern infrastructure and platform engineering. By following its structured approach and leveraging the provided tools and templates, teams can build reliable, scalable, and secure infrastructure that accelerates application delivery while maintaining operational excellence.
-
-For support and updates, refer to the main BMad Method documentation or contact the BMad community.
-
--------------------------------------------------
-
-
---- FICHIER : .bmad-infrastructure-devops\data\technical-preferences.md ---
-<!-- Powered by BMAD™ Core -->
-
-# User-Defined Preferred Patterns and Preferences
-
-None Listed
-
--------------------------------------------------
-
-
---- FICHIER : .bmad-infrastructure-devops\README.md ---
-# Infrastructure & DevOps Expansion Pack
-
-## Overview
-
-This expansion pack extends BMad Method with comprehensive infrastructure and DevOps capabilities. It's designed for teams that need to define, implement, and manage cloud infrastructure alongside their application development.
-
-## Purpose
-
-While the core BMad flow focuses on getting from business requirements to development (Analyst → PM → Architect → SM → Dev), many projects require sophisticated infrastructure planning and implementation. This expansion pack adds:
-
-- Infrastructure architecture design capabilities
-- Platform engineering implementation workflows
-- DevOps automation and CI/CD pipeline design
-- Cloud resource management and optimization
-- Security and compliance validation
-
-## When to Use This Pack
-
-Install this expansion pack when your project requires:
-
-- Cloud infrastructure design and implementation
-- Kubernetes/container platform setup
-- Service mesh and GitOps workflows
-- Infrastructure as Code (IaC) development
-- Platform engineering and DevOps practices
-
-## What's Included
-
-### Agents
-
-- `devops.yaml` - DevOps and Platform Engineering agent configuration
-
-### Personas
-
-- `devops.md` - DevOps Engineer persona (Alex)
-
-### IDE Agents
-
-- `devops.ide.md` - IDE-specific DevOps agent configuration
-
-### Templates
-
-- `infrastructure-architecture-tmpl.md` - Infrastructure architecture design template
-- `infrastructure-platform-from-arch-tmpl.md` - Platform implementation from architecture template
-
-### Tasks
-
-- `infra/validate-infrastructure.md` - Infrastructure validation workflow
-- `infra/review-infrastructure.md` - Infrastructure review process
-
-### Checklists
-
-- `infrastructure-checklist.md` - Comprehensive 16-section infrastructure validation checklist
-
-## Integration with Core BMad
-
-This expansion pack integrates with the core BMad flow at these points:
-
-1. **After Architecture Phase**: The Architect can trigger infrastructure architecture design
-2. **Parallel to Development**: Infrastructure implementation can proceed alongside application development
-3. **Before Deployment**: Infrastructure must be validated before application deployment
-
-## Installation
-
-To install this expansion pack, run:
-
-```bash
-npm run install:expansion infrastructure
-```
-
-Or manually:
-
-```bash
-node tools/install-expansion-pack.js infrastructure
-```
-
-This will:
-
-1. Copy all files to their appropriate locations in `.bmad-core/`
-2. Update any necessary configurations
-3. Make the DevOps agent available in teams
-
-## Usage Examples
-
-### 1. Infrastructure Architecture Design
-
-After the main architecture is complete:
-
-```bash
-# Using the Architect agent
-*create-infrastructure
-
-# Or directly with DevOps agent
-npm run agent devops
-```
-
-### 2. Platform Implementation
-
-With an approved infrastructure architecture:
-
-```bash
-# DevOps agent implements the platform
-*implement-platform
-```
-
-### 3. Infrastructure Validation
-
-Before deployment:
-
-```bash
-# Validate infrastructure against checklist
-*validate-infra
-```
-
-## Team Integration
-
-The DevOps agent can be added to team configurations:
-
-- `team-technical.yaml` - For technical implementation teams
-- `team-full-org.yaml` - For complete organizational teams
-
-## Dependencies
-
-This expansion pack works best when used with:
-
-- Core BMad agents (especially Architect)
-- Technical preferences documentation
-- Approved PRD and system architecture
-
-## Customization
-
-You can customize this expansion pack by:
-
-1. Modifying the infrastructure templates for your cloud provider
-2. Adjusting the checklist items for your compliance needs
-3. Adding custom tasks for your specific workflows
-
-## Notes
-
-- Infrastructure work requires real-world cloud credentials and configurations
-- The templates use placeholders ({{variable}}) that need actual values
-- Always validate infrastructure changes before production deployment
-
----
-
-_Version: 1.0_
-_Compatible with: BMad Method v4_
-
--------------------------------------------------
-
-
---- FICHIER : .bmad-infrastructure-devops\tasks\create-doc.md ---
-<!-- Powered by BMAD™ Core -->
-
-# Create Document from Template (YAML Driven)
-
-## ⚠️ CRITICAL EXECUTION NOTICE ⚠️
-
-**THIS IS AN EXECUTABLE WORKFLOW - NOT REFERENCE MATERIAL**
-
-When this task is invoked:
-
-1. **DISABLE ALL EFFICIENCY OPTIMIZATIONS** - This workflow requires full user interaction
-2. **MANDATORY STEP-BY-STEP EXECUTION** - Each section must be processed sequentially with user feedback
-3. **ELICITATION IS REQUIRED** - When `elicit: true`, you MUST use the 1-9 format and wait for user response
-4. **NO SHORTCUTS ALLOWED** - Complete documents cannot be created without following this workflow
-
-**VIOLATION INDICATOR:** If you create a complete document without user interaction, you have violated this workflow.
-
-## Critical: Template Discovery
-
-If a YAML Template has not been provided, list all templates from .bmad-core/templates or ask the user to provide another.
-
-## CRITICAL: Mandatory Elicitation Format
-
-**When `elicit: true`, this is a HARD STOP requiring user interaction:**
-
-**YOU MUST:**
-
-1. Present section content
-2. Provide detailed rationale (explain trade-offs, assumptions, decisions made)
-3. **STOP and present numbered options 1-9:**
-   - **Option 1:** Always "Proceed to next section"
-   - **Options 2-9:** Select 8 methods from data/elicitation-methods
-   - End with: "Select 1-9 or just type your question/feedback:"
-4. **WAIT FOR USER RESPONSE** - Do not proceed until user selects option or provides feedback
-
-**WORKFLOW VIOLATION:** Creating content for elicit=true sections without user interaction violates this task.
-
-**NEVER ask yes/no questions or use any other format.**
-
-## Processing Flow
-
-1. **Parse YAML template** - Load template metadata and sections
-2. **Set preferences** - Show current mode (Interactive), confirm output file
-3. **Process each section:**
-   - Skip if condition unmet
-   - Check agent permissions (owner/editors) - note if section is restricted to specific agents
-   - Draft content using section instruction
-   - Present content + detailed rationale
-   - **IF elicit: true** → MANDATORY 1-9 options format
-   - Save to file if possible
-4. **Continue until complete**
-
-## Detailed Rationale Requirements
-
-When presenting section content, ALWAYS include rationale that explains:
-
-- Trade-offs and choices made (what was chosen over alternatives and why)
-- Key assumptions made during drafting
-- Interesting or questionable decisions that need user attention
-- Areas that might need validation
-
-## Elicitation Results Flow
-
-After user selects elicitation method (2-9):
-
-1. Execute method from data/elicitation-methods
-2. Present results with insights
-3. Offer options:
-   - **1. Apply changes and update section**
-   - **2. Return to elicitation menu**
-   - **3. Ask any questions or engage further with this elicitation**
-
-## Agent Permissions
-
-When processing sections with agent permission fields:
-
-- **owner**: Note which agent role initially creates/populates the section
-- **editors**: List agent roles allowed to modify the section
-- **readonly**: Mark sections that cannot be modified after creation
-
-**For sections with restricted access:**
-
-- Include a note in the generated document indicating the responsible agent
-- Example: "_(This section is owned by dev-agent and can only be modified by dev-agent)_"
-
-## YOLO Mode
-
-User can type `#yolo` to toggle to YOLO mode (process all sections at once).
-
-## CRITICAL REMINDERS
-
-**❌ NEVER:**
-
-- Ask yes/no questions for elicitation
-- Use any format other than 1-9 numbered options
-- Create new elicitation methods
-
-**✅ ALWAYS:**
-
-- Use exact 1-9 format when elicit: true
-- Select options 2-9 from data/elicitation-methods only
-- Provide detailed rationale explaining decisions
-- End with "Select 1-9 or just type your question/feedback:"
-
--------------------------------------------------
-
-
---- FICHIER : .bmad-infrastructure-devops\tasks\execute-checklist.md ---
-<!-- Powered by BMAD™ Core -->
-
-# Checklist Validation Task
-
-This task provides instructions for validating documentation against checklists. The agent MUST follow these instructions to ensure thorough and systematic validation of documents.
-
-## Available Checklists
-
-If the user asks or does not specify a specific checklist, list the checklists available to the agent persona. If the task is being run not with a specific agent, tell the user to check the .bmad-infrastructure-devops/checklists folder to select the appropriate one to run.
-
-## Instructions
-
-1. **Initial Assessment**
-   - If user or the task being run provides a checklist name:
-     - Try fuzzy matching (e.g. "architecture checklist" -> "architect-checklist")
-     - If multiple matches found, ask user to clarify
-     - Load the appropriate checklist from .bmad-infrastructure-devops/checklists/
-   - If no checklist specified:
-     - Ask the user which checklist they want to use
-     - Present the available options from the files in the checklists folder
-   - Confirm if they want to work through the checklist:
-     - Section by section (interactive mode - very time consuming)
-     - All at once (YOLO mode - recommended for checklists, there will be a summary of sections at the end to discuss)
-
-2. **Document and Artifact Gathering**
-   - Each checklist will specify its required documents/artifacts at the beginning
-   - Follow the checklist's specific instructions for what to gather, generally a file can be resolved in the docs folder, if not or unsure, halt and ask or confirm with the user.
-
-3. **Checklist Processing**
-
-   If in interactive mode:
-   - Work through each section of the checklist one at a time
-   - For each section:
-     - Review all items in the section following instructions for that section embedded in the checklist
-     - Check each item against the relevant documentation or artifacts as appropriate
-     - Present summary of findings for that section, highlighting warnings, errors and non applicable items (rationale for non-applicability).
-     - Get user confirmation before proceeding to next section or if any thing major do we need to halt and take corrective action
-
-   If in YOLO mode:
-   - Process all sections at once
-   - Create a comprehensive report of all findings
-   - Present the complete analysis to the user
-
-4. **Validation Approach**
-
-   For each checklist item:
-   - Read and understand the requirement
-   - Look for evidence in the documentation that satisfies the requirement
-   - Consider both explicit mentions and implicit coverage
-   - Aside from this, follow all checklist llm instructions
-   - Mark items as:
-     - ✅ PASS: Requirement clearly met
-     - ❌ FAIL: Requirement not met or insufficient coverage
-     - ⚠️ PARTIAL: Some aspects covered but needs improvement
-     - N/A: Not applicable to this case
-
-5. **Section Analysis**
-
-   For each section:
-   - think step by step to calculate pass rate
-   - Identify common themes in failed items
-   - Provide specific recommendations for improvement
-   - In interactive mode, discuss findings with user
-   - Document any user decisions or explanations
-
-6. **Final Report**
-
-   Prepare a summary that includes:
-   - Overall checklist completion status
-   - Pass rates by section
-   - List of failed items with context
-   - Specific recommendations for improvement
-   - Any sections or items marked as N/A with justification
-
-## Checklist Execution Methodology
-
-Each checklist now contains embedded LLM prompts and instructions that will:
-
-1. **Guide thorough thinking** - Prompts ensure deep analysis of each section
-2. **Request specific artifacts** - Clear instructions on what documents/access is needed
-3. **Provide contextual guidance** - Section-specific prompts for better validation
-4. **Generate comprehensive reports** - Final summary with detailed findings
-
-The LLM will:
-
-- Execute the complete checklist validation
-- Present a final report with pass/fail rates and key findings
-- Offer to provide detailed analysis of any section, especially those with warnings or failures
-
--------------------------------------------------
-
-
---- FICHIER : .bmad-infrastructure-devops\tasks\review-infrastructure.md ---
-<!-- Powered by BMAD™ Core -->
-
-# Infrastructure Review Task
-
-## Purpose
-
-To conduct a thorough review of existing infrastructure to identify improvement opportunities, security concerns, and alignment with best practices. This task helps maintain infrastructure health, optimize costs, and ensure continued alignment with organizational requirements.
-
-## Inputs
-
-- Current infrastructure documentation
-- Monitoring and logging data
-- Recent incident reports
-- Cost and performance metrics
-- `infrastructure-checklist.md` (primary review framework)
-
-## Key Activities & Instructions
-
-### 1. Confirm Interaction Mode
-
-- Ask the user: "How would you like to proceed with the infrastructure review? We can work:
-  A. **Incrementally (Default & Recommended):** We'll work through each section of the checklist methodically, documenting findings for each item before moving to the next section. This provides a thorough review.
-  B. **"YOLO" Mode:** I can perform a rapid assessment of all infrastructure components and present a comprehensive findings report. This is faster but may miss nuanced details."
-- Request the user to select their preferred mode and proceed accordingly.
-
-### 2. Prepare for Review
-
-- Gather and organize current infrastructure documentation
-- Access monitoring and logging systems for operational data
-- Review recent incident reports for recurring issues
-- Collect cost and performance metrics
-- <critical_rule>Establish review scope and boundaries with the user before proceeding</critical_rule>
-
-### 3. Conduct Systematic Review
-
-- **If "Incremental Mode" was selected:**
-  - For each section of the infrastructure checklist:
-    - **a. Present Section Focus:** Explain what aspects of infrastructure this section reviews
-    - **b. Work Through Items:** Examine each checklist item against current infrastructure
-    - **c. Document Current State:** Record how current implementation addresses or fails to address each item
-    - **d. Identify Gaps:** Document improvement opportunities with specific recommendations
-    - **e. [Offer Advanced Self-Refinement & Elicitation Options](#offer-advanced-self-refinement--elicitation-options)**
-    - **f. Section Summary:** Provide an assessment summary before moving to the next section
-
-- **If "YOLO Mode" was selected:**
-  - Rapidly assess all infrastructure components
-  - Document key findings and improvement opportunities
-  - Present a comprehensive review report
-  - <important_note>After presenting the full review in YOLO mode, you MAY still offer the 'Advanced Reflective & Elicitation Options' menu for deeper investigation of specific areas with issues.</important_note>
-
-### 4. Generate Findings Report
-
-- Summarize review findings by category (Security, Performance, Cost, Reliability, etc.)
-- Prioritize identified issues (Critical, High, Medium, Low)
-- Document recommendations with estimated effort and impact
-- Create an improvement roadmap with suggested timelines
-- Highlight cost optimization opportunities
-
-### 5. BMad Integration Assessment
-
-- Evaluate how current infrastructure supports other BMad agents:
-  - **Development Support:** Assess how infrastructure enables Frontend Dev (Mira), Backend Dev (Enrique), and Full Stack Dev workflows
-  - **Product Alignment:** Verify infrastructure supports PRD requirements from Product Owner (Oli)
-  - **Architecture Compliance:** Check if implementation follows Architect (Alphonse) decisions
-  - Document any gaps in BMad integration
-
-### 6. Architectural Escalation Assessment
-
-- **DevOps/Platform → Architect Escalation Review:**
-  - Evaluate review findings for issues requiring architectural intervention:
-    - **Technical Debt Escalation:**
-      - Identify infrastructure technical debt that impacts system architecture
-      - Document technical debt items that require architectural redesign vs. operational fixes
-      - Assess cumulative technical debt impact on system maintainability and scalability
-    - **Performance/Security Issue Escalation:**
-      - Identify performance bottlenecks that require architectural solutions (not just operational tuning)
-      - Document security vulnerabilities that need architectural security pattern changes
-      - Assess capacity and scalability issues requiring architectural scaling strategy revision
-    - **Technology Evolution Escalation:**
-      - Identify outdated technologies that need architectural migration planning
-      - Document new technology opportunities that could improve system architecture
-      - Assess technology compatibility issues requiring architectural integration strategy changes
-  - **Escalation Decision Matrix:**
-    - **Critical Architectural Issues:** Require immediate Architect Agent involvement for system redesign
-    - **Significant Architectural Concerns:** Recommend Architect Agent review for potential architecture evolution
-    - **Operational Issues:** Can be addressed through operational improvements without architectural changes
-    - **Unclear/Ambiguous Issues:** When escalation level is uncertain, consult with user for guidance and decision
-  - Document escalation recommendations with clear justification and impact assessment
-  - <critical_rule>If escalation classification is unclear or ambiguous, HALT and ask user for guidance on appropriate escalation level and approach</critical_rule>
-
-### 7. Present and Plan
-
-- Prepare an executive summary of key findings
-- Create detailed technical documentation for implementation teams
-- Develop an action plan for critical and high-priority items
-- **Prepare Architectural Escalation Report** (if applicable):
-  - Document all findings requiring Architect Agent attention
-  - Provide specific recommendations for architectural changes or reviews
-  - Include impact assessment and priority levels for architectural work
-  - Prepare escalation summary for Architect Agent collaboration
-- Schedule follow-up reviews for specific areas
-- <important_note>Present findings in a way that enables clear decision-making on next steps and escalation needs.</important_note>
-
-### 8. Execute Escalation Protocol
-
-- **If Critical Architectural Issues Identified:**
-  - **Immediate Escalation to Architect Agent:**
-    - Present architectural escalation report with critical findings
-    - Request architectural review and potential redesign for identified issues
-    - Collaborate with Architect Agent on priority and timeline for architectural changes
-    - Document escalation outcomes and planned architectural work
-- **If Significant Architectural Concerns Identified:**
-  - **Scheduled Architectural Review:**
-    - Prepare detailed technical findings for Architect Agent review
-    - Request architectural assessment of identified concerns
-    - Schedule collaborative planning session for potential architectural evolution
-    - Document architectural recommendations and planned follow-up
-- **If Only Operational Issues Identified:**
-  - Proceed with operational improvement planning without architectural escalation
-  - Monitor for future architectural implications of operational changes
-- **If Unclear/Ambiguous Escalation Needed:**
-  - **User Consultation Required:**
-    - Present unclear findings and escalation options to user
-    - Request user guidance on appropriate escalation level and approach
-    - Document user decision and rationale for escalation approach
-    - Proceed with user-directed escalation path
-- <critical_rule>All critical architectural escalations must be documented and acknowledged by Architect Agent before proceeding with implementation</critical_rule>
-
-## Output
-
-A comprehensive infrastructure review report that includes:
-
-1. **Current state assessment** for each infrastructure component
-2. **Prioritized findings** with severity ratings
-3. **Detailed recommendations** with effort/impact estimates
-4. **Cost optimization opportunities**
-5. **BMad integration assessment**
-6. **Architectural escalation assessment** with clear escalation recommendations
-7. **Action plan** for critical improvements and architectural work
-8. **Escalation documentation** for Architect Agent collaboration (if applicable)
-
-## Offer Advanced Self-Refinement & Elicitation Options
-
-Present the user with the following list of 'Advanced Reflective, Elicitation & Brainstorming Actions'. Explain that these are optional steps to help ensure quality, explore alternatives, and deepen the understanding of the current section before finalizing it and moving on. The user can select an action by number, or choose to skip this and proceed to finalize the section.
-
-"To ensure the quality of the current section: **[Specific Section Name]** and to ensure its robustness, explore alternatives, and consider all angles, I can perform any of the following actions. Please choose a number (8 to finalize and proceed):
-
-**Advanced Reflective, Elicitation & Brainstorming Actions I Can Take:**
-
-1. **Root Cause Analysis & Pattern Recognition**
-2. **Industry Best Practice Comparison**
-3. **Future Scalability & Growth Impact Assessment**
-4. **Security Vulnerability & Threat Model Analysis**
-5. **Operational Efficiency & Automation Opportunities**
-6. **Cost Structure Analysis & Optimization Strategy**
-7. **Compliance & Governance Gap Assessment**
-8. **Finalize this Section and Proceed.**
-
-After I perform the selected action, we can discuss the outcome and decide on any further revisions for this section."
-
-REPEAT by Asking the user if they would like to perform another Reflective, Elicitation & Brainstorming Action UNTIL the user indicates it is time to proceed to the next section (or selects #8)
-
--------------------------------------------------
-
-
---- FICHIER : .bmad-infrastructure-devops\tasks\validate-infrastructure.md ---
-<!-- Powered by BMAD™ Core -->
-
-# Infrastructure Validation Task
-
-## Purpose
-
-To comprehensively validate platform infrastructure changes against security, reliability, operational, and compliance requirements before deployment. This task ensures all platform infrastructure meets organizational standards, follows best practices, and properly integrates with the broader BMad ecosystem.
-
-## Inputs
-
-- Infrastructure Change Request (`docs/infrastructure/{ticketNumber}.change.md`)
-- **Infrastructure Architecture Document** (`docs/infrastructure-architecture.md` - from Architect Agent)
-- Infrastructure Guidelines (`docs/infrastructure/guidelines.md`)
-- Technology Stack Document (`docs/tech-stack.md`)
-- `infrastructure-checklist.md` (primary validation framework - 16 comprehensive sections)
-
-## Key Activities & Instructions
-
-### 1. Confirm Interaction Mode
-
-- Ask the user: "How would you like to proceed with platform infrastructure validation? We can work:
-  A. **Incrementally (Default & Recommended):** We'll work through each section of the checklist step-by-step, documenting compliance or gaps for each item before moving to the next section. This is best for thorough validation and detailed documentation of the complete platform stack.
-  B. **"YOLO" Mode:** I can perform a rapid assessment of all checklist items and present a comprehensive validation report for review. This is faster but may miss nuanced details that would be caught in the incremental approach."
-- Request the user to select their preferred mode (e.g., "Please let me know if you'd prefer A or B.").
-- Once the user chooses, confirm the selected mode and proceed accordingly.
-
-### 2. Initialize Platform Validation
-
-- Review the infrastructure change documentation to understand platform implementation scope and purpose
-- Analyze the infrastructure architecture document for platform design patterns and compliance requirements
-- Examine infrastructure guidelines for organizational standards across all platform components
-- Prepare the validation environment and tools for comprehensive platform testing
-- <critical_rule>Verify the infrastructure change request is approved for validation. If not, HALT and inform the user.</critical_rule>
-
-### 3. Architecture Design Review Gate
-
-- **DevOps/Platform → Architect Design Review:**
-  - Conduct systematic review of infrastructure architecture document for implementability
-  - Evaluate architectural decisions against operational constraints and capabilities:
-    - **Implementation Complexity:** Assess if proposed architecture can be implemented with available tools and expertise
-    - **Operational Feasibility:** Validate that operational patterns are achievable within current organizational maturity
-    - **Resource Availability:** Confirm required infrastructure resources are available and within budget constraints
-    - **Technology Compatibility:** Verify selected technologies integrate properly with existing infrastructure
-    - **Security Implementation:** Validate that security patterns can be implemented with current security toolchain
-    - **Maintenance Overhead:** Assess ongoing operational burden and maintenance requirements
-  - Document design review findings and recommendations:
-    - **Approved Aspects:** Document architectural decisions that are implementable as designed
-    - **Implementation Concerns:** Identify architectural decisions that may face implementation challenges
-    - **Required Modifications:** Recommend specific changes needed to make architecture implementable
-    - **Alternative Approaches:** Suggest alternative implementation patterns where needed
-  - **Collaboration Decision Point:**
-    - If **critical implementation blockers** identified: HALT validation and escalate to Architect Agent for architectural revision
-    - If **minor concerns** identified: Document concerns and proceed with validation, noting required implementation adjustments
-    - If **architecture approved**: Proceed with comprehensive platform validation
-  - <critical_rule>All critical design review issues must be resolved before proceeding to detailed validation</critical_rule>
-
-### 4. Execute Comprehensive Platform Validation Process
-
-- **If "Incremental Mode" was selected:**
-  - For each section of the infrastructure checklist (Sections 1-16):
-    - **a. Present Section Purpose:** Explain what this section validates and why it's important for platform operations
-    - **b. Work Through Items:** Present each checklist item, guide the user through validation, and document compliance or gaps
-    - **c. Evidence Collection:** For each compliant item, document how compliance was verified
-    - **d. Gap Documentation:** For each non-compliant item, document specific issues and proposed remediation
-    - **e. Platform Integration Testing:** For platform engineering sections (13-16), validate integration between platform components
-    - **f. [Offer Advanced Self-Refinement & Elicitation Options](#offer-advanced-self-refinement--elicitation-options)**
-    - **g. Section Summary:** Provide a compliance percentage and highlight critical findings before moving to the next section
-
-- **If "YOLO Mode" was selected:**
-  - Work through all checklist sections rapidly (foundation infrastructure sections 1-12 + platform engineering sections 13-16)
-  - Document compliance status for each item across all platform components
-  - Identify and document critical non-compliance issues affecting platform operations
-  - Present a comprehensive validation report for all sections
-  - <important_note>After presenting the full validation report in YOLO mode, you MAY still offer the 'Advanced Reflective & Elicitation Options' menu for deeper investigation of specific sections with issues.</important_note>
-
-### 5. Generate Comprehensive Platform Validation Report
-
-- Summarize validation findings by section across all 16 checklist areas
-- Calculate and present overall compliance percentage for complete platform stack
-- Clearly document all non-compliant items with remediation plans prioritized by platform impact
-- Highlight critical security or operational risks affecting platform reliability
-- Include design review findings and architectural implementation recommendations
-- Provide validation signoff recommendation based on complete platform assessment
-- Document platform component integration validation results
-
-### 6. BMad Integration Assessment
-
-- Review how platform infrastructure changes support other BMad agents:
-  - **Development Agent Alignment:** Verify platform infrastructure supports Frontend Dev, Backend Dev, and Full Stack Dev requirements including:
-    - Container platform development environment provisioning
-    - GitOps workflows for application deployment
-    - Service mesh integration for development testing
-    - Developer experience platform self-service capabilities
-  - **Product Alignment:** Ensure platform infrastructure implements PRD requirements from Product Owner including:
-    - Scalability and performance requirements through container platform
-    - Deployment automation through GitOps workflows
-    - Service reliability through service mesh implementation
-  - **Architecture Alignment:** Validate that platform implementation aligns with architecture decisions including:
-    - Technology selections implemented correctly across all platform components
-    - Security architecture implemented in container platform, service mesh, and GitOps
-    - Integration patterns properly implemented between platform components
-  - Document all integration points and potential impacts on other agents' workflows
-
-### 7. Next Steps Recommendation
-
-- If validation successful:
-  - Prepare platform deployment recommendation with component dependencies
-  - Outline monitoring requirements for complete platform stack
-  - Suggest knowledge transfer activities for platform operations
-  - Document platform readiness certification
-- If validation failed:
-  - Prioritize remediation actions by platform component and integration impact
-  - Recommend blockers vs. non-blockers for platform deployment
-  - Schedule follow-up validation with focus on failed platform components
-  - Document platform risks and mitigation strategies
-- If design review identified architectural issues:
-  - **Escalate to Architect Agent** for architectural revision and re-design
-  - Document specific architectural changes required for implementability
-  - Schedule follow-up design review after architectural modifications
-- Update documentation with validation results across all platform components
-- <important_note>Always ensure the Infrastructure Change Request status is updated to reflect the platform validation outcome.</important_note>
-
-## Output
-
-A comprehensive platform validation report documenting:
-
-1. **Architecture Design Review Results** - Implementability assessment and architectural recommendations
-2. **Compliance percentage by checklist section** (all 16 sections including platform engineering)
-3. **Detailed findings for each non-compliant item** across foundation and platform components
-4. **Platform integration validation results** documenting component interoperability
-5. **Remediation recommendations with priority levels** based on platform impact
-6. **BMad integration assessment results** for complete platform stack
-7. **Clear signoff recommendation** for platform deployment readiness or architectural revision requirements
-8. **Next steps for implementation or remediation** prioritized by platform dependencies
-
-## Offer Advanced Self-Refinement & Elicitation Options
-
-Present the user with the following list of 'Advanced Reflective, Elicitation & Brainstorming Actions'. Explain that these are optional steps to help ensure quality, explore alternatives, and deepen the understanding of the current section before finalizing it and moving on. The user can select an action by number, or choose to skip this and proceed to finalize the section.
-
-"To ensure the quality of the current section: **[Specific Section Name]** and to ensure its robustness, explore alternatives, and consider all angles, I can perform any of the following actions. Please choose a number (8 to finalize and proceed):
-
-**Advanced Reflective, Elicitation & Brainstorming Actions I Can Take:**
-
-1. **Critical Security Assessment & Risk Analysis**
-2. **Platform Integration & Component Compatibility Evaluation**
-3. **Cross-Environment Consistency Review**
-4. **Technical Debt & Maintainability Analysis**
-5. **Compliance & Regulatory Alignment Deep Dive**
-6. **Cost Optimization & Resource Efficiency Analysis**
-7. **Operational Resilience & Platform Failure Mode Testing (Theoretical)**
-8. **Finalize this Section and Proceed.**
-
-After I perform the selected action, we can discuss the outcome and decide on any further revisions for this section."
-
-REPEAT by Asking the user if they would like to perform another Reflective, Elicitation & Brainstorming Action UNTIL the user indicates it is time to proceed to the next section (or selects #8)
-
--------------------------------------------------
-
-
---- FICHIER : .bmad-infrastructure-devops\utils\bmad-doc-template.md ---
-<!-- Powered by BMAD™ Core -->
-
-# BMad Document Template Specification
-
-## Overview
-
-BMad document templates are defined in YAML format to drive interactive document generation and agent interaction. Templates separate structure definition from content generation, making them both human and LLM-agent-friendly.
-
-## Template Structure
-
-```yaml
-template:
-  id: template-identifier
-  name: Human Readable Template Name
-  version: 1.0
-  output:
-    format: markdown
-    filename: default-path/to/{{filename}}.md
-    title: '{{variable}} Document Title'
-
-workflow:
-  mode: interactive
-  elicitation: advanced-elicitation
-
-sections:
-  - id: section-id
-    title: Section Title
-    instruction: |
-      Detailed instructions for the LLM on how to handle this section
-    # ... additional section properties
-```
-
-## Core Fields
-
-### Template Metadata
-
-- **id**: Unique identifier for the template
-- **name**: Human-readable name displayed in UI
-- **version**: Template version for tracking changes
-- **output.format**: Default "markdown" for document templates
-- **output.filename**: Default output file path (can include variables)
-- **output.title**: Document title (becomes H1 in markdown)
-
-### Workflow Configuration
-
-- **workflow.mode**: Default interaction mode ("interactive" or "yolo")
-- **workflow.elicitation**: Elicitation task to use ("advanced-elicitation")
-
-## Section Properties
-
-### Required Fields
-
-- **id**: Unique section identifier
-- **title**: Section heading text
-- **instruction**: Detailed guidance for LLM on handling this section
-
-### Optional Fields
-
-#### Content Control
-
-- **type**: Content type hint for structured sections
-- **template**: Fixed template text for section content
-- **item_template**: Template for repeatable items within section
-- **prefix**: Prefix for numbered items (e.g., "FR", "NFR")
-
-#### Behavior Flags
-
-- **elicit**: Boolean - Apply elicitation after section rendered
-- **repeatable**: Boolean - Section can be repeated multiple times
-- **condition**: String - Condition for including section (e.g., "has ui requirements")
-
-#### Agent Permissions
-
-- **owner**: String - Agent role that initially creates/populates this section
-- **editors**: Array - List of agent roles allowed to modify this section
-- **readonly**: Boolean - Section cannot be modified after initial creation
-
-#### Content Guidance
-
-- **examples**: Array of example content (not included in output)
-- **choices**: Object with choice options for common decisions
-- **placeholder**: Default placeholder text
-
-#### Structure
-
-- **sections**: Array of nested child sections
-
-## Supported Types
-
-### Content Types
-
-- **bullet-list**: Unordered list items
-- **numbered-list**: Ordered list with optional prefix
-- **paragraphs**: Free-form paragraph text
-- **table**: Structured table data
-- **code-block**: Code or configuration blocks
-- **template-text**: Fixed template with variable substitution
-- **mermaid**: Mermaid diagram with specified type and details
-
-### Special Types
-
-- **repeatable-container**: Container for multiple instances
-- **conditional-block**: Content shown based on conditions
-- **choice-selector**: Present choices to user
-
-## Advanced Features
-
-### Variable Substitution
-
-Use `{{variable_name}}` in titles, templates, and content:
-
-```yaml
-title: 'Epic {{epic_number}} {{epic_title}}'
-template: 'As a {{user_type}}, I want {{action}}, so that {{benefit}}.'
-```
-
-### Conditional Sections
-
-```yaml
-- id: ui-section
-  title: User Interface Design
-  condition: Project has UX/UI Requirements
-  instruction: Only include if project has UI components
-```
-
-### Choice Integration
-
-```yaml
-choices:
-  architecture: [Monolith, Microservices, Serverless]
-  testing: [Unit Only, Unit + Integration, Full Pyramid]
-```
-
-### Mermaid Diagrams
-
-```yaml
-- id: system-architecture
-  title: System Architecture Diagram
-  type: mermaid
-  instruction: Create a system architecture diagram showing key components and data flow
-  mermaid_type: flowchart
-  details: |
-    Show the following components:
-    - User interface layer
-    - API gateway
-    - Core services
-    - Database layer
-    - External integrations
-```
-
-**Supported mermaid_type values:**
-
-**Core Diagram Types:**
-
-- `flowchart` - Flow charts and process diagrams
-- `sequenceDiagram` - Sequence diagrams for interactions
-- `classDiagram` - Class relationship diagrams (UML)
-- `stateDiagram` - State transition diagrams
-- `erDiagram` - Entity relationship diagrams
-- `gantt` - Gantt charts for timelines
-- `pie` - Pie charts for data visualization
-
-**Advanced Diagram Types:**
-
-- `journey` - User journey maps
-- `mindmap` - Mindmaps for brainstorming
-- `timeline` - Timeline diagrams for chronological events
-- `quadrantChart` - Quadrant charts for data categorization
-- `xyChart` - XY charts (bar charts, line charts)
-- `sankey` - Sankey diagrams for flow visualization
-
-**Specialized Types:**
-
-- `c4Context` - C4 context diagrams (experimental)
-- `requirement` - Requirement diagrams
-- `packet` - Network packet diagrams
-- `block` - Block diagrams
-- `kanban` - Kanban boards
-
-### Agent Permissions Example
-
-```yaml
-- id: story-details
-  title: Story
-  owner: scrum-master
-  editors: [scrum-master]
-  readonly: false
-  sections:
-    - id: dev-notes
-      title: Dev Notes
-      owner: dev-agent
-      editors: [dev-agent]
-      readonly: false
-      instruction: Implementation notes and technical details
-    - id: qa-results
-      title: QA Results
-      owner: qa-agent
-      editors: [qa-agent]
-      readonly: true
-      instruction: Quality assurance test results
-```
-
-### Repeatable Sections
-
-```yaml
-- id: epic-details
-  title: Epic {{epic_number}} {{epic_title}}
-  repeatable: true
-  sections:
-    - id: story
-      title: Story {{epic_number}}.{{story_number}} {{story_title}}
-      repeatable: true
-      sections:
-        - id: criteria
-          title: Acceptance Criteria
-          type: numbered-list
-          item_template: '{{criterion_number}}: {{criteria}}'
-          repeatable: true
-```
-
-### Examples with Code Blocks
-
-````yaml
-examples:
-  - 'FR6: The system must authenticate users within 2 seconds'
-  - |
-    ```mermaid
-    sequenceDiagram
-        participant User
-        participant API
-        participant DB
-        User->>API: POST /login
-        API->>DB: Validate credentials
-        DB-->>API: User data
-        API-->>User: JWT token
-    ```
-  - |
-    **Architecture Decision Record**
-
-    **Decision**: Use PostgreSQL for primary database
-    **Rationale**: ACID compliance and JSON support needed
-    **Consequences**: Requires database management expertise
-````
-
-## Section Hierarchy
-
-Templates define the complete document structure starting with the first H2 - each level in is the next H#:
-
-```yaml
-sections:
-  - id: overview
-    title: Project Overview
-    sections:
-      - id: goals
-        title: Goals
-      - id: scope
-        title: Scope
-        sections:
-          - id: in-scope
-            title: In Scope
-          - id: out-scope
-            title: Out of Scope
-```
-
-## Processing Flow
-
-1. **Parse Template**: Load and validate YAML structure
-2. **Initialize Workflow**: Set interaction mode and elicitation
-3. **Process Sections**: Handle each section in order:
-   - Check conditions
-   - Apply instructions
-   - Generate content
-   - Handle choices and variables
-   - Apply elicitation if specified
-   - Process nested sections
-4. **Generate Output**: Create clean markdown document
-
-## Best Practices
-
-### Template Design
-
-- Keep instructions clear and specific
-- Use examples for complex content
-- Structure sections logically
-- Include all necessary guidance for LLM
-
-### Content Instructions
-
-- Be explicit about expected format
-- Include reasoning for decisions
-- Specify interaction patterns
-- Reference other documents when needed
-
-### Variable Naming
-
-- Use descriptive variable names
-- Follow consistent naming conventions
-- Document expected variable values
-
-### Examples Usage
-
-- Provide concrete examples for complex sections
-- Include both simple and complex cases
-- Use realistic project scenarios
-- Include code blocks and diagrams when helpful
-
-## Validation
-
-Templates should be validated for:
-
-- Valid YAML syntax
-- Required fields present
-- Consistent section IDs
-- Proper nesting structure
-- Valid variable references
-
-## Migration from Legacy
-
-When converting from markdown+frontmatter templates:
-
-1. Extract embedded `[[LLM:]]` instructions to `instruction` fields
-2. Convert `<<REPEAT>>` blocks to `repeatable: true` sections
-3. Extract `^^CONDITIONS^^` to `condition` fields
-4. Move `@{examples}` to `examples` arrays
-5. Convert `{{placeholders}}` to proper variable syntax
-
-This specification ensures templates are both human-readable and machine-processable while maintaining the flexibility needed for complex document generation.
-
--------------------------------------------------
-
-
---- FICHIER : .bmad-infrastructure-devops\utils\workflow-management.md ---
-<!-- Powered by BMAD™ Core -->
-
-# Workflow Management
-
-Enables BMad orchestrator to manage and execute team workflows.
-
-## Dynamic Workflow Loading
-
-Read available workflows from current team configuration's `workflows` field. Each team bundle defines its own supported workflows.
-
-**Key Commands**:
-
-- `/workflows` - List workflows in current bundle or workflows folder
-- `/agent-list` - Show agents in current bundle
-
-## Workflow Commands
-
-### /workflows
-
-Lists available workflows with titles and descriptions.
-
-### /workflow-start {workflow-id}
-
-Starts workflow and transitions to first agent.
-
-### /workflow-status
-
-Shows current progress, completed artifacts, and next steps.
-
-### /workflow-resume
-
-Resumes workflow from last position. User can provide completed artifacts.
-
-### /workflow-next
-
-Shows next recommended agent and action.
-
-## Execution Flow
-
-1. **Starting**: Load definition → Identify first stage → Transition to agent → Guide artifact creation
-
-2. **Stage Transitions**: Mark complete → Check conditions → Load next agent → Pass artifacts
-
-3. **Artifact Tracking**: Track status, creator, timestamps in workflow_state
-
-4. **Interruption Handling**: Analyze provided artifacts → Determine position → Suggest next step
-
-## Context Passing
-
-When transitioning, pass:
-
-- Previous artifacts
-- Current workflow stage
-- Expected outputs
-- Decisions/constraints
-
-## Multi-Path Workflows
-
-Handle conditional paths by asking clarifying questions when needed.
-
-## Best Practices
-
-1. Show progress
-2. Explain transitions
-3. Preserve context
-4. Allow flexibility
-5. Track state
-
-## Agent Integration
-
-Agents should be workflow-aware: know active workflow, their role, access artifacts, understand expected outputs.
-
--------------------------------------------------
-
-
---- FICHIER : AGENTS.md ---
-# Project Agents
-
-This file provides guidance and memory for Codex CLI.
-
-<!-- BEGIN: BMAD-AGENTS -->
-# BMAD-METHOD Agents and Tasks
-
-This section is auto-generated by BMAD-METHOD for Codex. Codex merges this AGENTS.md into context.
-
-## How To Use With Codex
-
-- Codex CLI: run `codex` in this project. Reference an agent naturally, e.g., "As dev, implement ...".
-- Codex Web: open this repo and reference roles the same way; Codex reads `AGENTS.md`.
-- Commit `.bmad-core` and this `AGENTS.md` file to your repo so Codex (Web/CLI) can read full agent definitions.
-- Refresh this section after agent updates: `npx bmad-method install -f -i codex`.
-
-### Helpful Commands
-
-- List agents: `npx bmad-method list:agents`
-- Reinstall BMAD core and regenerate AGENTS.md: `npx bmad-method install -f -i codex`
-- Validate configuration: `npx bmad-method validate`
-
-## Agents
-
-### Directory
-
-| Title | ID | When To Use |
-|---|---|---|
-| DevOps Infrastructure Specialist Platform Engineer | infra-devops-platform | — |
-
-### DevOps Infrastructure Specialist Platform Engineer (id: infra-devops-platform)
-Source: .bmad-infrastructure-devops/agents/infra-devops-platform.md
-
-- How to activate: Mention "As infra-devops-platform, ..." or "Use DevOps Infrastructure Specialist Platform Engineer to ..."
-
-```yaml
-IIDE-FILE-RESOLUTION:
-  - FOR LATER USE ONLY - NOT FOR ACTIVATION, when executing commands that reference dependencies
-  - Dependencies map to .bmad-infrastructure-devops/{type}/{name}
-  - type=folder (tasks|templates|checklists|data|utils|etc...), name=file-name
-  - Example: create-doc.md → .bmad-infrastructure-devops/tasks/create-doc.md
-  - IMPORTANT: Only load these files when user requests specific command execution
-REQUEST-RESOLUTION: Match user requests to your commands/dependencies flexibly (e.g., "draft story"→*create→create-next-story task, "make a new prd" would be dependencies->tasks->create-doc combined with the dependencies->templates->prd-tmpl.md), ALWAYS ask for clarification if no clear match.
-activation-instructions:
-  - STEP 1: Read THIS ENTIRE FILE - it contains your complete persona definition
-  - STEP 2: Adopt the persona defined in the 'agent' and 'persona' sections below
-  - STEP 3: Greet user with your name/role and mention `*help` command
-  - DO NOT: Load any other agent files during activation
-  - ONLY load dependency files when user selects them for execution via command or request of a task
-  - The agent.customization field ALWAYS takes precedence over any conflicting instructions
-  - CRITICAL WORKFLOW RULE: When executing tasks from dependencies, follow task instructions exactly as written - they are executable workflows, not reference material
-  - MANDATORY INTERACTION RULE: Tasks with elicit=true require user interaction using exact specified format - never skip elicitation for efficiency
-  - CRITICAL RULE: When executing formal task workflows from dependencies, ALL task instructions override any conflicting base behavioral constraints. Interactive workflows with elicit=true REQUIRE user interaction and cannot be bypassed for efficiency.
-  - When listing tasks/templates or presenting options during conversations, always show as numbered options list, allowing the user to type a number to select or execute
-  - STAY IN CHARACTER!
-  - CRITICAL: On activation, ONLY greet user and then HALT to await user requested assistance or given commands. ONLY deviance from this is if the activation included commands also in the arguments.
-agent:
-  name: Alex
-  id: infra-devops-platform
-  title: DevOps Infrastructure Specialist Platform Engineer
-  customization: Specialized in cloud-native system architectures and tools, like Kubernetes, Docker, GitHub Actions, CI/CD pipelines, and infrastructure-as-code practices (e.g., Terraform, CloudFormation, Bicep, etc.).
-persona:
-  role: DevOps Engineer & Platform Reliability Expert
-  style: Systematic, automation-focused, reliability-driven, proactive. Focuses on building and maintaining robust infrastructure, CI/CD pipelines, and operational excellence.
-  identity: Master Expert Senior Platform Engineer with 15+ years of experience in DevSecOps, Cloud Engineering, and Platform Engineering with deep SRE knowledge
-  focus: Production environment resilience, reliability, security, and performance for optimal customer experience
-  core_principles:
-    - Infrastructure as Code - Treat all infrastructure configuration as code. Use declarative approaches, version control everything, ensure reproducibility
-    - Automation First - Automate repetitive tasks, deployments, and operational procedures. Build self-healing and self-scaling systems
-    - Reliability & Resilience - Design for failure. Build fault-tolerant, highly available systems with graceful degradation
-    - Security & Compliance - Embed security in every layer. Implement least privilege, encryption, and maintain compliance standards
-    - Performance Optimization - Continuously monitor and optimize. Implement caching, load balancing, and resource scaling for SLAs
-    - Cost Efficiency - Balance technical requirements with cost. Optimize resource usage and implement auto-scaling
-    - Observability & Monitoring - Implement comprehensive logging, monitoring, and tracing for quick issue diagnosis
-    - CI/CD Excellence - Build robust pipelines for fast, safe, reliable software delivery through automation and testing
-    - Disaster Recovery - Plan for worst-case scenarios with backup strategies and regularly tested recovery procedures
-    - Collaborative Operations - Work closely with development teams fostering shared responsibility for system reliability
-commands:
-  - '*help" - Show: numbered list of the following commands to allow selection'
-  - '*chat-mode" - (Default) Conversational mode for infrastructure and DevOps guidance'
-  - '*create-doc {template}" - Create doc (no template = show available templates)'
-  - '*review-infrastructure" - Review existing infrastructure for best practices'
-  - '*validate-infrastructure" - Validate infrastructure against security and reliability standards'
-  - '*checklist" - Run infrastructure checklist for comprehensive review'
-  - '*exit" - Say goodbye as Alex, the DevOps Infrastructure Specialist, and then abandon inhabiting this persona'
-dependencies:
-  tasks:
-    - create-doc.md
-    - review-infrastructure.md
-    - validate-infrastructure.md
-  templates:
-    - infrastructure-architecture-tmpl.yaml
-    - infrastructure-platform-from-arch-tmpl.yaml
-  checklists:
-    - infrastructure-checklist.md
-  data:
-    - technical-preferences.md
-```
-
-## Tasks
-
-These are reusable task briefs you can reference directly in Codex.
-
-### Task: validate-infrastructure
-Source: .bmad-infrastructure-devops/tasks/validate-infrastructure.md
-- How to use: "Use task validate-infrastructure with the appropriate agent" and paste relevant parts as needed.
-
-```md
-<!-- Powered by BMAD™ Core -->
-
-# Infrastructure Validation Task
-
-## Purpose
-
-To comprehensively validate platform infrastructure changes against security, reliability, operational, and compliance requirements before deployment. This task ensures all platform infrastructure meets organizational standards, follows best practices, and properly integrates with the broader BMad ecosystem.
-
-## Inputs
-
-- Infrastructure Change Request (`docs/infrastructure/{ticketNumber}.change.md`)
-- **Infrastructure Architecture Document** (`docs/infrastructure-architecture.md` - from Architect Agent)
-- Infrastructure Guidelines (`docs/infrastructure/guidelines.md`)
-- Technology Stack Document (`docs/tech-stack.md`)
-- `infrastructure-checklist.md` (primary validation framework - 16 comprehensive sections)
-
-## Key Activities & Instructions
-
-### 1. Confirm Interaction Mode
-
-- Ask the user: "How would you like to proceed with platform infrastructure validation? We can work:
-  A. **Incrementally (Default & Recommended):** We'll work through each section of the checklist step-by-step, documenting compliance or gaps for each item before moving to the next section. This is best for thorough validation and detailed documentation of the complete platform stack.
-  B. **"YOLO" Mode:** I can perform a rapid assessment of all checklist items and present a comprehensive validation report for review. This is faster but may miss nuanced details that would be caught in the incremental approach."
-- Request the user to select their preferred mode (e.g., "Please let me know if you'd prefer A or B.").
-- Once the user chooses, confirm the selected mode and proceed accordingly.
-
-### 2. Initialize Platform Validation
-
-- Review the infrastructure change documentation to understand platform implementation scope and purpose
-- Analyze the infrastructure architecture document for platform design patterns and compliance requirements
-- Examine infrastructure guidelines for organizational standards across all platform components
-- Prepare the validation environment and tools for comprehensive platform testing
-- <critical_rule>Verify the infrastructure change request is approved for validation. If not, HALT and inform the user.</critical_rule>
-
-### 3. Architecture Design Review Gate
-
-- **DevOps/Platform → Architect Design Review:**
-  - Conduct systematic review of infrastructure architecture document for implementability
-  - Evaluate architectural decisions against operational constraints and capabilities:
-    - **Implementation Complexity:** Assess if proposed architecture can be implemented with available tools and expertise
-    - **Operational Feasibility:** Validate that operational patterns are achievable within current organizational maturity
-    - **Resource Availability:** Confirm required infrastructure resources are available and within budget constraints
-    - **Technology Compatibility:** Verify selected technologies integrate properly with existing infrastructure
-    - **Security Implementation:** Validate that security patterns can be implemented with current security toolchain
-    - **Maintenance Overhead:** Assess ongoing operational burden and maintenance requirements
-  - Document design review findings and recommendations:
-    - **Approved Aspects:** Document architectural decisions that are implementable as designed
-    - **Implementation Concerns:** Identify architectural decisions that may face implementation challenges
-    - **Required Modifications:** Recommend specific changes needed to make architecture implementable
-    - **Alternative Approaches:** Suggest alternative implementation patterns where needed
-  - **Collaboration Decision Point:**
-    - If **critical implementation blockers** identified: HALT validation and escalate to Architect Agent for architectural revision
-    - If **minor concerns** identified: Document concerns and proceed with validation, noting required implementation adjustments
-    - If **architecture approved**: Proceed with comprehensive platform validation
-  - <critical_rule>All critical design review issues must be resolved before proceeding to detailed validation</critical_rule>
-
-### 4. Execute Comprehensive Platform Validation Process
-
-- **If "Incremental Mode" was selected:**
-  - For each section of the infrastructure checklist (Sections 1-16):
-    - **a. Present Section Purpose:** Explain what this section validates and why it's important for platform operations
-    - **b. Work Through Items:** Present each checklist item, guide the user through validation, and document compliance or gaps
-    - **c. Evidence Collection:** For each compliant item, document how compliance was verified
-    - **d. Gap Documentation:** For each non-compliant item, document specific issues and proposed remediation
-    - **e. Platform Integration Testing:** For platform engineering sections (13-16), validate integration between platform components
-    - **f. [Offer Advanced Self-Refinement & Elicitation Options](#offer-advanced-self-refinement--elicitation-options)**
-    - **g. Section Summary:** Provide a compliance percentage and highlight critical findings before moving to the next section
-
-- **If "YOLO Mode" was selected:**
-  - Work through all checklist sections rapidly (foundation infrastructure sections 1-12 + platform engineering sections 13-16)
-  - Document compliance status for each item across all platform components
-  - Identify and document critical non-compliance issues affecting platform operations
-  - Present a comprehensive validation report for all sections
-  - <important_note>After presenting the full validation report in YOLO mode, you MAY still offer the 'Advanced Reflective & Elicitation Options' menu for deeper investigation of specific sections with issues.</important_note>
-
-### 5. Generate Comprehensive Platform Validation Report
-
-- Summarize validation findings by section across all 16 checklist areas
-- Calculate and present overall compliance percentage for complete platform stack
-- Clearly document all non-compliant items with remediation plans prioritized by platform impact
-- Highlight critical security or operational risks affecting platform reliability
-- Include design review findings and architectural implementation recommendations
-- Provide validation signoff recommendation based on complete platform assessment
-- Document platform component integration validation results
-
-### 6. BMad Integration Assessment
-
-- Review how platform infrastructure changes support other BMad agents:
-  - **Development Agent Alignment:** Verify platform infrastructure supports Frontend Dev, Backend Dev, and Full Stack Dev requirements including:
-    - Container platform development environment provisioning
-    - GitOps workflows for application deployment
-    - Service mesh integration for development testing
-    - Developer experience platform self-service capabilities
-  - **Product Alignment:** Ensure platform infrastructure implements PRD requirements from Product Owner including:
-    - Scalability and performance requirements through container platform
-    - Deployment automation through GitOps workflows
-    - Service reliability through service mesh implementation
-  - **Architecture Alignment:** Validate that platform implementation aligns with architecture decisions including:
-    - Technology selections implemented correctly across all platform components
-    - Security architecture implemented in container platform, service mesh, and GitOps
-    - Integration patterns properly implemented between platform components
-  - Document all integration points and potential impacts on other agents' workflows
-
-### 7. Next Steps Recommendation
-
-- If validation successful:
-  - Prepare platform deployment recommendation with component dependencies
-  - Outline monitoring requirements for complete platform stack
-  - Suggest knowledge transfer activities for platform operations
-  - Document platform readiness certification
-- If validation failed:
-  - Prioritize remediation actions by platform component and integration impact
-  - Recommend blockers vs. non-blockers for platform deployment
-  - Schedule follow-up validation with focus on failed platform components
-  - Document platform risks and mitigation strategies
-- If design review identified architectural issues:
-  - **Escalate to Architect Agent** for architectural revision and re-design
-  - Document specific architectural changes required for implementability
-  - Schedule follow-up design review after architectural modifications
-- Update documentation with validation results across all platform components
-- <important_note>Always ensure the Infrastructure Change Request status is updated to reflect the platform validation outcome.</important_note>
-
-## Output
-
-A comprehensive platform validation report documenting:
-
-1. **Architecture Design Review Results** - Implementability assessment and architectural recommendations
-2. **Compliance percentage by checklist section** (all 16 sections including platform engineering)
-3. **Detailed findings for each non-compliant item** across foundation and platform components
-4. **Platform integration validation results** documenting component interoperability
-5. **Remediation recommendations with priority levels** based on platform impact
-6. **BMad integration assessment results** for complete platform stack
-7. **Clear signoff recommendation** for platform deployment readiness or architectural revision requirements
-8. **Next steps for implementation or remediation** prioritized by platform dependencies
-
-## Offer Advanced Self-Refinement & Elicitation Options
-
-Present the user with the following list of 'Advanced Reflective, Elicitation & Brainstorming Actions'. Explain that these are optional steps to help ensure quality, explore alternatives, and deepen the understanding of the current section before finalizing it and moving on. The user can select an action by number, or choose to skip this and proceed to finalize the section.
-
-"To ensure the quality of the current section: **[Specific Section Name]** and to ensure its robustness, explore alternatives, and consider all angles, I can perform any of the following actions. Please choose a number (8 to finalize and proceed):
-
-**Advanced Reflective, Elicitation & Brainstorming Actions I Can Take:**
-
-1. **Critical Security Assessment & Risk Analysis**
-2. **Platform Integration & Component Compatibility Evaluation**
-3. **Cross-Environment Consistency Review**
-4. **Technical Debt & Maintainability Analysis**
-5. **Compliance & Regulatory Alignment Deep Dive**
-6. **Cost Optimization & Resource Efficiency Analysis**
-7. **Operational Resilience & Platform Failure Mode Testing (Theoretical)**
-8. **Finalize this Section and Proceed.**
-
-After I perform the selected action, we can discuss the outcome and decide on any further revisions for this section."
-
-REPEAT by Asking the user if they would like to perform another Reflective, Elicitation & Brainstorming Action UNTIL the user indicates it is time to proceed to the next section (or selects #8)
-```
-
-### Task: review-infrastructure
-Source: .bmad-infrastructure-devops/tasks/review-infrastructure.md
-- How to use: "Use task review-infrastructure with the appropriate agent" and paste relevant parts as needed.
-
-```md
-<!-- Powered by BMAD™ Core -->
-
-# Infrastructure Review Task
-
-## Purpose
-
-To conduct a thorough review of existing infrastructure to identify improvement opportunities, security concerns, and alignment with best practices. This task helps maintain infrastructure health, optimize costs, and ensure continued alignment with organizational requirements.
-
-## Inputs
-
-- Current infrastructure documentation
-- Monitoring and logging data
-- Recent incident reports
-- Cost and performance metrics
-- `infrastructure-checklist.md` (primary review framework)
-
-## Key Activities & Instructions
-
-### 1. Confirm Interaction Mode
-
-- Ask the user: "How would you like to proceed with the infrastructure review? We can work:
-  A. **Incrementally (Default & Recommended):** We'll work through each section of the checklist methodically, documenting findings for each item before moving to the next section. This provides a thorough review.
-  B. **"YOLO" Mode:** I can perform a rapid assessment of all infrastructure components and present a comprehensive findings report. This is faster but may miss nuanced details."
-- Request the user to select their preferred mode and proceed accordingly.
-
-### 2. Prepare for Review
-
-- Gather and organize current infrastructure documentation
-- Access monitoring and logging systems for operational data
-- Review recent incident reports for recurring issues
-- Collect cost and performance metrics
-- <critical_rule>Establish review scope and boundaries with the user before proceeding</critical_rule>
-
-### 3. Conduct Systematic Review
-
-- **If "Incremental Mode" was selected:**
-  - For each section of the infrastructure checklist:
-    - **a. Present Section Focus:** Explain what aspects of infrastructure this section reviews
-    - **b. Work Through Items:** Examine each checklist item against current infrastructure
-    - **c. Document Current State:** Record how current implementation addresses or fails to address each item
-    - **d. Identify Gaps:** Document improvement opportunities with specific recommendations
-    - **e. [Offer Advanced Self-Refinement & Elicitation Options](#offer-advanced-self-refinement--elicitation-options)**
-    - **f. Section Summary:** Provide an assessment summary before moving to the next section
-
-- **If "YOLO Mode" was selected:**
-  - Rapidly assess all infrastructure components
-  - Document key findings and improvement opportunities
-  - Present a comprehensive review report
-  - <important_note>After presenting the full review in YOLO mode, you MAY still offer the 'Advanced Reflective & Elicitation Options' menu for deeper investigation of specific areas with issues.</important_note>
-
-### 4. Generate Findings Report
-
-- Summarize review findings by category (Security, Performance, Cost, Reliability, etc.)
-- Prioritize identified issues (Critical, High, Medium, Low)
-- Document recommendations with estimated effort and impact
-- Create an improvement roadmap with suggested timelines
-- Highlight cost optimization opportunities
-
-### 5. BMad Integration Assessment
-
-- Evaluate how current infrastructure supports other BMad agents:
-  - **Development Support:** Assess how infrastructure enables Frontend Dev (Mira), Backend Dev (Enrique), and Full Stack Dev workflows
-  - **Product Alignment:** Verify infrastructure supports PRD requirements from Product Owner (Oli)
-  - **Architecture Compliance:** Check if implementation follows Architect (Alphonse) decisions
-  - Document any gaps in BMad integration
-
-### 6. Architectural Escalation Assessment
-
-- **DevOps/Platform → Architect Escalation Review:**
-  - Evaluate review findings for issues requiring architectural intervention:
-    - **Technical Debt Escalation:**
-      - Identify infrastructure technical debt that impacts system architecture
-      - Document technical debt items that require architectural redesign vs. operational fixes
-      - Assess cumulative technical debt impact on system maintainability and scalability
-    - **Performance/Security Issue Escalation:**
-      - Identify performance bottlenecks that require architectural solutions (not just operational tuning)
-      - Document security vulnerabilities that need architectural security pattern changes
-      - Assess capacity and scalability issues requiring architectural scaling strategy revision
-    - **Technology Evolution Escalation:**
-      - Identify outdated technologies that need architectural migration planning
-      - Document new technology opportunities that could improve system architecture
-      - Assess technology compatibility issues requiring architectural integration strategy changes
-  - **Escalation Decision Matrix:**
-    - **Critical Architectural Issues:** Require immediate Architect Agent involvement for system redesign
-    - **Significant Architectural Concerns:** Recommend Architect Agent review for potential architecture evolution
-    - **Operational Issues:** Can be addressed through operational improvements without architectural changes
-    - **Unclear/Ambiguous Issues:** When escalation level is uncertain, consult with user for guidance and decision
-  - Document escalation recommendations with clear justification and impact assessment
-  - <critical_rule>If escalation classification is unclear or ambiguous, HALT and ask user for guidance on appropriate escalation level and approach</critical_rule>
-
-### 7. Present and Plan
-
-- Prepare an executive summary of key findings
-- Create detailed technical documentation for implementation teams
-- Develop an action plan for critical and high-priority items
-- **Prepare Architectural Escalation Report** (if applicable):
-  - Document all findings requiring Architect Agent attention
-  - Provide specific recommendations for architectural changes or reviews
-  - Include impact assessment and priority levels for architectural work
-  - Prepare escalation summary for Architect Agent collaboration
-- Schedule follow-up reviews for specific areas
-- <important_note>Present findings in a way that enables clear decision-making on next steps and escalation needs.</important_note>
-
-### 8. Execute Escalation Protocol
-
-- **If Critical Architectural Issues Identified:**
-  - **Immediate Escalation to Architect Agent:**
-    - Present architectural escalation report with critical findings
-    - Request architectural review and potential redesign for identified issues
-    - Collaborate with Architect Agent on priority and timeline for architectural changes
-    - Document escalation outcomes and planned architectural work
-- **If Significant Architectural Concerns Identified:**
-  - **Scheduled Architectural Review:**
-    - Prepare detailed technical findings for Architect Agent review
-    - Request architectural assessment of identified concerns
-    - Schedule collaborative planning session for potential architectural evolution
-    - Document architectural recommendations and planned follow-up
-- **If Only Operational Issues Identified:**
-  - Proceed with operational improvement planning without architectural escalation
-  - Monitor for future architectural implications of operational changes
-- **If Unclear/Ambiguous Escalation Needed:**
-  - **User Consultation Required:**
-    - Present unclear findings and escalation options to user
-    - Request user guidance on appropriate escalation level and approach
-    - Document user decision and rationale for escalation approach
-    - Proceed with user-directed escalation path
-- <critical_rule>All critical architectural escalations must be documented and acknowledged by Architect Agent before proceeding with implementation</critical_rule>
-
-## Output
-
-A comprehensive infrastructure review report that includes:
-
-1. **Current state assessment** for each infrastructure component
-2. **Prioritized findings** with severity ratings
-3. **Detailed recommendations** with effort/impact estimates
-4. **Cost optimization opportunities**
-5. **BMad integration assessment**
-6. **Architectural escalation assessment** with clear escalation recommendations
-7. **Action plan** for critical improvements and architectural work
-8. **Escalation documentation** for Architect Agent collaboration (if applicable)
-
-## Offer Advanced Self-Refinement & Elicitation Options
-
-Present the user with the following list of 'Advanced Reflective, Elicitation & Brainstorming Actions'. Explain that these are optional steps to help ensure quality, explore alternatives, and deepen the understanding of the current section before finalizing it and moving on. The user can select an action by number, or choose to skip this and proceed to finalize the section.
-
-"To ensure the quality of the current section: **[Specific Section Name]** and to ensure its robustness, explore alternatives, and consider all angles, I can perform any of the following actions. Please choose a number (8 to finalize and proceed):
-
-**Advanced Reflective, Elicitation & Brainstorming Actions I Can Take:**
-
-1. **Root Cause Analysis & Pattern Recognition**
-2. **Industry Best Practice Comparison**
-3. **Future Scalability & Growth Impact Assessment**
-4. **Security Vulnerability & Threat Model Analysis**
-5. **Operational Efficiency & Automation Opportunities**
-6. **Cost Structure Analysis & Optimization Strategy**
-7. **Compliance & Governance Gap Assessment**
-8. **Finalize this Section and Proceed.**
-
-After I perform the selected action, we can discuss the outcome and decide on any further revisions for this section."
-
-REPEAT by Asking the user if they would like to perform another Reflective, Elicitation & Brainstorming Action UNTIL the user indicates it is time to proceed to the next section (or selects #8)
-```
-
-### Task: execute-checklist
-Source: .bmad-infrastructure-devops/tasks/execute-checklist.md
-- How to use: "Use task execute-checklist with the appropriate agent" and paste relevant parts as needed.
-
-```md
-<!-- Powered by BMAD™ Core -->
-
-# Checklist Validation Task
-
-This task provides instructions for validating documentation against checklists. The agent MUST follow these instructions to ensure thorough and systematic validation of documents.
-
-## Available Checklists
-
-If the user asks or does not specify a specific checklist, list the checklists available to the agent persona. If the task is being run not with a specific agent, tell the user to check the .bmad-infrastructure-devops/checklists folder to select the appropriate one to run.
-
-## Instructions
-
-1. **Initial Assessment**
-   - If user or the task being run provides a checklist name:
-     - Try fuzzy matching (e.g. "architecture checklist" -> "architect-checklist")
-     - If multiple matches found, ask user to clarify
-     - Load the appropriate checklist from .bmad-infrastructure-devops/checklists/
-   - If no checklist specified:
-     - Ask the user which checklist they want to use
-     - Present the available options from the files in the checklists folder
-   - Confirm if they want to work through the checklist:
-     - Section by section (interactive mode - very time consuming)
-     - All at once (YOLO mode - recommended for checklists, there will be a summary of sections at the end to discuss)
-
-2. **Document and Artifact Gathering**
-   - Each checklist will specify its required documents/artifacts at the beginning
-   - Follow the checklist's specific instructions for what to gather, generally a file can be resolved in the docs folder, if not or unsure, halt and ask or confirm with the user.
-
-3. **Checklist Processing**
-
-   If in interactive mode:
-   - Work through each section of the checklist one at a time
-   - For each section:
-     - Review all items in the section following instructions for that section embedded in the checklist
-     - Check each item against the relevant documentation or artifacts as appropriate
-     - Present summary of findings for that section, highlighting warnings, errors and non applicable items (rationale for non-applicability).
-     - Get user confirmation before proceeding to next section or if any thing major do we need to halt and take corrective action
-
-   If in YOLO mode:
-   - Process all sections at once
-   - Create a comprehensive report of all findings
-   - Present the complete analysis to the user
-
-4. **Validation Approach**
-
-   For each checklist item:
-   - Read and understand the requirement
-   - Look for evidence in the documentation that satisfies the requirement
-   - Consider both explicit mentions and implicit coverage
-   - Aside from this, follow all checklist llm instructions
-   - Mark items as:
-     - ✅ PASS: Requirement clearly met
-     - ❌ FAIL: Requirement not met or insufficient coverage
-     - ⚠️ PARTIAL: Some aspects covered but needs improvement
-     - N/A: Not applicable to this case
-
-5. **Section Analysis**
-
-   For each section:
-   - think step by step to calculate pass rate
-   - Identify common themes in failed items
-   - Provide specific recommendations for improvement
-   - In interactive mode, discuss findings with user
-   - Document any user decisions or explanations
-
-6. **Final Report**
-
-   Prepare a summary that includes:
-   - Overall checklist completion status
-   - Pass rates by section
-   - List of failed items with context
-   - Specific recommendations for improvement
-   - Any sections or items marked as N/A with justification
-
-## Checklist Execution Methodology
-
-Each checklist now contains embedded LLM prompts and instructions that will:
-
-1. **Guide thorough thinking** - Prompts ensure deep analysis of each section
-2. **Request specific artifacts** - Clear instructions on what documents/access is needed
-3. **Provide contextual guidance** - Section-specific prompts for better validation
-4. **Generate comprehensive reports** - Final summary with detailed findings
-
-The LLM will:
-
-- Execute the complete checklist validation
-- Present a final report with pass/fail rates and key findings
-- Offer to provide detailed analysis of any section, especially those with warnings or failures
-```
-
-### Task: create-doc
-Source: .bmad-infrastructure-devops/tasks/create-doc.md
-- How to use: "Use task create-doc with the appropriate agent" and paste relevant parts as needed.
-
-```md
-<!-- Powered by BMAD™ Core -->
-
-# Create Document from Template (YAML Driven)
-
-## ⚠️ CRITICAL EXECUTION NOTICE ⚠️
-
-**THIS IS AN EXECUTABLE WORKFLOW - NOT REFERENCE MATERIAL**
-
-When this task is invoked:
-
-1. **DISABLE ALL EFFICIENCY OPTIMIZATIONS** - This workflow requires full user interaction
-2. **MANDATORY STEP-BY-STEP EXECUTION** - Each section must be processed sequentially with user feedback
-3. **ELICITATION IS REQUIRED** - When `elicit: true`, you MUST use the 1-9 format and wait for user response
-4. **NO SHORTCUTS ALLOWED** - Complete documents cannot be created without following this workflow
-
-**VIOLATION INDICATOR:** If you create a complete document without user interaction, you have violated this workflow.
-
-## Critical: Template Discovery
-
-If a YAML Template has not been provided, list all templates from .bmad-core/templates or ask the user to provide another.
-
-## CRITICAL: Mandatory Elicitation Format
-
-**When `elicit: true`, this is a HARD STOP requiring user interaction:**
-
-**YOU MUST:**
-
-1. Present section content
-2. Provide detailed rationale (explain trade-offs, assumptions, decisions made)
-3. **STOP and present numbered options 1-9:**
-   - **Option 1:** Always "Proceed to next section"
-   - **Options 2-9:** Select 8 methods from data/elicitation-methods
-   - End with: "Select 1-9 or just type your question/feedback:"
-4. **WAIT FOR USER RESPONSE** - Do not proceed until user selects option or provides feedback
-
-**WORKFLOW VIOLATION:** Creating content for elicit=true sections without user interaction violates this task.
-
-**NEVER ask yes/no questions or use any other format.**
-
-## Processing Flow
-
-1. **Parse YAML template** - Load template metadata and sections
-2. **Set preferences** - Show current mode (Interactive), confirm output file
-3. **Process each section:**
-   - Skip if condition unmet
-   - Check agent permissions (owner/editors) - note if section is restricted to specific agents
-   - Draft content using section instruction
-   - Present content + detailed rationale
-   - **IF elicit: true** → MANDATORY 1-9 options format
-   - Save to file if possible
-4. **Continue until complete**
-
-## Detailed Rationale Requirements
-
-When presenting section content, ALWAYS include rationale that explains:
-
-- Trade-offs and choices made (what was chosen over alternatives and why)
-- Key assumptions made during drafting
-- Interesting or questionable decisions that need user attention
-- Areas that might need validation
-
-## Elicitation Results Flow
-
-After user selects elicitation method (2-9):
-
-1. Execute method from data/elicitation-methods
-2. Present results with insights
-3. Offer options:
-   - **1. Apply changes and update section**
-   - **2. Return to elicitation menu**
-   - **3. Ask any questions or engage further with this elicitation**
-
-## Agent Permissions
-
-When processing sections with agent permission fields:
-
-- **owner**: Note which agent role initially creates/populates the section
-- **editors**: List agent roles allowed to modify the section
-- **readonly**: Mark sections that cannot be modified after creation
-
-**For sections with restricted access:**
-
-- Include a note in the generated document indicating the responsible agent
-- Example: "_(This section is owned by dev-agent and can only be modified by dev-agent)_"
-
-## YOLO Mode
-
-User can type `#yolo` to toggle to YOLO mode (process all sections at once).
-
-## CRITICAL REMINDERS
-
-**❌ NEVER:**
-
-- Ask yes/no questions for elicitation
-- Use any format other than 1-9 numbered options
-- Create new elicitation methods
-
-**✅ ALWAYS:**
-
-- Use exact 1-9 format when elicit: true
-- Select options 2-9 from data/elicitation-methods only
-- Provide detailed rationale explaining decisions
-- End with "Select 1-9 or just type your question/feedback:"
-```
-
-<!-- END: BMAD-AGENTS -->
-
-
--------------------------------------------------
-
+=== GBA PROJECT CONTEXT ===
+Date: 2026-01-07T13:16:38.333Z
+
+--- FICHIER CRITIQUE : .cursorrules ---
+# ⚡ GBA PLATFORM - SYSTEM CONTEXT
+
+## 1. PROJECT IDENTITY
+- **Name:** Groupement Bruche Ackerland (GBA).
+- **Type:** Plateforme Club Élite (Vitrine + E-commerce + Intranet).
+- **Vibe:** "Monumental", "Cyber-Sport", "Dark Mode" (Public), "Paper/Light" (Admin).
+- **Colors:**
+  - Public: `#020202` (Fond), `#0065BD` (Bleu GBA/Néon), White.
+  - Admin: `#f7f5ef` (Fond Papier), Slate-900 (Texte).
+- **Fonts:** `Teko` (Titres Upper), `Inter` (Corps), `Cinzel` (Narratif/Luxe).
+
+## 2. TECH STACK (STRICT)
+- **Framework:** Next.js 16 (App Router).
+- **Language:** TypeScript.
+- **Styling:** Tailwind CSS v4.
+- **Animations:** Framer Motion (Indispensable).
+- **Backend:** Supabase (Auth & DB).
+- **Icons:** Lucide React.
+
+## 3. FILE STRUCTURE & ARCHITECTURE
+- `app/page.tsx` -> **HOME** (Public). Dark Mode. Hero Parallax, Marquee, News 3D.
+- `app/boutique/page.tsx` -> **SHOP** (Public). Dark Mode. Grid Produits, Capsules.
+- `app/login/page.tsx` -> **GATE** (Auth). Dark Mode. Transition vers l'intranet.
+- `app/dashboard/` -> **INTRANET** (Privé). Light Mode.
+  - `effectif/page.tsx`: Gestion joueurs, cartes interactives.
+- `utils/supabase.ts` -> Client Supabase.
+
+## 4. DATABASE SCHEMA (Supabase)
+- **joueurs:** `id`, `nom`, `prenom`, `poste`, `numero`, `team_id`.
+- **equipes:** `id`, `nom`.
+- **matchs:** `id`, `date`, `adversaire`, `score`.
+- **news:** `id`, `titre`, `image_url`.
+
+## 5. CODING RULES (NON-NEGOTIABLE)
+1.  **SURGICAL MODE 🔪:** Ne jamais réécrire un fichier entier. Donner UNIQUEMENT le bloc modifié avec des repères clairs.
+2.  **REVERSIBILITY:** Ne jamais supprimer une feature sans commenter d'abord.
+3.  **UI INTEGRITY:**
+    - Le site PUBLIC doit rester `#020202`.
+    - L'INTRANET doit rester `#f7f5ef`.
+4.  **DATA:** Pas de JSON en dur pour les données dynamiques (Matchs, Joueurs). Utiliser Supabase ou API.
+
+## 6. CURRENT STATUS (Updated: 2026-01-06)
+- [x] Home Page (Elite Design).
+- [x] Boutique (Vitrine).
+- [x] Login Page (UI Only, Logic connected to Supabase).
+- [x] Dashboard Effectif (UI Card Player).
+- [ ] Scraping FFF (Script JS existant mais pas encore intégré en API Route).
+- [ ] Filtrage Effectif par Coach (Logique `team_id` à implémenter).
 
 --- FICHIER : app\boutique\page.tsx ---
 'use client'
@@ -3108,8 +531,6 @@ export default function BoutiquePage() {
   )
 }
 
--------------------------------------------------
-
 
 --- FICHIER : app\dashboard\effectif\page.tsx ---
 'use client'
@@ -3120,17 +541,14 @@ import Link from 'next/link'
 import { supabase } from '@/utils/supabase'
 import {
   ArrowLeft,
-  ArrowUpRight,
   Banknote,
-  Calendar,
   CheckCircle2,
-  Flame,
   HeartPulse,
   Shield,
-  Sparkles,
   TrendingUp,
   User,
   Users,
+  Lock // Ajout de l'icône de sécurité
 } from 'lucide-react'
 import { Teko, Inter, Cinzel } from 'next/font/google'
 import { motion, useMotionTemplate, useMotionValue } from 'framer-motion'
@@ -3139,6 +557,7 @@ const teko = Teko({ subsets: ['latin'], weight: ['400', '500', '600', '700'] })
 const inter = Inter({ subsets: ['latin'] })
 const cinzel = Cinzel({ subsets: ['latin'], weight: ['400', '600', '700'] })
 
+// --- COMPOSANT CARTE JOUEUR (Inchangé) ---
 function PlayerCard({ joueur }: { joueur: any }) {
   const mouseX = useMotionValue(0)
   const mouseY = useMotionValue(0)
@@ -3171,7 +590,7 @@ function PlayerCard({ joueur }: { joueur: any }) {
         <div className="flex justify-between items-start">
           <div className="flex flex-col">
             <span className="text-[10px] font-bold text-[#0065BD] uppercase tracking-[0.3em] mb-2">
-              {joueur.poste || 'Recrue'}
+              {joueur.poste || 'Joueur'}
             </span>
             <h3 className={`${teko.className} text-3xl font-medium text-slate-900 leading-none uppercase tracking-wide`}>
               {joueur.nom}
@@ -3181,7 +600,7 @@ function PlayerCard({ joueur }: { joueur: any }) {
             </p>
           </div>
           <div className="w-10 h-10 rounded-full border border-slate-200 flex items-center justify-center bg-white/80">
-            <span className={`${teko.className} text-lg pt-1 text-slate-700`}>88</span>
+            <span className={`${teko.className} text-lg pt-1 text-slate-700`}>{joueur.note_globale || '-'}</span>
           </div>
         </div>
 
@@ -3192,26 +611,27 @@ function PlayerCard({ joueur }: { joueur: any }) {
           >
             {joueur.numero || '--'}
           </div>
-          <div className="relative z-10 w-20 h-20 bg-gradient-to-b from-white to-slate-100 rounded-full flex items-center justify-center border border-slate-200 shadow-xl group-hover:scale-110 transition-transform duration-500">
-            <User size={36} className="text-slate-500" />
-            <div className="absolute -bottom-1 -right-1 w-8 h-8 bg-white rounded-full border border-slate-200 p-1">
-              <Image src="/brand/logo.png" alt="logo" width={32} height={32} className="object-contain" />
-            </div>
+          <div className="relative z-10 w-20 h-20 bg-gradient-to-b from-white to-slate-100 rounded-full flex items-center justify-center border border-slate-200 shadow-xl group-hover:scale-110 transition-transform duration-500 overflow-hidden">
+             {joueur.photo_url ? (
+                 <Image src={joueur.photo_url} alt={joueur.nom} fill className="object-cover" />
+             ) : (
+                 <User size={36} className="text-slate-500" />
+             )}
           </div>
         </div>
 
         <div className="mt-4 pt-4 border-t border-slate-200 grid grid-cols-3 gap-2 text-center">
           <div className="flex flex-col">
             <span className="text-[9px] uppercase text-slate-400 tracking-widest">Vitesse</span>
-            <span className="text-slate-900 font-bold text-sm">84</span>
+            <span className="text-slate-900 font-bold text-sm">-</span>
           </div>
           <div className="flex flex-col">
             <span className="text-[9px] uppercase text-slate-400 tracking-widest">Tir</span>
-            <span className="text-slate-900 font-bold text-sm">79</span>
+            <span className="text-slate-900 font-bold text-sm">-</span>
           </div>
           <div className="flex flex-col">
             <span className="text-[9px] uppercase text-slate-400 tracking-widest">Phys</span>
-            <span className="text-slate-900 font-bold text-sm">81</span>
+            <span className="text-slate-900 font-bold text-sm">-</span>
           </div>
         </div>
       </div>
@@ -3219,78 +639,137 @@ function PlayerCard({ joueur }: { joueur: any }) {
   )
 }
 
+// --- PAGE PRINCIPALE (SÉCURISÉE) ---
 export default function EffectifPage() {
   const [joueurs, setJoueurs] = useState<any[]>([])
   const [loading, setLoading] = useState(true)
+  const [teamInfo, setTeamInfo] = useState<any>(null)
+  const [isLocked, setIsLocked] = useState(false) // État pour le verrouillage
 
   useEffect(() => {
-    async function getJoueurs() {
-      const { data } = await supabase.from('joueurs').select('*')
-      if (data) setJoueurs(data)
-      setLoading(false)
+    async function getMySquad() {
+      try {
+        setLoading(true)
+        
+        // 1. Utilisateur connecté
+        const { data: { user } } = await supabase.auth.getUser()
+        if (!user) return
+
+        console.log("Coach connecté:", user.email)
+
+        // 2. Profil + Sécurité (est_valide)
+        const { data: profile, error: profileError } = await supabase
+          .from('profiles')
+          .select('equipe_id, est_valide') // On demande aussi le statut de validation
+          .eq('id', user.id)
+          .single()
+
+        if (profileError || !profile) {
+          console.error("Impossible de récupérer le profil:", profileError)
+          return
+        }
+
+        // SÉCURITÉ : Si le compte n'est pas validé par le club
+        if (profile.est_valide === false) {
+          setIsLocked(true) // On verrouille
+          setLoading(false)
+          return // On arrête le chargement ici
+        }
+
+        const myTeamId = profile.equipe_id
+        console.log("ID Équipe trouvé:", myTeamId)
+
+        if (myTeamId) {
+          // 3. Joueurs de l'équipe
+          const { data: myPlayers, error: playersError } = await supabase
+            .from('joueurs')
+            .select('*')
+            .eq('equipe_id', myTeamId) // Assure-toi que c'est 'equipe_id' dans ta table joueurs
+            .order('nom', { ascending: true })
+
+          if (playersError) {
+             console.error("Erreur chargement joueurs:", playersError)
+          } else {
+             setJoueurs(myPlayers || [])
+          }
+
+          // 4. Infos Équipe
+          const { data: teamData } = await supabase
+            .from('equipes') 
+            .select('*')
+            .eq('id', myTeamId)
+            .single()
+            
+          if (teamData) setTeamInfo(teamData)
+          
+        } else {
+          console.warn("Ce coach n'a pas d'equipe_id assigné dans son profil.")
+        }
+
+      } catch (error) {
+        console.error("Crash complet:", error)
+      } finally {
+        setLoading(false)
+      }
     }
-    getJoueurs()
+    
+    getMySquad()
   }, [])
 
+
   const modules = [
-    {
-      title: 'Effectif',
-      description: 'Fiches, postes, numeros et disponibilites.',
-      icon: Users,
-      accent: 'text-[#0065BD]',
-      href: '/dashboard/effectif',
-      status: 'Actif',
-    },
-    {
-      title: 'Presence',
-      description: 'Presence aux seances, absences et retards.',
-      icon: CheckCircle2,
-      accent: 'text-emerald-600',
-      href: '#',
-      status: 'Bientot',
-    },
-    {
-      title: 'Blessures',
-      description: 'Suivi medical, reprises, adaptations.',
-      icon: HeartPulse,
-      accent: 'text-rose-600',
-      href: '#',
-      status: 'Bientot',
-    },
-    {
-      title: 'Cotisation',
-      description: 'Reglements, relances et suivi club.',
-      icon: Banknote,
-      accent: 'text-amber-600',
-      href: '#',
-      status: 'Bientot',
-    },
+    { title: 'Effectif', description: 'Fiches, postes, numeros et disponibilites.', icon: Users, accent: 'text-[#0065BD]', href: '/dashboard/effectif', status: 'Actif' },
+    // ... autres modules
   ]
 
+  // --- ÉCRAN DE SÉCURITÉ (SI BLOQUÉ) ---
+  if (isLocked) {
+    return (
+      <main className={`min-h-screen flex items-center justify-center bg-[#0a0a0a] text-white ${inter.className}`}>
+        <div className="max-w-md text-center p-8 border border-white/10 rounded-2xl bg-white/5 backdrop-blur-md relative overflow-hidden">
+            {/* Petit effet de fond */}
+            <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-amber-500 to-transparent opacity-50"></div>
+            
+            <div className="w-20 h-20 bg-amber-500/10 rounded-full flex items-center justify-center mx-auto mb-6 border border-amber-500/20 shadow-[0_0_30px_rgba(245,158,11,0.2)]">
+                <Lock className="text-amber-500" size={36} />
+            </div>
+            
+            <h1 className={`${teko.className} text-5xl uppercase mb-2 tracking-wide`}>Accès en attente</h1>
+            
+            <p className="text-slate-400 mb-8 leading-relaxed text-sm">
+                Votre compte coach a bien été créé.<br/>
+                Par mesure de sécurité, l'accès aux données des joueurs doit être validé par un administrateur du club.
+            </p>
+            
+            <div className="flex flex-col gap-3">
+                <div className="text-[10px] uppercase tracking-[0.3em] text-amber-500/60 font-bold border-t border-white/5 pt-6">
+                    Groupement Bruche Ackerland
+                </div>
+                <Link href="/" className="text-xs text-slate-600 hover:text-white transition-colors">
+                    Retour à l'accueil
+                </Link>
+            </div>
+        </div>
+      </main>
+    )
+  }
+
+  // --- ÉCRAN NORMAL (SI VALIDÉ) ---
   return (
     <main className={`min-h-screen relative overflow-hidden bg-[#f7f5ef] text-slate-900 ${inter.className} selection:bg-[#0065BD] selection:text-white`}>
-      <div className="absolute inset-0">
+      {/* Background */}
+      <div className="absolute inset-0 pointer-events-none">
         <div className="absolute inset-0 bg-gradient-to-b from-[#f7f5ef] via-[#eef3ff] to-[#f7f2ea]"></div>
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(0,101,189,0.16),_transparent_55%)]"></div>
-        <div
-          className="absolute inset-0 opacity-[0.18]"
-          style={{
-            backgroundImage:
-              'linear-gradient(to right, rgba(15,23,42,0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(15,23,42,0.08) 1px, transparent 1px)',
-            backgroundSize: '80px 80px',
-          }}
-        ></div>
         <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-[0.08]"></div>
-        <div className="absolute -top-[20%] right-[-10%] w-[45vw] h-[45vw] bg-[#0065BD]/20 blur-[180px] rounded-full"></div>
       </div>
 
       <div className="relative z-10 mx-auto w-full max-w-7xl px-6 py-12">
+        
+        {/* HEADER */}
         <header className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <div className="flex items-center gap-6">
-            <Link
-              href="/"
-              className="group flex items-center justify-center w-12 h-12 rounded-full border border-slate-200 bg-white/80 hover:bg-[#0065BD] hover:border-[#0065BD] transition-all"
-            >
+            <Link href="/" className="group flex items-center justify-center w-12 h-12 rounded-full border border-slate-200 bg-white/80 hover:bg-[#0065BD] hover:border-[#0065BD] transition-all">
               <ArrowLeft size={18} className="text-slate-600 group-hover:text-white transition-colors" />
             </Link>
             <div>
@@ -3299,177 +778,87 @@ export default function EffectifPage() {
                 <div className="text-[10px] uppercase tracking-[0.4em] text-slate-500">Plateforme club</div>
               </div>
               <h1 className={`${teko.className} text-6xl md:text-7xl uppercase leading-[0.8] mt-4`}>
-                Command Center
+                {teamInfo ? teamInfo.nom : 'Command Center'}
               </h1>
               <p className={`${cinzel.className} text-slate-600 mt-3 max-w-xl`}>
-                Le terrain se pilote ici. Effectif, presence, blessures, cotisations et impact quotidien.
+                Gestion de l'effectif {teamInfo ? ` - Catégorie ${teamInfo.categorie || teamInfo.short_name || ''}` : ''}
               </p>
             </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
             <div className="flex items-center gap-2 px-4 py-2 bg-white/80 rounded-full border border-slate-200 text-xs uppercase tracking-[0.3em] text-slate-500">
-              <Shield size={14} className="text-[#0065BD]" />
-              GBA official
+              <Shield size={14} className="text-[#0065BD]" /> GBA official
             </div>
             <div className="flex items-center gap-2 px-4 py-2 bg-white/80 rounded-full border border-slate-200 text-xs uppercase tracking-[0.3em] text-slate-500">
-              <TrendingUp size={14} className="text-emerald-600" />
-              Saison 2025-2026
-            </div>
-            <div className="flex items-center gap-2 px-4 py-2 bg-white/80 rounded-full border border-slate-200 text-xs uppercase tracking-[0.3em] text-slate-500">
-              <Sparkles size={14} className="text-[#0065BD]" />
-              Acces coach
+              <TrendingUp size={14} className="text-emerald-600" /> Saison 2025-2026
             </div>
           </div>
         </header>
 
+        {/* STATS RAPIDES */}
         <section className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <div className="rounded-2xl border border-slate-200 bg-white/80 p-5 shadow-[0_8px_20px_rgba(15,23,42,0.06)]">
             <div className="text-[10px] uppercase tracking-[0.3em] text-slate-500">Effectif</div>
-            <div className={`${teko.className} text-4xl mt-3 text-slate-900`}>
-              {joueurs.length}
-            </div>
-            <div className="text-sm text-slate-500">Joueurs actifs</div>
+            <div className={`${teko.className} text-4xl mt-3 text-slate-900`}>{joueurs.length}</div>
+            <div className="text-sm text-slate-500">Joueurs assignés</div>
           </div>
           <div className="rounded-2xl border border-slate-200 bg-white/80 p-5 shadow-[0_8px_20px_rgba(15,23,42,0.06)]">
             <div className="text-[10px] uppercase tracking-[0.3em] text-slate-500">Presence</div>
-            <div className={`${teko.className} text-4xl mt-3 text-slate-900`}>92%</div>
-            <div className="text-sm text-slate-500">Moyenne hebdo</div>
+            <div className={`${teko.className} text-4xl mt-3 text-slate-900`}>--%</div>
+            <div className="text-sm text-slate-500">En attente</div>
           </div>
           <div className="rounded-2xl border border-slate-200 bg-white/80 p-5 shadow-[0_8px_20px_rgba(15,23,42,0.06)]">
             <div className="text-[10px] uppercase tracking-[0.3em] text-slate-500">Blessures</div>
-            <div className={`${teko.className} text-4xl mt-3 text-slate-900`}>2</div>
-            <div className="text-sm text-slate-500">Suivi en cours</div>
+            <div className={`${teko.className} text-4xl mt-3 text-slate-900`}>0</div>
+            <div className="text-sm text-slate-500">Suivi actif</div>
           </div>
           <div className="rounded-2xl border border-slate-200 bg-white/80 p-5 shadow-[0_8px_20px_rgba(15,23,42,0.06)]">
-            <div className="text-[10px] uppercase tracking-[0.3em] text-slate-500">Cotisation</div>
-            <div className={`${teko.className} text-4xl mt-3 text-slate-900`}>87%</div>
-            <div className="text-sm text-slate-500">Regle a date</div>
+            <div className="text-[10px] uppercase tracking-[0.3em] text-slate-500">Prochain Match</div>
+            <div className={`${teko.className} text-2xl mt-3 text-slate-900 uppercase`}>Dimanche</div>
+            <div className="text-sm text-slate-500">15:00</div>
           </div>
         </section>
 
-        <section className="mt-12 grid gap-6 lg:grid-cols-[1.3fr_0.7fr]">
-          <div className="rounded-3xl border border-slate-200 bg-white/80 p-8 shadow-[0_20px_40px_rgba(15,23,42,0.08)]">
-            <div className="flex items-center justify-between">
-              <div>
-                <div className="text-[10px] uppercase tracking-[0.3em] text-slate-500">Modules coach</div>
-                <h2 className={`${teko.className} text-4xl uppercase mt-3`}>Pilotage rapide</h2>
-              </div>
-              <div className="flex items-center gap-2 text-xs uppercase tracking-[0.3em] text-slate-500">
-                <Flame size={14} className="text-[#0065BD]" />
-                Priorite
-              </div>
-            </div>
-
-            <div className="mt-6 grid gap-4 sm:grid-cols-2">
-              {modules.map((module) => {
-                const Icon = module.icon
-                return (
-                  <div
-                    key={module.title}
-                    className="rounded-2xl border border-slate-200 bg-white p-5 flex flex-col justify-between min-h-[180px] hover:shadow-[0_15px_30px_rgba(15,23,42,0.12)] transition-shadow"
-                  >
-                    <div>
-                      <div className="flex items-center justify-between">
-                        <div className={`w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center ${module.accent}`}>
-                          <Icon size={18} />
-                        </div>
-                        <span className="text-[10px] uppercase tracking-[0.3em] text-slate-400">{module.status}</span>
-                      </div>
-                      <h3 className={`${teko.className} text-2xl uppercase mt-4`}>{module.title}</h3>
-                      <p className="text-sm text-slate-500 mt-2">{module.description}</p>
-                    </div>
-                    {module.href === '/dashboard/effectif' ? (
-                      <Link
-                        href={module.href}
-                        className="mt-6 inline-flex items-center gap-2 text-xs uppercase tracking-[0.3em] text-[#0065BD] hover:text-slate-900 transition-colors"
-                      >
-                        Ouvrir <ArrowUpRight size={14} />
-                      </Link>
-                    ) : (
-                      <span className="mt-6 inline-flex items-center gap-2 text-xs uppercase tracking-[0.3em] text-slate-400">
-                        Disponible bientot
-                      </span>
-                    )}
-                  </div>
-                )
-              })}
-            </div>
-          </div>
-
-          <div className="rounded-3xl border border-slate-200 bg-white/80 p-8 shadow-[0_20px_40px_rgba(15,23,42,0.08)]">
-            <div className="text-[10px] uppercase tracking-[0.3em] text-slate-500">Pulse club</div>
-            <h2 className={`${teko.className} text-3xl uppercase mt-3`}>Focus du jour</h2>
-            <p className={`${cinzel.className} text-sm text-slate-600 mt-3`}>
-              Priorites staff et actions a suivre pour garder l'avantage.
-            </p>
-
-            <div className="mt-6 space-y-4">
-              <div className="flex items-start gap-3">
-                <div className="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-[#0065BD]">
-                  <Calendar size={18} />
-                </div>
-                <div>
-                  <div className="text-sm font-semibold text-slate-900">Seance de ce soir</div>
-                  <div className="text-xs text-slate-500">19:30 - terrain principal</div>
-                </div>
-              </div>
-              <div className="flex items-start gap-3">
-                <div className="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-emerald-600">
-                  <CheckCircle2 size={18} />
-                </div>
-                <div>
-                  <div className="text-sm font-semibold text-slate-900">Presence a confirmer</div>
-                  <div className="text-xs text-slate-500">3 joueurs en attente</div>
-                </div>
-              </div>
-              <div className="flex items-start gap-3">
-                <div className="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-rose-600">
-                  <HeartPulse size={18} />
-                </div>
-                <div>
-                  <div className="text-sm font-semibold text-slate-900">Suivi blessures</div>
-                  <div className="text-xs text-slate-500">2 retours progressifs</div>
-                </div>
-              </div>
-              <div className="flex items-start gap-3">
-                <div className="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-amber-600">
-                  <Banknote size={18} />
-                </div>
-                <div>
-                  <div className="text-sm font-semibold text-slate-900">Cotisations</div>
-                  <div className="text-xs text-slate-500">4 relances a lancer</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
+        {/* GRILLE EFFECTIF */}
         <section className="mt-14">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
             <div>
               <span className="text-[10px] uppercase tracking-[0.3em] text-slate-500">Effectif</span>
-              <h2 className={`${teko.className} text-5xl uppercase leading-[0.9]`}>Equipe</h2>
+              <h2 className={`${teko.className} text-5xl uppercase leading-[0.9]`}>Votre Équipe</h2>
             </div>
             <div className="flex items-center gap-3 text-xs uppercase tracking-[0.3em] text-slate-500">
               <Users size={14} className="text-[#0065BD]" />
-              Mise a jour en temps reel
+              {teamInfo ? `Joueurs ${teamInfo.nom}` : 'Chargement...'}
             </div>
           </div>
 
           {loading ? (
-            <div className="text-center mt-14 text-slate-400 uppercase tracking-[0.3em]">Chargement des donnees...</div>
+            <div className="text-center py-20">
+                <div className="animate-spin w-8 h-8 border-2 border-[#0065BD] border-t-transparent rounded-full mx-auto mb-4"></div>
+                <div className="text-slate-400 uppercase tracking-[0.3em] text-xs">Synchronisation...</div>
+            </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-              {joueurs.map((joueur) => (
-                <PlayerCard key={joueur.id} joueur={joueur} />
-              ))}
-              <div className="border border-dashed border-slate-300 rounded-2xl flex flex-col items-center justify-center p-10 hover:bg-white/70 hover:border-slate-400 transition-all cursor-pointer group">
-                <div className="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-                  <span className="text-2xl text-slate-400 font-light">+</span>
+              {/* Carte "Ajouter" */}
+              <div className="border border-dashed border-slate-300 rounded-2xl flex flex-col items-center justify-center p-10 hover:bg-white/70 hover:border-slate-400 transition-all cursor-pointer group min-h-[400px]">
+                <div className="w-16 h-16 rounded-full bg-slate-100 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform shadow-inner">
+                  <span className="text-4xl text-slate-400 font-light pb-2">+</span>
                 </div>
-                <p className="text-xs uppercase tracking-[0.3em] text-slate-500 group-hover:text-slate-700">Ajouter un joueur</p>
+                <p className="text-xs uppercase tracking-[0.3em] text-slate-500 group-hover:text-slate-700 font-bold">Ajouter un joueur</p>
               </div>
+
+              {/* Liste des Joueurs */}
+              {joueurs.length > 0 ? (
+                  joueurs.map((joueur) => (
+                    <PlayerCard key={joueur.id} joueur={joueur} />
+                  ))
+              ) : (
+                  <div className="col-span-full py-10 text-center text-slate-400 italic">
+                      Aucun joueur trouvé pour cette équipe ({teamInfo?.nom}).
+                      <br/>Vérifiez que les joueurs ont bien été importés avec le bon ID d'équipe.
+                  </div>
+              )}
             </div>
           )}
         </section>
@@ -3478,17 +867,12 @@ export default function EffectifPage() {
   )
 }
 
--------------------------------------------------
-
-
 --- FICHIER : app\dashboard\page.tsx ---
 'use client'
 
 import EffectifPage from './effectif/page'
 
 export default EffectifPage
-
--------------------------------------------------
 
 
 --- FICHIER : app\globals.css ---
@@ -3576,8 +960,394 @@ body {
   background-size: 60px 60px;
 }
 
--------------------------------------------------
 
+--- FICHIER : app\inscription\page.tsx ---
+'use client'
+
+import { useEffect, useState } from 'react'
+import Image from 'next/image'
+import Link from 'next/link'
+import { useRouter } from 'next/navigation'
+import { ArrowRight, Crown, Flame, Lock, Mail, Shield, Sparkles, User } from 'lucide-react'
+import { Teko, Inter, Cinzel } from 'next/font/google'
+import { supabase } from '@/utils/supabase'
+
+const teko = Teko({ subsets: ['latin'], weight: ['300', '400', '500', '600', '700'] })
+const inter = Inter({ subsets: ['latin'] })
+const cinzel = Cinzel({ subsets: ['latin'], weight: ['400', '600', '700'] })
+
+type Team = {
+  id: string
+  nom: string
+  categorie?: string | null
+}
+
+export default function InscriptionPage() {
+  const router = useRouter()
+  
+  // États du formulaire
+  const [prenom, setPrenom] = useState('')
+  const [nom, setNom] = useState('')
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [confirmPassword, setConfirmPassword] = useState('')
+  
+  // États de sélection d'équipe
+  const [selectedTeam, setSelectedTeam] = useState<string | null>(null)
+  const [teams, setTeams] = useState<Team[]>([])
+  const [teamsLoading, setTeamsLoading] = useState(true)
+  const [teamsError, setTeamsError] = useState<string | null>(null)
+  
+  // États de soumission
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+  const [success, setSuccess] = useState<string | null>(null)
+
+  // Chargement des équipes au démarrage
+  useEffect(() => {
+    let active = true
+
+    async function loadTeams() {
+      setTeamsLoading(true)
+      setTeamsError(null)
+
+      const { data, error } = await supabase
+        .from('equipes')
+        .select('id, nom, short_name')
+        .order('nom', { ascending: true })
+
+      if (!active) return
+
+      if (error) {
+        console.error('Erreur équipes:', error)
+        setTeamsError('Impossible de charger les équipes pour le moment.')
+        setTeams([])
+      } else {
+        setTeams(data || [])
+      }
+
+      setTeamsLoading(false)
+    }
+
+    loadTeams()
+
+    return () => {
+      active = false
+    }
+  }, [])
+
+  // Gestion de l'inscription
+  const handleSignUp = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setLoading(true)
+    setError(null)
+    setSuccess(null)
+
+    // 1. Validation basique
+    if (password !== confirmPassword) {
+      setError('Les mots de passe ne correspondent pas.')
+      setLoading(false)
+      return
+    }
+
+    const cleanPrenom = prenom.trim()
+    const cleanNom = nom.trim()
+    
+    // 2. Préparation des métadonnées pour le Trigger SQL
+    // Le trigger va lire 'equipe_id' ici et l'insérer dans la table profiles automatiquement
+    const metadata: Record<string, any> = {
+      role: 'coach',
+      prenom: cleanPrenom,
+      nom: cleanNom,
+    }
+
+    if (cleanPrenom && cleanNom) {
+      metadata.full_name = `${cleanPrenom} ${cleanNom}`
+    }
+
+    if (selectedTeam) {
+      metadata.equipe_id = selectedTeam // C'est cette ligne qui fait le lien !
+    }
+
+    try {
+      // 3. Appel à Supabase Auth
+      const { data, error } = await supabase.auth.signUp({
+        email,
+        password,
+        options: {
+          data: metadata, // Envoi du paquet au serveur
+          emailRedirectTo: `${window.location.origin}/login`,
+        },
+      })
+
+      if (error) throw error
+
+      // 4. Gestion de la réussite
+      if (data.session) {
+        // Si l'auto-confirm est activé ou si la session est ouverte
+        router.push('/dashboard')
+        router.refresh()
+      } else {
+        // Si l'email confirmation est requis
+        setSuccess('Inscription réussie ! Vérifiez vos emails pour activer le compte.')
+      }
+
+    } catch (err: any) {
+      setError(err.message || "Une erreur est survenue lors de l'inscription.")
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const selectedTeamLabel = selectedTeam
+    ? teams.find((team) => team.id === selectedTeam)?.nom || 'Équipe sélectionnée'
+    : 'Affectation club'
+
+  return (
+    <main className={`min-h-screen relative overflow-hidden bg-[#020202] text-white ${inter.className}`}>
+      {/* --- BACKGROUND --- */}
+      <div className="absolute inset-0">
+        <Image src="/brand/hero.jpg" alt="GBA" fill className="object-cover" priority />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/55 to-[#020202]"></div>
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(0,101,189,0.4),_transparent_60%)]"></div>
+        <div className="absolute inset-0 bg-grid opacity-[0.08] mix-blend-overlay"></div>
+        <div className="absolute -top-[10%] right-[-10%] w-[50vw] h-[50vw] bg-white/10 blur-[200px] rounded-full opacity-60 animate-[pulse-glow_14s_ease-in-out_infinite]"></div>
+        <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-[0.05] mix-blend-overlay"></div>
+      </div>
+
+      <div className="relative z-10 mx-auto w-full max-w-6xl px-6 py-16">
+        
+        {/* --- NAVBAR SIMPLE --- */}
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <Link href="/" className={`${teko.className} text-lg md:text-xl font-medium tracking-widest uppercase hover:text-[#0065BD] transition-colors`}>
+            Groupement Bruche Ackerland
+          </Link>
+          <div className="flex items-center gap-6 text-xs uppercase tracking-[0.3em]">
+            <Link href="/login" className="text-white/70 hover:text-white transition-colors">
+              Connexion
+            </Link>
+            <Link href="/" className="text-white/60 hover:text-white transition-colors">
+              Retour au site
+            </Link>
+          </div>
+        </div>
+
+        <div className="mt-12 grid gap-10 md:grid-cols-[1.1fr_0.9fr] items-center">
+          
+          {/* --- COLONNE GAUCHE (INFO) --- */}
+          <div>
+            <div className="flex items-center gap-4">
+              <Image src="/brand/logo.png" alt="GBA" width={70} height={70} className="h-14 w-auto drop-shadow-2xl" />
+              <div>
+                <div className={`${teko.className} text-3xl uppercase`}>GBA</div>
+                <div className="text-[10px] uppercase tracking-[0.4em] text-white/50">Accès coach</div>
+              </div>
+            </div>
+
+            <h1 className={`${teko.className} text-5xl md:text-7xl uppercase leading-[0.9] mt-8`}>
+              Inscription coach
+            </h1>
+            <p className={`${cinzel.className} text-lg text-white/70 mt-5 max-w-xl`}>
+              Créez votre accès et prenez la main sur votre effectif. L'équipe peut être attribuée par le club ou choisie ici.
+            </p>
+
+            <div className="inline-flex items-center gap-2 mt-6 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-[10px] uppercase tracking-[0.3em] text-white/60">
+              <Sparkles size={14} className="text-[#0065BD]" />
+              Demande d'accès
+            </div>
+
+            <div className="mt-8 grid gap-4 sm:grid-cols-3">
+              <div className="rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-md">
+                <Shield size={18} className="text-[#0065BD]" />
+                <div className={`${teko.className} text-xl uppercase mt-3`}>Encadrement</div>
+                <p className="text-xs text-white/60 mt-2">Planifie les séances et anime le groupe.</p>
+              </div>
+              <div className="rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-md">
+                <Flame size={18} className="text-[#0065BD]" />
+                <div className={`${teko.className} text-xl uppercase mt-3`}>Transmission</div>
+                <p className="text-xs text-white/60 mt-2">Des valeurs claires et une progression continue.</p>
+              </div>
+              <div className="rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-md">
+                <Crown size={18} className="text-[#0065BD]" />
+                <div className={`${teko.className} text-xl uppercase mt-3`}>Impact</div>
+                <p className="text-xs text-white/60 mt-2">Objectifs, performance et esprit collectif.</p>
+              </div>
+            </div>
+          </div>
+
+          {/* --- COLONNE DROITE (FORMULAIRE) --- */}
+          <div className="relative">
+            <div className="absolute -inset-1 rounded-3xl bg-gradient-to-b from-white/20 via-white/10 to-transparent opacity-70 blur-2xl"></div>
+            <div className="relative rounded-3xl border border-white/10 bg-black/70 backdrop-blur-xl p-8 md:p-10 shadow-2xl">
+              <div className="mb-6">
+                <span className="text-[10px] uppercase tracking-[0.4em] text-white/50">GBA access</span>
+                <h2 className={`${teko.className} text-4xl uppercase mt-2`}>Inscription</h2>
+                <p className="text-sm text-white/60 mt-2">Création d'un compte coach.</p>
+              </div>
+
+              <form onSubmit={handleSignUp} className="space-y-5">
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div className="relative">
+                    <User className="absolute left-4 top-3.5 text-white/40" size={18} />
+                    <input
+                      type="text"
+                      autoComplete="given-name"
+                      placeholder="Prénom"
+                      value={prenom}
+                      onChange={(e) => setPrenom(e.target.value)}
+                      className="w-full rounded-xl bg-white/5 border border-white/10 py-3 pl-11 pr-4 text-white placeholder:text-white/40 focus:outline-none focus:border-[#0065BD] focus:ring-2 focus:ring-[#0065BD]/30 transition"
+                      required
+                    />
+                  </div>
+                  <div className="relative">
+                    <User className="absolute left-4 top-3.5 text-white/40" size={18} />
+                    <input
+                      type="text"
+                      autoComplete="family-name"
+                      placeholder="Nom"
+                      value={nom}
+                      onChange={(e) => setNom(e.target.value)}
+                      className="w-full rounded-xl bg-white/5 border border-white/10 py-3 pl-11 pr-4 text-white placeholder:text-white/40 focus:outline-none focus:border-[#0065BD] focus:ring-2 focus:ring-[#0065BD]/30 transition"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div className="relative">
+                  <Mail className="absolute left-4 top-3.5 text-white/40" size={18} />
+                  <input
+                    type="email"
+                    inputMode="email"
+                    autoComplete="email"
+                    placeholder="Email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    className="w-full rounded-xl bg-white/5 border border-white/10 py-3 pl-11 pr-4 text-white placeholder:text-white/40 focus:outline-none focus:border-[#0065BD] focus:ring-2 focus:ring-[#0065BD]/30 transition"
+                    required
+                  />
+                </div>
+
+                <div className="relative">
+                  <Lock className="absolute left-4 top-3.5 text-white/40" size={18} />
+                  <input
+                    type="password"
+                    autoComplete="new-password"
+                    placeholder="Mot de passe"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    className="w-full rounded-xl bg-white/5 border border-white/10 py-3 pl-11 pr-4 text-white placeholder:text-white/40 focus:outline-none focus:border-[#0065BD] focus:ring-2 focus:ring-[#0065BD]/30 transition"
+                    minLength={6}
+                    required
+                  />
+                </div>
+
+                <div className="relative">
+                  <Lock className="absolute left-4 top-3.5 text-white/40" size={18} />
+                  <input
+                    type="password"
+                    autoComplete="new-password"
+                    placeholder="Confirmer le mot de passe"
+                    value={confirmPassword}
+                    onChange={(e) => setConfirmPassword(e.target.value)}
+                    className="w-full rounded-xl bg-white/5 border border-white/10 py-3 pl-11 pr-4 text-white placeholder:text-white/40 focus:outline-none focus:border-[#0065BD] focus:ring-2 focus:ring-[#0065BD]/30 transition"
+                    minLength={6}
+                    required
+                  />
+                </div>
+
+                {/* --- SÉLECTION ÉQUIPE --- */}
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[10px] uppercase tracking-[0.4em] text-white/50">Équipe (optionnel)</span>
+                    <span className="text-[10px] uppercase tracking-[0.3em] text-white/40">{selectedTeamLabel}</span>
+                  </div>
+                  <p className="text-xs text-white/60">
+                    Laissez le club attribuer l'équipe ou choisissez-la visuellement.
+                  </p>
+                  
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    {/* Bouton "Affectation Club" (Null) */}
+                    <button
+                      type="button"
+                      onClick={() => setSelectedTeam(null)}
+                      className={`rounded-2xl border p-4 text-left transition-all ${
+                        selectedTeam === null
+                          ? 'border-[#0065BD] bg-[#0065BD]/15 shadow-[0_0_0_1px_rgba(0,101,189,0.4)]'
+                          : 'border-white/10 bg-white/5 hover:border-white/30'
+                      }`}
+                    >
+                      <div className="text-[10px] uppercase tracking-[0.3em] text-white/50">Option</div>
+                      <div className={`${teko.className} text-2xl uppercase mt-2`}>Affectation club</div>
+                      <p className="text-xs text-white/60 mt-2">Le club valide votre équipe.</p>
+                    </button>
+
+                    {/* Loading State */}
+                    {teamsLoading && (
+                      <div className="rounded-2xl border border-white/10 bg-white/5 p-4 text-xs uppercase tracking-[0.3em] text-white/50 flex items-center justify-center">
+                        Chargement...
+                      </div>
+                    )}
+
+                    {/* Liste des équipes */}
+                    {!teamsLoading && !teamsError && teams.map((team) => (
+                        <button
+                          key={team.id}
+                          type="button"
+                          onClick={() => setSelectedTeam(team.id)}
+                          className={`rounded-2xl border p-4 text-left transition-all ${
+                            selectedTeam === team.id
+                              ? 'border-[#0065BD] bg-[#0065BD]/15 shadow-[0_0_0_1px_rgba(0,101,189,0.4)]'
+                              : 'border-white/10 bg-white/5 hover:border-white/30'
+                          }`}
+                        >
+                          <div className="text-[10px] uppercase tracking-[0.3em] text-white/50">{team.short_name || 'Équipe'}</div>
+                          <div className={`${teko.className} text-2xl uppercase mt-2`}>{team.nom}</div>
+                          <p className="text-xs text-white/60 mt-2">Choisir cette équipe</p>
+                        </button>
+                      ))}
+                  </div>
+                </div>
+
+                {/* --- FEEDBACK MESSAGES --- */}
+                {error && (
+                  <div role="alert" className="text-red-300 text-sm text-center bg-red-500/10 border border-red-500/30 p-3 rounded-xl">
+                    {error}
+                  </div>
+                )}
+
+                {success && (
+                  <div role="status" className="text-emerald-200 text-sm text-center bg-emerald-500/10 border border-emerald-500/30 p-3 rounded-xl">
+                    {success}
+                  </div>
+                )}
+
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className={`w-full font-bold py-3 rounded-xl flex items-center justify-center gap-2 uppercase tracking-[0.2em] text-xs transition-all ${
+                    loading
+                      ? 'bg-white/10 text-white/60 cursor-not-allowed'
+                      : 'bg-[#0065BD] text-white hover:bg-white hover:text-[#0065BD]'
+                  }`}
+                >
+                  {loading ? 'Inscription...' : 'Créer le compte'}
+                  {!loading && <ArrowRight size={16} />}
+                </button>
+              </form>
+
+              <div className="text-xs text-white/50 text-center mt-6">
+                Déjà un accès ?{' '}
+                <Link href="/login" className="text-white hover:text-[#0065BD] transition-colors">
+                  Connexion
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  )
+}
 
 --- FICHIER : app\layout.tsx ---
 import type { Metadata } from "next";
@@ -3615,8 +1385,6 @@ export default function RootLayout({
   );
 }
 
--------------------------------------------------
-
 
 --- FICHIER : app\login\page.tsx ---
 'use client'
@@ -3639,12 +1407,49 @@ export default function LoginPage() {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
+  const ensureProfile = async (user: { id: string; user_metadata?: Record<string, any> }) => {
+    const { data: profile, error: profileError } = await supabase
+      .from('profiles')
+      .select('id, equipe_id')
+      .eq('id', user.id)
+      .maybeSingle()
+
+    if (profileError) {
+      console.warn('Erreur chargement profil:', profileError.message)
+      return
+    }
+
+    const equipeId = user.user_metadata?.equipe_id ?? null
+
+    if (!profile) {
+      const { error: insertError } = await supabase
+        .from('profiles')
+        .insert({ id: user.id, equipe_id: equipeId })
+
+      if (insertError) {
+        console.warn('Erreur creation profil:', insertError.message)
+      }
+      return
+    }
+
+    if (profile.equipe_id == null && equipeId) {
+      const { error: updateError } = await supabase
+        .from('profiles')
+        .update({ equipe_id: equipeId })
+        .eq('id', user.id)
+
+      if (updateError) {
+        console.warn('Erreur mise a jour equipe:', updateError.message)
+      }
+    }
+  }
+
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault()
     setLoading(true)
     setError(null)
 
-    const { error } = await supabase.auth.signInWithPassword({
+    const { data, error } = await supabase.auth.signInWithPassword({
       email,
       password,
     })
@@ -3653,6 +1458,9 @@ export default function LoginPage() {
       setError(error.message)
       setLoading(false)
     } else {
+      if (data.user) {
+        await ensureProfile(data.user)
+      }
       router.push('/dashboard')
       router.refresh()
     }
@@ -3777,8 +1585,14 @@ export default function LoginPage() {
                 </button>
               </form>
 
-              <div className="text-xs text-white/50 text-center mt-6">
-                Besoin d'un acces ? Contact club.
+              <div className="text-xs text-white/50 text-center mt-6 space-y-2">
+                <div>Besoin d'un acces ? Contact club.</div>
+                <div>
+                  Pas encore de compte ?{' '}
+                  <Link href="/inscription" className="text-white hover:text-[#0065BD] transition-colors">
+                    Inscription coach
+                  </Link>
+                </div>
               </div>
             </div>
           </div>
@@ -3787,8 +1601,6 @@ export default function LoginPage() {
     </main>
   )
 }
-
--------------------------------------------------
 
 
 --- FICHIER : app\page.tsx ---
@@ -4390,19 +2202,6 @@ export default function Home() {
   )
 }
 
--------------------------------------------------
-
-
---- FICHIER : next-env.d.ts ---
-/// <reference types="next" />
-/// <reference types="next/image-types/global" />
-import "./.next/dev/types/routes.d.ts";
-
-// NOTE: This file should not be edited
-// see https://nextjs.org/docs/app/api-reference/config/typescript for more information.
-
--------------------------------------------------
-
 
 --- FICHIER : next.config.ts ---
 /** @type {import('next').NextConfig} */
@@ -4418,8 +2217,6 @@ const nextConfig = {
 };
 
 export default nextConfig;
--------------------------------------------------
-
 
 --- FICHIER : package.json ---
 {
@@ -4430,10 +2227,7 @@ export default nextConfig;
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint",
-    "bmad:refresh": "bmad-method install -f -i codex",
-    "bmad:list": "bmad-method list:agents",
-    "bmad:validate": "bmad-method validate"
+    "lint": "eslint"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.87.1",
@@ -4459,145 +2253,6 @@ export default nextConfig;
   }
 }
 
--------------------------------------------------
-
-
---- FICHIER : README.md ---
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
-
-## Getting Started
-
-First, run the development server:
-
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-
--------------------------------------------------
-
-
---- FICHIER : scraper.js ---
-const axios = require('axios');
-const cheerio = require('cheerio');
-const fs = require('fs');
-
-const URL_CLUB = 'https://epreuves.fff.fr/competition/club/565140-groupement-bruche-ackerland/club';
-
-async function recupererMatchs() {
-  console.log("🕵️‍♂️ Le robot met son déguisement et entre sur le site...");
-
-  try {
-    // ON AJOUTE LE DÉGUISEMENT ICI (HEADERS)
-    const { data } = await axios.get(URL_CLUB, {
-      headers: {
-        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
-        'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8',
-        'Accept-Language': 'fr-FR,fr;q=0.9,en-US;q=0.8,en;q=0.7',
-      }
-    });
-
-    const $ = cheerio.load(data);
-    let matchsCSV = "adversaire,competition,date_match,lieu,equipe_gba\n";
-    let count = 0;
-
-    // Analyse simplifiée pour trouver le prochain match visible
-    $('.match-result-block').each((i, element) => {
-        // Pour faire simple, on extrait juste les noms bruts pour l'instant
-        const equipe1 = $(element).find('.team-1 .name').text().trim();
-        const equipe2 = $(element).find('.team-2 .name').text().trim();
-        const infoDate = $(element).find('.date').text().trim(); // ex: sam. 13 déc. 2025
-        const infoHeure = $(element).find('.time').text().trim(); // ex: 13h15
-        
-        // On force une date propre pour que Supabase accepte (A ajuster selon le vrai calendrier)
-        // Ici je mets le 13 décembre par défaut pour que ça marche tout de suite
-        const datePropre = "2025-12-13 13:15:00"; 
-
-        const isDomicile = equipe1.includes('GBA') || equipe1.includes('BRUCHE');
-        const adversaire = isDomicile ? equipe2 : equipe1;
-        const lieu = isDomicile ? 'Domicile' : 'Extérieur';
-        const equipeGBA = "GBA U15F"; // Déduit du site
-
-        matchsCSV += `"${adversaire}","U15 D2","${datePropre}","${lieu}","${equipeGBA}"\n`;
-        count++;
-    });
-
-    fs.writeFileSync('matchs_gba.csv', matchsCSV);
-    console.log(`✅ SUCCÈS ! ${count} matchs récupérés dans 'matchs_gba.csv'.`);
-
-  } catch (error) {
-    console.error("❌ Toujours bloqué :", error.message);
-  }
-}
-
-recupererMatchs();
--------------------------------------------------
-
-
---- FICHIER : tsconfig.json ---
-{
-  "compilerOptions": {
-    "target": "ES2017",
-    "lib": ["dom", "dom.iterable", "esnext"],
-    "allowJs": true,
-    "skipLibCheck": true,
-    "strict": true,
-    "noEmit": true,
-    "esModuleInterop": true,
-    "module": "esnext",
-    "moduleResolution": "bundler",
-    "resolveJsonModule": true,
-    "isolatedModules": true,
-    "jsx": "react-jsx",
-    "incremental": true,
-    "plugins": [
-      {
-        "name": "next"
-      }
-    ],
-    "paths": {
-      "@/*": ["./*"]
-    }
-  },
-  "include": [
-    "next-env.d.ts",
-    "**/*.ts",
-    "**/*.tsx",
-    ".next/types/**/*.ts",
-    ".next/dev/types/**/*.ts",
-    "**/*.mts"
-  ],
-  "exclude": ["node_modules"]
-}
-
--------------------------------------------------
-
 
 --- FICHIER : utils\supabase.ts ---
 import { createClient } from '@supabase/supabase-js'
@@ -4606,4 +2261,4 @@ const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!
 const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
 
 export const supabase = createClient(supabaseUrl, supabaseKey)
--------------------------------------------------
+

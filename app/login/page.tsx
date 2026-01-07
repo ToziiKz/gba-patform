@@ -1,11 +1,13 @@
 'use client'
+
 import { useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { Lock, Mail, ArrowRight, Sparkles, Shield, Flame, Crown } from 'lucide-react'
 import { Teko, Inter, Cinzel } from 'next/font/google'
-import { supabase } from '@/utils/supabase'
+// MODIFICATION ICI : On importe le createClient du navigateur
+import { createClient } from '@/utils/supabase/client'
 
 const teko = Teko({ subsets: ['latin'], weight: ['300', '400', '500', '600', '700'] })
 const inter = Inter({ subsets: ['latin'] })
@@ -13,17 +15,60 @@ const cinzel = Cinzel({ subsets: ['latin'], weight: ['400', '600', '700'] })
 
 export default function LoginPage() {
   const router = useRouter()
+  
+  // MODIFICATION ICI : On initialise le client qui gère les cookies
+  const supabase = createClient()
+
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
+
+  const ensureProfile = async (user: { id: string; user_metadata?: Record<string, any> }) => {
+    // Cette fonction utilise maintenant le bon client 'supabase' défini plus haut
+    const { data: profile, error: profileError } = await supabase
+      .from('profiles')
+      .select('id, equipe_id')
+      .eq('id', user.id)
+      .maybeSingle()
+
+    if (profileError) {
+      console.warn('Erreur chargement profil:', profileError.message)
+      return
+    }
+
+    const equipeId = user.user_metadata?.equipe_id ?? null
+
+    if (!profile) {
+      const { error: insertError } = await supabase
+        .from('profiles')
+        .insert({ id: user.id, equipe_id: equipeId })
+
+      if (insertError) {
+        console.warn('Erreur creation profil:', insertError.message)
+      }
+      return
+    }
+
+    if (profile.equipe_id == null && equipeId) {
+      const { error: updateError } = await supabase
+        .from('profiles')
+        .update({ equipe_id: equipeId })
+        .eq('id', user.id)
+
+      if (updateError) {
+        console.warn('Erreur mise a jour equipe:', updateError.message)
+      }
+    }
+  }
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault()
     setLoading(true)
     setError(null)
 
-    const { error } = await supabase.auth.signInWithPassword({
+    // Connexion avec le client navigateur -> Dépose le cookie
+    const { data, error } = await supabase.auth.signInWithPassword({
       email,
       password,
     })
@@ -32,8 +77,12 @@ export default function LoginPage() {
       setError(error.message)
       setLoading(false)
     } else {
-      router.push('/dashboard')
+      if (data.user) {
+        await ensureProfile(data.user)
+      }
+      // Vital : Rafraîchir pour que le Middleware voie le cookie
       router.refresh()
+      router.push('/dashboard') // Ou '/admin' selon ta préférence
     }
   }
 
@@ -156,8 +205,14 @@ export default function LoginPage() {
                 </button>
               </form>
 
-              <div className="text-xs text-white/50 text-center mt-6">
-                Besoin d'un acces ? Contact club.
+              <div className="text-xs text-white/50 text-center mt-6 space-y-2">
+                <div>Besoin d'un acces ? Contact club.</div>
+                <div>
+                  Pas encore de compte ?{' '}
+                  <Link href="/inscription" className="text-white hover:text-[#0065BD] transition-colors">
+                    Inscription coach
+                  </Link>
+                </div>
               </div>
             </div>
           </div>

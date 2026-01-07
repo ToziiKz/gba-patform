@@ -422,7 +422,7 @@ export default function Home() {
               <div className="relative z-10">
                 <div className="text-[10px] uppercase tracking-[0.3em] text-white/50">GBA</div>
                 <div className={`${teko.className} text-4xl md:text-6xl uppercase text-white mt-2`}>
-                  {match?.equipe_gba || 'GBA'}
+                  {match?.equipe_dom || 'GBA'}
                 </div>
               </div>
             </div>
@@ -439,7 +439,7 @@ export default function Home() {
               <div className="relative z-10">
                 <div className="text-[10px] uppercase tracking-[0.3em] text-white/50">Adversaire</div>
                 <div className={`${teko.className} text-4xl md:text-6xl uppercase text-white mt-2`}>
-                  {match?.adversaire || 'Adversaire a confirmer'}
+                  {match?.equipe_ext || 'Adversaire a confirmer'}
                 </div>
               </div>
             </div>

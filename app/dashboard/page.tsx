@@ -1,5 +1,6 @@
-'use client'
+import { redirect } from 'next/navigation'
 
-import EffectifPage from './effectif/page'
-
-export default EffectifPage
+export default function DashboardHome() {
+  // Redirection automatique et instantanée vers l'onglet principal
+  redirect('/dashboard/effectif')
+}
