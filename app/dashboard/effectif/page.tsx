@@ -4,17 +4,10 @@ import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-// MODIFICATION 1 : On utilise le bon client navigateur
 import { createClient } from '@/utils/supabase/client'
 import {
-  ArrowLeft,
-  Shield,
-  TrendingUp,
-  User,
-  Users,
-  Lock,
-  Eye,
-  LogOut
+  ArrowLeft, Users, Lock, Eye, LogOut, AlertTriangle, 
+  X, CheckCircle2, AlertCircle, Save, User, Tag, Layers, Shield
 } from 'lucide-react'
 import { Teko, Inter, Cinzel } from 'next/font/google'
 import { motion, useMotionTemplate, useMotionValue } from 'framer-motion'
@@ -23,133 +16,150 @@ const teko = Teko({ subsets: ['latin'], weight: ['400', '500', '600', '700'] })
 const inter = Inter({ subsets: ['latin'] })
 const cinzel = Cinzel({ subsets: ['latin'], weight: ['400', '600', '700'] })
 
-// --- COMPOSANT CARTE JOUEUR (Inchangé) ---
-function PlayerCard({ joueur }: { joueur: any }) {
-  const mouseX = useMotionValue(0)
-  const mouseY = useMotionValue(0)
+// --- TYPE MISE À JOUR ---
+type PlayerForm = {
+    id?: number
+    nom: string
+    prenom: string
+    categorie: string
+    sous_categorie: string
+    equipe_id?: string | number | null
+    numero?: string 
+    poste?: string
+}
 
-  const teamLabel = joueur.equipes?.nom || joueur.equipes?.short_name || ''
-  const categoryLabel = joueur['sous-categorie'] || ''
-
-  function handleMouseMove({ currentTarget, clientX, clientY }: any) {
-    const { left, top } = currentTarget.getBoundingClientRect()
-    mouseX.set(clientX - left)
-    mouseY.set(clientY - top)
-  }
-
-  return (
-    <div
-      className="group relative rounded-2xl border border-slate-200 bg-white/80 shadow-[0_10px_30px_rgba(15,23,42,0.08)] overflow-hidden"
-      onMouseMove={handleMouseMove}
-    >
-      <motion.div
-        className="pointer-events-none absolute -inset-px rounded-2xl opacity-0 transition duration-300 group-hover:opacity-100"
-        style={{
-          background: useMotionTemplate`
-            radial-gradient(
-              520px circle at ${mouseX}px ${mouseY}px,
-              rgba(0, 101, 189, 0.18),
-              transparent 70%
-            )
-          `,
-        }}
-      />
-
-      <div className="relative h-full p-6 flex flex-col justify-between">
-        <div className="flex justify-between items-start">
-          <div className="flex flex-col">
-            {(teamLabel || categoryLabel) && (
-                <div className="flex items-center gap-2 mb-1">
-                    {teamLabel && (
-                        <span className="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-[9px] font-bold text-slate-500 uppercase tracking-wider">
-                            {teamLabel}
-                        </span>
-                    )}
-                    {categoryLabel && (
-                        <span className="text-[9px] font-bold text-[#0065BD] uppercase tracking-wider">
-                            {categoryLabel}
-                        </span>
-                    )}
-                </div>
-            )}
-            <span className="text-[10px] font-bold text-[#0065BD] uppercase tracking-[0.3em] mb-2">
-              {joueur.poste || 'Joueur'}
-            </span>
-            <h3 className={`${teko.className} text-3xl font-medium text-slate-900 leading-none uppercase tracking-wide`}>
-              {joueur.nom}
-            </h3>
-            <p className="text-xs text-slate-500 font-medium uppercase tracking-widest">
-              {joueur.prenom}
-            </p>
-          </div>
-          <div className="w-10 h-10 rounded-full border border-slate-200 flex items-center justify-center bg-white/80">
-            <span className={`${teko.className} text-lg pt-1 text-slate-700`}>{joueur.note_globale || '-'}</span>
-          </div>
-        </div>
-
-        <div className="relative mt-6 h-28 flex items-center justify-center">
-          <div
-            className={`${teko.className} absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[9rem] font-bold text-transparent opacity-15 select-none pointer-events-none`}
-            style={{ WebkitTextStroke: '2px rgba(15,23,42,0.12)' }}
-          >
-            {joueur.numero || '--'}
-          </div>
-          <div className="relative z-10 w-20 h-20 bg-gradient-to-b from-white to-slate-100 rounded-full flex items-center justify-center border border-slate-200 shadow-xl group-hover:scale-110 transition-transform duration-500 overflow-hidden">
-              {joueur.photo_url ? (
-                  <Image src={joueur.photo_url} alt={joueur.nom} fill className="object-cover" />
-              ) : (
-                  <User size={36} className="text-slate-500" />
+function PlayerCard({ joueur, onClick }: { joueur: any, onClick: () => void }) {
+    const mouseX = useMotionValue(0)
+    const mouseY = useMotionValue(0)
+  
+    const teamLabel = joueur.equipes?.nom || joueur.equipes?.short_name || ''
+    const categoryLabel = joueur.sous_categorie || joueur.categorie || ''
+  
+    function handleMouseMove({ currentTarget, clientX, clientY }: any) {
+      const { left, top } = currentTarget.getBoundingClientRect()
+      mouseX.set(clientX - left)
+      mouseY.set(clientY - top)
+    }
+  
+    return (
+      <div
+        onClick={onClick}
+        className="group relative rounded-2xl border border-slate-200 bg-white/80 shadow-[0_10px_30px_rgba(15,23,42,0.08)] overflow-hidden cursor-pointer hover:border-[#0065BD]/50 transition-colors"
+        onMouseMove={handleMouseMove}
+      >
+        <motion.div
+          className="pointer-events-none absolute -inset-px rounded-2xl opacity-0 transition duration-300 group-hover:opacity-100"
+          style={{
+            background: useMotionTemplate`
+              radial-gradient(
+                520px circle at ${mouseX}px ${mouseY}px,
+                rgba(0, 101, 189, 0.18),
+                transparent 70%
+              )
+            `,
+          }}
+        />
+  
+        <div className="relative h-full p-6 flex flex-col justify-between">
+          <div className="flex justify-between items-start">
+            <div className="flex flex-col">
+              {(teamLabel || categoryLabel) && (
+                  <div className="flex items-center gap-2 mb-1">
+                      {teamLabel && (
+                          <span className="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-[9px] font-bold text-slate-500 uppercase tracking-wider">
+                              {teamLabel}
+                          </span>
+                      )}
+                      {categoryLabel && (
+                          <span className="text-[9px] font-bold text-[#0065BD] uppercase tracking-wider">
+                              {categoryLabel}
+                          </span>
+                      )}
+                  </div>
               )}
+              <span className="text-[10px] font-bold text-[#0065BD] uppercase tracking-[0.3em] mb-2">
+                {joueur.poste || 'Joueur'}
+              </span>
+              <h3 className={`${teko.className} text-3xl font-medium text-slate-900 leading-none uppercase tracking-wide`}>
+                {joueur.nom}
+              </h3>
+              <p className="text-xs text-slate-500 font-medium uppercase tracking-widest">
+                {joueur.prenom}
+              </p>
+            </div>
+            <div className="w-10 h-10 rounded-full border border-slate-200 flex items-center justify-center bg-white/80">
+              <span className={`${teko.className} text-lg pt-1 text-slate-700`}>{joueur.note_globale || '-'}</span>
+            </div>
           </div>
-        </div>
-
-        <div className="mt-4 pt-4 border-t border-slate-200 grid grid-cols-3 gap-2 text-center">
-          <div className="flex flex-col">
-            <span className="text-[9px] uppercase text-slate-400 tracking-widest">Vitesse</span>
-            <span className="text-slate-900 font-bold text-sm">-</span>
-          </div>
-          <div className="flex flex-col">
-            <span className="text-[9px] uppercase text-slate-400 tracking-widest">Tir</span>
-            <span className="text-slate-900 font-bold text-sm">-</span>
-          </div>
-          <div className="flex flex-col">
-            <span className="text-[9px] uppercase text-slate-400 tracking-widest">Phys</span>
-            <span className="text-slate-900 font-bold text-sm">-</span>
+  
+          <div className="relative mt-6 h-28 flex items-center justify-center">
+            <div className={`${teko.className} absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[9rem] font-bold text-transparent opacity-15 select-none pointer-events-none`}
+              style={{ WebkitTextStroke: '2px rgba(15,23,42,0.12)' }}>
+              {joueur.numero || '--'}
+            </div>
+            <div className="relative z-10 w-20 h-20 bg-gradient-to-b from-white to-slate-100 rounded-full flex items-center justify-center border border-slate-200 shadow-xl group-hover:scale-110 transition-transform duration-500 overflow-hidden">
+                {joueur.photo_url ? (
+                    <Image src={joueur.photo_url} alt={joueur.nom} fill className="object-cover" />
+                ) : (
+                    <User size={36} className="text-slate-500" />
+                )}
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  )
-}
+    )
+  }
 
-// --- PAGE PRINCIPALE ---
+
 export default function EffectifPage() {
   const router = useRouter()
-  // MODIFICATION 2 : Initialisation du client local
   const supabase = createClient()
 
+  // STATES
   const [joueurs, setJoueurs] = useState<any[]>([])
   const [loading, setLoading] = useState(true)
   const [teamInfo, setTeamInfo] = useState<any>(null)
+  const [allTeams, setAllTeams] = useState<any[]>([]) // Pour l'Admin
+
+  // Listes dynamiques pour les dropdowns
+  const [categoriesList, setCategoriesList] = useState<string[]>([])
+  const [subCategoriesList, setSubCategoriesList] = useState<string[]>([])
+
   const [isLocked, setIsLocked] = useState(false)
   const [isAdminMode, setIsAdminMode] = useState(false)
   const [userEmail, setUserEmail] = useState<string>('')
+  const [currentUserId, setCurrentUserId] = useState<string | null>(null)
+  
+  // STATES MODALE
+  const [isModalOpen, setIsModalOpen] = useState(false)
+  const [formData, setFormData] = useState<PlayerForm>({ nom: '', prenom: '', categorie: '', sous_categorie: '', equipe_id: '' })
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [notification, setNotification] = useState<{msg: string, type: 'success' | 'error'} | null>(null)
+  
+  const [timeoutError, setTimeoutError] = useState(false)
 
   useEffect(() => {
+    let isMounted = true;
+    const safetyTimer = setTimeout(() => {
+        if (isMounted) {
+            setLoading(false);
+            setTimeoutError(true);
+        }
+    }, 5000);
+
     async function getMySquad() {
       try {
-        setLoading(true)
+        const { data: { user }, error: authError } = await supabase.auth.getUser()
         
-        // Ce client local (supabase) sait lire les cookies, donc il trouvera l'user
-        const { data: { user } } = await supabase.auth.getUser()
-        
-        if (!user) {
-            // Pas de redirect violent pour éviter la boucle infinie
-            setLoading(false)
+        if (authError || !user) {
+            if (isMounted) setLoading(false);
             return
         }
         
-        setUserEmail(user.email || '')
+        if (isMounted) {
+            setUserEmail(user.email || '')
+            setCurrentUserId(user.id)
+        }
 
         const { data: profile, error: profileError } = await supabase
           .from('profiles')
@@ -157,42 +167,52 @@ export default function EffectifPage() {
           .eq('id', user.id)
           .single()
 
-        if (profileError || !profile) {
-          console.error("Problème profil:", profileError)
+        if (profileError) console.error("Erreur Profil:", profileError);
+
+        if (profile && profile.est_valide === false) {
+          if (isMounted) { setIsLocked(true); setLoading(false); }
           return
         }
 
-        if (profile.est_valide === false) {
-          setIsLocked(true)
-          setLoading(false)
-          return
-        }
+        let playersData: any[] = []
 
-        if (profile.role === 'admin') {
-            setIsAdminMode(true)
-            const { data: allPlayers, error: adminError } = await supabase
+        // --- CAS ADMIN ---
+        if (profile && profile.role === 'admin') {
+            if (isMounted) setIsAdminMode(true)
+            
+            // 1. Charger TOUS les joueurs
+            const { data: allPlayers } = await supabase
                 .from('joueurs')
                 .select('*, equipes(nom, short_name)')
                 .order('equipe_id', { ascending: true })
                 .order('nom', { ascending: true })
+            
+            playersData = allPlayers || []
 
-            if (adminError) console.error("Erreur Admin:", adminError)
-            else setJoueurs(allPlayers || [])
+            // 2. Charger TOUTES les équipes pour le select
+            const { data: teamsList } = await supabase
+                .from('equipes')
+                .select('id, nom, short_name')
+                .order('nom')
 
-            setTeamInfo({ nom: 'Vue Globale Club', short_name: 'ADMIN' })
+            if (isMounted) {
+                setTeamInfo({ id: null, nom: 'Vue Globale Club', short_name: 'ADMIN' })
+                setAllTeams(teamsList || [])
+            }
 
-        } else {
+        } 
+        // --- CAS COACH ---
+        else if (profile) {
             const myTeamId = profile.equipe_id
             
             if (myTeamId) {
-                const { data: myPlayers, error: playersError } = await supabase
+                const { data: myPlayers } = await supabase
                     .from('joueurs')
                     .select('*, equipes(nom, short_name)')
                     .eq('equipe_id', myTeamId)
                     .order('nom', { ascending: true })
 
-                if (playersError) console.error("Erreur joueurs:", playersError)
-                else setJoueurs(myPlayers || [])
+                playersData = myPlayers || []
 
                 const { data: teamData } = await supabase
                     .from('equipes') 
@@ -200,57 +220,155 @@ export default function EffectifPage() {
                     .eq('id', myTeamId)
                     .single()
                 
-                if (teamData) setTeamInfo(teamData)
-            } else {
-                console.warn("Ce coach n'a pas d'équipe.")
+                if (isMounted && teamData) setTeamInfo(teamData)
             }
+        }
+
+        // --- TRAITEMENT COMMUN : Extraction des catégories existantes ---
+        if (isMounted) {
+            setJoueurs(playersData)
+
+            // Extraction des valeurs uniques (Set) + Tri
+            const uniqueCats = Array.from(new Set(playersData.map((p: any) => p.categorie).filter(Boolean))).sort() as string[]
+            const uniqueSubCats = Array.from(new Set(playersData.map((p: any) => p.sous_categorie).filter(Boolean))).sort() as string[]
+            
+            setCategoriesList(uniqueCats)
+            setSubCategoriesList(uniqueSubCats)
         }
 
       } catch (error) {
         console.error("Crash complet:", error)
       } finally {
-        setLoading(false)
+        if (isMounted) {
+            setLoading(false)
+            clearTimeout(safetyTimer)
+        }
       }
     }
-    
     getMySquad()
+    return () => { isMounted = false; clearTimeout(safetyTimer); }
   }, [])
 
-  // MODIFICATION 3 : La déconnexion fonctionne maintenant car elle utilise le bon client
   const handleSignOut = async () => {
     await supabase.auth.signOut()
-    router.refresh() // Rafraîchit le routeur pour que le Middleware voie que le cookie est parti
+    router.refresh()
     router.push('/')
   }
 
-  // --- RENDU BLOCAGE (Si compte non validé) ---
+  // --- LOGIQUE MODALE ---
+  const openNewPlayer = () => {
+    setFormData({ nom: '', prenom: '', categorie: '', sous_categorie: '', equipe_id: '' }) 
+    setIsModalOpen(true)
+    setNotification(null)
+  }
+
+  const openEditPlayer = (joueur: any) => {
+    setFormData({ 
+        id: joueur.id,
+        nom: joueur.nom, 
+        prenom: joueur.prenom,
+        categorie: joueur.categorie || '',
+        sous_categorie: joueur.sous_categorie || '',
+        equipe_id: joueur.equipe_id || ''
+    })
+    setIsModalOpen(true)
+    setNotification(null)
+  }
+
+  // --- LOGIQUE SAUVEGARDE ---
+  const handleSave = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setIsSubmitting(true)
+
+    try {
+        const targetTeamId = isAdminMode ? formData.equipe_id : teamInfo?.id
+
+        if (!targetTeamId) {
+            throw new Error("Veuillez assigner une équipe à ce joueur.")
+        }
+
+        const payload = {
+            nom: formData.nom.toUpperCase(),
+            prenom: formData.prenom,
+            categorie: formData.categorie,
+            sous_categorie: formData.sous_categorie,
+            numero: null, 
+            poste: null,  
+            equipe_id: targetTeamId 
+        }
+
+        if (isAdminMode) {
+             let error;
+             if (formData.id) {
+                 const { error: err } = await supabase.from('joueurs').update(payload).eq('id', formData.id)
+                 error = err
+             } else {
+                 const { error: err } = await supabase.from('joueurs').insert(payload)
+                 error = err
+             }
+             if (error) throw error
+             setNotification({ msg: "Mise à jour effectuée (Mode Admin).", type: 'success' })
+             setTimeout(() => { window.location.reload() }, 1000)
+             return
+        }
+
+        // Cas Coach
+        if (!currentUserId) throw new Error("Session invalide. Rechargez la page.")
+        
+        const typeAction = formData.id ? 'MODIFICATION' : 'CREATION'
+        const requestPayload = {
+            type: typeAction,
+            statut: 'EN_ATTENTE',
+            coach_id: currentUserId,
+            equipe_id: targetTeamId, 
+            joueur_id: formData.id || null,
+            donnees: payload
+        }
+
+        const { error } = await supabase.from('demandes_joueurs').insert(requestPayload)
+        if (error) throw error
+
+        setNotification({ 
+            msg: "Demande envoyée à l'admin pour validation.", 
+            type: 'success' 
+        })
+        setTimeout(() => { setIsModalOpen(false); setNotification(null) }, 2000)
+
+    } catch (error: any) {
+        setNotification({ msg: "Erreur : " + error.message, type: 'error' })
+    } finally {
+        setIsSubmitting(false)
+    }
+  }
+
+  // ... (Rendus de secours)
+  if (timeoutError && loading === false && joueurs.length === 0 && !teamInfo) {
+      return (
+        <main className={`min-h-screen flex items-center justify-center bg-[#f7f5ef] text-slate-900 ${inter.className}`}>
+            <div className="text-center p-8">
+                <AlertTriangle className="text-amber-500 w-12 h-12 mx-auto mb-4" />
+                <h2 className={`${teko.className} text-3xl uppercase`}>Connexion lente</h2>
+                <button onClick={() => window.location.reload()} className="bg-[#0065BD] text-white px-6 py-2 rounded-lg font-bold uppercase text-xs">Réessayer</button>
+            </div>
+        </main>
+      )
+  }
+
   if (isLocked) {
     return (
       <main className={`min-h-screen flex items-center justify-center bg-[#0a0a0a] text-white ${inter.className}`}>
-        <div className="max-w-md text-center p-8 border border-white/10 rounded-2xl bg-white/5 backdrop-blur-md relative overflow-hidden">
-            <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-amber-500 to-transparent opacity-50"></div>
-            <div className="w-20 h-20 bg-amber-500/10 rounded-full flex items-center justify-center mx-auto mb-6 border border-amber-500/20 shadow-[0_0_30px_rgba(245,158,11,0.2)]">
-                <Lock className="text-amber-500" size={36} />
-            </div>
-            <h1 className={`${teko.className} text-5xl uppercase mb-2 tracking-wide`}>Accès en attente</h1>
-            <p className="text-slate-400 mb-8 leading-relaxed text-sm">
-                Compte créé. En attente de validation admin.
-            </p>
-            <div className="flex flex-col gap-3">
-                <div className="text-[10px] uppercase tracking-[0.3em] text-amber-500/60 font-bold border-t border-white/5 pt-6">
-                    Groupement Bruche Ackerland
-                </div>
-                <button onClick={handleSignOut} className="text-xs text-red-400 hover:text-red-300 transition-colors mt-2">
-                    Se déconnecter
-                </button>
-            </div>
+        <div className="max-w-md text-center p-8 border border-white/10 rounded-2xl bg-white/5 backdrop-blur-md">
+            <Lock className="text-amber-500 mx-auto mb-6" size={36} />
+            <h1 className={`${teko.className} text-5xl uppercase mb-2`}>Accès en attente</h1>
+            <p className="text-slate-400 mb-8 text-sm">Compte créé. En attente de validation admin.</p>
+            <button onClick={handleSignOut} className="text-xs text-red-400 underline">Se déconnecter</button>
         </div>
       </main>
     )
   }
 
-  // --- RENDU PRINCIPAL ---
   return (
+    <>
     <main className={`min-h-screen relative overflow-hidden bg-[#f7f5ef] text-slate-900 ${inter.className} selection:bg-[#0065BD] selection:text-white`}>
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute inset-0 bg-gradient-to-b from-[#f7f5ef] via-[#eef3ff] to-[#f7f2ea]"></div>
@@ -274,24 +392,16 @@ export default function EffectifPage() {
               </h1>
               <p className={`${cinzel.className} text-slate-600 mt-3 max-w-xl flex items-center gap-2`}>
                 {isAdminMode && <Eye size={16} className="text-[#0065BD]" />}
-                {isAdminMode 
-                  ? 'Vue Super-Admin : Accès complet à tous les effectifs du club.' 
-                  : `Gestion de l'effectif ${teamInfo ? `- Catégorie ${teamInfo.categorie || teamInfo.short_name || ''}` : ''}`
-                }
+                {isAdminMode ? 'Vue Super-Admin : Accès complet.' : `Gestion de l'effectif`}
               </p>
             </div>
           </div>
 
-          {/* --- BLOC INFO USER & DÉCONNEXION --- */}
           <div className="flex flex-col items-end gap-3">
             <div className="flex items-center gap-3 px-5 py-3 bg-white/80 rounded-2xl border border-slate-200 shadow-sm backdrop-blur-sm">
                 <div className="flex flex-col text-right">
-                    <span className="text-[9px] uppercase tracking-widest text-slate-400 font-bold mb-0.5">
-                        Connecté en tant que
-                    </span>
-                    <span className="text-xs font-bold text-[#0065BD]">
-                        {userEmail || 'Chargement...'}
-                    </span>
+                    <span className="text-[9px] uppercase tracking-widest text-slate-400 font-bold mb-0.5">Connecté en tant que</span>
+                    <span className="text-xs font-bold text-[#0065BD]">{userEmail || 'Chargement...'}</span>
                     {teamInfo && (
                         <span className="text-[10px] uppercase tracking-wider text-slate-500 mt-0.5 border-t border-slate-200 pt-0.5">
                              {isAdminMode ? 'Super Admin' : `Staff : ${teamInfo.nom}`}
@@ -299,43 +409,13 @@ export default function EffectifPage() {
                     )}
                 </div>
                 <div className="w-px h-8 bg-slate-200 mx-1"></div>
-                <button 
-                    onClick={handleSignOut}
-                    className="group flex flex-col items-center justify-center text-red-500 hover:text-red-600 transition-colors"
-                    title="Se déconnecter"
-                >
+                <button onClick={handleSignOut} className="group flex flex-col items-center justify-center text-red-500 hover:text-red-600 transition-colors" title="Se déconnecter">
                     <LogOut size={18} className="group-hover:scale-110 transition-transform"/>
                     <span className="text-[8px] uppercase font-bold tracking-widest mt-1 opacity-60 group-hover:opacity-100">Sortir</span>
                 </button>
             </div>
           </div>
-
         </header>
-
-        <section className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="rounded-2xl border border-slate-200 bg-white/80 p-5 shadow-[0_8px_20px_rgba(15,23,42,0.06)]">
-            <div className="text-[10px] uppercase tracking-[0.3em] text-slate-500">
-                {isAdminMode ? 'Total Club' : 'Effectif'}
-            </div>
-            <div className={`${teko.className} text-4xl mt-3 text-slate-900`}>{joueurs.length}</div>
-            <div className="text-sm text-slate-500">Joueurs actifs</div>
-          </div>
-          <div className="rounded-2xl border border-slate-200 bg-white/80 p-5 shadow-[0_8px_20px_rgba(15,23,42,0.06)]">
-            <div className="text-[10px] uppercase tracking-[0.3em] text-slate-500">Presence</div>
-            <div className={`${teko.className} text-4xl mt-3 text-slate-900`}>--%</div>
-            <div className="text-sm text-slate-500">En attente</div>
-          </div>
-          <div className="rounded-2xl border border-slate-200 bg-white/80 p-5 shadow-[0_8px_20px_rgba(15,23,42,0.06)]">
-            <div className="text-[10px] uppercase tracking-[0.3em] text-slate-500">Blessures</div>
-            <div className={`${teko.className} text-4xl mt-3 text-slate-900`}>0</div>
-            <div className="text-sm text-slate-500">Suivi actif</div>
-          </div>
-          <div className="rounded-2xl border border-slate-200 bg-white/80 p-5 shadow-[0_8px_20px_rgba(15,23,42,0.06)]">
-            <div className="text-[10px] uppercase tracking-[0.3em] text-slate-500">Prochain Match</div>
-            <div className={`${teko.className} text-2xl mt-3 text-slate-900 uppercase`}>Dimanche</div>
-            <div className="text-sm text-slate-500">15:00</div>
-          </div>
-        </section>
 
         <section className="mt-14">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
@@ -358,21 +438,25 @@ export default function EffectifPage() {
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-              <div className="border border-dashed border-slate-300 rounded-2xl flex flex-col items-center justify-center p-10 hover:bg-white/70 hover:border-slate-400 transition-all cursor-pointer group min-h-[400px]">
+              
+              <button 
+                 type="button"
+                 onClick={openNewPlayer} 
+                 className="border border-dashed border-slate-300 rounded-2xl flex flex-col items-center justify-center p-10 hover:bg-white/70 hover:border-slate-400 transition-all cursor-pointer group min-h-[400px] w-full"
+              >
                 <div className="w-16 h-16 rounded-full bg-slate-100 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform shadow-inner">
                   <span className="text-4xl text-slate-400 font-light pb-2">+</span>
                 </div>
                 <p className="text-xs uppercase tracking-[0.3em] text-slate-500 group-hover:text-slate-700 font-bold">Ajouter un joueur</p>
-              </div>
+              </button>
 
               {joueurs.length > 0 ? (
                   joueurs.map((joueur) => (
-                    <PlayerCard key={joueur.id} joueur={joueur} />
+                    <PlayerCard key={joueur.id} joueur={joueur} onClick={() => openEditPlayer(joueur)} />
                   ))
               ) : (
                   <div className="col-span-full py-10 text-center text-slate-400 italic">
-                      Aucun joueur trouvé pour cette sélection.
-                      {!isAdminMode && <><br/>Vérifiez que les joueurs ont bien été importés avec le bon ID d'équipe.</>}
+                      Aucun joueur trouvé.
                   </div>
               )}
             </div>
@@ -380,5 +464,118 @@ export default function EffectifPage() {
         </section>
       </div>
     </main>
+
+    {/* --- MODALE --- */}
+    {isModalOpen && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+            <motion.div 
+                initial={{ opacity: 0, scale: 0.95 }} 
+                animate={{ opacity: 1, scale: 1 }}
+                className="bg-white w-full max-w-lg rounded-2xl shadow-2xl overflow-hidden"
+            >
+                <div className="bg-slate-50 px-8 py-6 border-b border-slate-200 flex justify-between items-center">
+                    <div>
+                        <h3 className={`${teko.className} text-3xl uppercase text-slate-900`}>
+                            {formData.id ? 'Modifier Joueur' : 'Nouveau Joueur'}
+                        </h3>
+                        <p className="text-xs text-slate-500 uppercase tracking-wider font-bold">
+                            {isAdminMode ? 'Modification Directe' : 'Demande de validation'}
+                        </p>
+                    </div>
+                    <button onClick={() => setIsModalOpen(false)} className="text-slate-400 hover:text-slate-600"><X size={24}/></button>
+                </div>
+
+                <form onSubmit={handleSave} className="p-8 space-y-5">
+                    
+                    {/* SI ADMIN : SELECTEUR D'ÉQUIPE */}
+                    {isAdminMode && (
+                        <div className="mb-2">
+                             <label className="text-[10px] uppercase tracking-widest text-[#0065BD] font-bold mb-1 block flex items-center gap-1"><Shield size={10}/> Affectation Équipe (Admin)</label>
+                             <select 
+                                required
+                                value={formData.equipe_id || ''}
+                                onChange={e => setFormData({...formData, equipe_id: e.target.value})}
+                                className="w-full bg-blue-50/50 border border-blue-200 rounded-lg p-3 outline-none focus:border-[#0065BD] text-slate-900 uppercase font-bold text-sm appearance-none"
+                             >
+                                <option value="" disabled>-- Choisir une équipe --</option>
+                                {allTeams.map(t => (
+                                    <option key={t.id} value={t.id}>{t.nom}</option>
+                                ))}
+                             </select>
+                        </div>
+                    )}
+
+                    {/* NOM / PRENOM */}
+                    <div className="grid grid-cols-2 gap-4">
+                        <div>
+                            <label className="text-[10px] uppercase tracking-widest text-slate-500 font-bold mb-1 block">Nom</label>
+                            <input 
+                                type="text" required 
+                                className="w-full bg-slate-50 border border-slate-200 rounded-lg p-3 outline-none focus:border-[#0065BD] focus:ring-1 focus:ring-[#0065BD] transition-all font-bold text-slate-900 uppercase"
+                                value={formData.nom} onChange={e => setFormData({...formData, nom: e.target.value})}
+                            />
+                        </div>
+                        <div>
+                            <label className="text-[10px] uppercase tracking-widest text-slate-500 font-bold mb-1 block">Prénom</label>
+                            <input 
+                                type="text" required 
+                                className="w-full bg-slate-50 border border-slate-200 rounded-lg p-3 outline-none focus:border-[#0065BD] focus:ring-1 focus:ring-[#0065BD] transition-all font-medium text-slate-900 capitalize"
+                                value={formData.prenom} onChange={e => setFormData({...formData, prenom: e.target.value})}
+                            />
+                        </div>
+                    </div>
+
+                    {/* LISTES DÉROULANTES DYNAMIQUES */}
+                    <div className="grid grid-cols-2 gap-4">
+                        <div>
+                            <label className="text-[10px] uppercase tracking-widest text-slate-500 font-bold mb-1 block flex items-center gap-1"><Tag size={10}/> Catégorie</label>
+                            <div className="relative">
+                                <select 
+                                    className="w-full bg-slate-50 border border-slate-200 rounded-lg p-3 outline-none focus:border-[#0065BD] focus:ring-1 focus:ring-[#0065BD] transition-all text-slate-900 uppercase appearance-none cursor-pointer"
+                                    value={formData.categorie} 
+                                    onChange={e => setFormData({...formData, categorie: e.target.value})}
+                                >
+                                    <option value="">-- CHOIX --</option>
+                                    {categoriesList.map(cat => <option key={cat} value={cat}>{cat}</option>)}
+                                </select>
+                            </div>
+                        </div>
+                        <div>
+                            <label className="text-[10px] uppercase tracking-widest text-slate-500 font-bold mb-1 block flex items-center gap-1"><Layers size={10}/> Sous-Cat</label>
+                            <div className="relative">
+                                <select 
+                                    className="w-full bg-slate-50 border border-slate-200 rounded-lg p-3 outline-none focus:border-[#0065BD] focus:ring-1 focus:ring-[#0065BD] transition-all text-slate-900 uppercase appearance-none cursor-pointer"
+                                    value={formData.sous_categorie} 
+                                    onChange={e => setFormData({...formData, sous_categorie: e.target.value})}
+                                >
+                                    <option value="">-- CHOIX --</option>
+                                    {subCategoriesList.map(sub => <option key={sub} value={sub}>{sub}</option>)}
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    {notification && (
+                        <div className={`p-3 rounded-lg text-xs font-bold text-center flex items-center justify-center gap-2 ${notification.type === 'success' ? 'bg-emerald-100 text-emerald-700' : 'bg-red-100 text-red-700'}`}>
+                            {notification.type === 'success' ? <CheckCircle2 size={16}/> : <AlertCircle size={16}/>}
+                            {notification.msg}
+                        </div>
+                    )}
+
+                    <div className="pt-4 flex items-center gap-3">
+                        <button 
+                            type="submit" 
+                            disabled={isSubmitting}
+                            className="flex-1 bg-[#0065BD] hover:bg-[#00549e] text-white py-3 rounded-xl font-bold uppercase tracking-widest text-xs transition-all flex items-center justify-center gap-2 shadow-lg shadow-blue-900/10"
+                        >
+                            {isSubmitting ? 'Traitement...' : (isAdminMode ? 'Enregistrer' : 'Envoyer la demande')}
+                            {!isSubmitting && <Save size={16} />}
+                        </button>
+                    </div>
+                </form>
+            </motion.div>
+        </div>
+    )}
+    </>
   )
 }

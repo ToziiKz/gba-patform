@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
-// MODIFICATION ICI : On utilise le client navigateur
 import { createClient } from '@/utils/supabase/client'
 import {
   ShieldAlert,
@@ -18,9 +17,8 @@ import { useRouter } from 'next/navigation'
 const teko = Teko({ subsets: ['latin'], weight: ['400', '600'] })
 const inter = Inter({ subsets: ['latin'] })
 
-export default function AdminPage() {
+export default function AdminCoachsPage() {
   const router = useRouter()
-  // MODIFICATION ICI : On initialise le client
   const supabase = createClient()
 
   const [users, setUsers] = useState<any[]>([])
@@ -33,7 +31,7 @@ export default function AdminPage() {
   }, [])
 
   async function checkAdminAndFetch() {
-    // 1. Vérification Sécurité : Es-tu Admin ?
+    // 1. Qui est connecté ?
     const { data: { user } } = await supabase.auth.getUser()
     
     if (!user) { 
@@ -41,16 +39,21 @@ export default function AdminPage() {
         return 
     }
 
-    // Vérification du profil
+    // 2. GOD MODE : Si c'est toi, on ouvre direct sans vérifier la base
+    if (user.email === 'yoann.lefevre.usi@gmail.com') {
+        setIsAdmin(true)
+        fetchUsers()
+        return
+    }
+
+    // 3. Sinon, on vérifie le rôle en base
     const { data: currentUser } = await supabase
       .from('profiles')
       .select('role')
       .eq('id', user.id)
       .single()
 
-    // Si le rôle n'est pas 'admin' (ou si tu veux autoriser ton email spécifique ici aussi)
-    // Tu peux ajouter : || user.email === 'ton-mail@gmail.com'
-    if (currentUser?.role !== 'admin' && user.email !== process.env.NEXT_PUBLIC_ADMIN_EMAIL) {
+    if (currentUser?.role !== 'admin') {
       router.push('/dashboard')
       return
     }
@@ -60,7 +63,9 @@ export default function AdminPage() {
   }
 
   async function fetchUsers() {
-    // 2. Récupération de TOUS les profils + Nom de l'équipe
+    setLoading(true)
+    // CIBLE : Table 'profiles'
+    // SELECT : On récupère tout + le nom de l'équipe liée
     const { data, error } = await supabase
       .from('profiles')
       .select(`
@@ -69,15 +74,25 @@ export default function AdminPage() {
       `)
       .order('created_at', { ascending: false })
 
-    if (error) console.error('Erreur fetch users:', error)
-    else setUsers(data || [])
+    if (error) {
+        console.error('Erreur fetch users (profiles):', error)
+        // Fallback si la relation equipe plante : on recharge sans l'équipe
+        if (error.code === 'PGRST200') { // Erreur de relation
+             const { data: retryData } = await supabase.from('profiles').select('*')
+             setUsers(retryData || [])
+        }
+    } else {
+        setUsers(data || [])
+    }
     
     setLoading(false)
   }
 
   // Action : Basculer le statut Valide/Bloqué
   async function toggleValidation(userId: string, currentStatus: boolean) {
-    // Optimistic UI update
+    if (!confirm(currentStatus ? "Bloquer cet utilisateur ?" : "Valider cet utilisateur ?")) return
+
+    // Optimistic UI update (Mise à jour visuelle immédiate)
     setUsers(users.map(u => u.id === userId ? { ...u, est_valide: !currentStatus } : u))
 
     const { error } = await supabase
@@ -87,6 +102,7 @@ export default function AdminPage() {
 
     if (error) {
       console.error("Erreur update:", error)
+      alert("Erreur lors de la mise à jour.")
       fetchUsers() // On revient en arrière en cas d'erreur
     }
   }
@@ -118,9 +134,9 @@ export default function AdminPage() {
             </Link>
             <span className="text-xs font-bold text-[#0065BD] uppercase tracking-[0.3em]">Systeme Central</span>
           </div>
-          <h1 className={`${teko.className} text-5xl md:text-6xl uppercase`}>God Mode</h1>
+          <h1 className={`${teko.className} text-5xl md:text-6xl uppercase`}>Gestion des Profils</h1>
           <p className="text-slate-500 max-w-lg">
-            Gestion des accès staff et affectations. Vous avez le contrôle total sur la plateforme.
+            Gérez les accès, les rôles et les validations des coachs et du staff.
           </p>
         </div>
         
@@ -141,19 +157,19 @@ export default function AdminPage() {
            <Search className="absolute left-4 top-3.5 text-white/30" size={18} />
            <input 
              type="text" 
-             placeholder="Rechercher un coach (nom, email)..." 
+             placeholder="Rechercher (nom, email)..." 
              className="w-full bg-white/5 border border-white/10 rounded-xl py-3 pl-12 pr-4 text-sm text-white focus:outline-none focus:border-[#0065BD] transition-colors"
              onChange={(e) => setSearchTerm(e.target.value)}
            />
         </div>
         <div className="flex items-center gap-4 text-sm text-slate-500">
            <span>Total: <strong className="text-white">{users.length}</strong></span>
-           <span>Validés: <strong className="text-emerald-400">{users.filter(u => u.est_valide).length}</strong></span>
-           <span>En attente: <strong className="text-amber-400">{users.filter(u => !u.est_valide).length}</strong></span>
+           <span>Actifs: <strong className="text-emerald-400">{users.filter(u => u.est_valide).length}</strong></span>
+           <span>Bloqués: <strong className="text-amber-400">{users.filter(u => !u.est_valide).length}</strong></span>
         </div>
       </div>
 
-      {/* TABLEAU GOD MODE */}
+      {/* TABLEAU */}
       <div className="max-w-7xl mx-auto bg-white/5 border border-white/10 rounded-2xl overflow-hidden backdrop-blur-sm">
         <div className="overflow-x-auto">
           <table className="w-full text-left">
@@ -171,12 +187,12 @@ export default function AdminPage() {
                 <tr key={user.id} className="hover:bg-white/5 transition-colors group">
                   <td className="p-6">
                     <div className="flex items-center gap-4">
-                      <div className={`w-10 h-10 rounded-full flex items-center justify-center text-lg font-bold ${user.est_valide ? 'bg-[#0065BD]/20 text-[#0065BD]' : 'bg-amber-500/20 text-amber-500'}`}>
-                        {user.prenom?.charAt(0) || user.email?.charAt(0)}
+                      <div className={`w-10 h-10 rounded-full flex items-center justify-center text-lg font-bold uppercase ${user.est_valide ? 'bg-[#0065BD]/20 text-[#0065BD]' : 'bg-amber-500/20 text-amber-500'}`}>
+                        {user.prenom ? user.prenom.charAt(0) : user.email.charAt(0)}
                       </div>
                       <div>
                         <div className="font-bold text-white text-lg font-teko uppercase leading-none mb-1">
-                          {user.prenom} {user.nom}
+                          {user.prenom || 'Sans prénom'} {user.nom || ''}
                         </div>
                         <div className="text-xs text-slate-500">{user.email}</div>
                       </div>
@@ -193,7 +209,7 @@ export default function AdminPage() {
                   </td>
                   <td className="p-6">
                     <span className="text-xs uppercase tracking-wider font-bold text-slate-400">
-                      {user.role}
+                      {user.role || 'N/A'}
                     </span>
                   </td>
                   <td className="p-6">
@@ -202,8 +218,8 @@ export default function AdminPage() {
                         <CheckCircle2 size={14} /> Actif
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-2 text-xs font-bold text-amber-400 uppercase tracking-wider animate-pulse">
-                        <ShieldAlert size={14} /> En attente
+                      <span className="inline-flex items-center gap-2 text-xs font-bold text-amber-400 uppercase tracking-wider">
+                        <ShieldAlert size={14} /> Bloqué
                       </span>
                     )}
                   </td>

@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { Teko, Inter } from 'next/font/google'
-import { Users, Shield, Calendar, Trophy, Settings, Activity, ArrowRight, LogOut, UserCheck } from 'lucide-react'
+import { Users, Shield, Calendar, Trophy, Settings, Activity, ArrowRight, LogOut, UserCheck, Inbox } from 'lucide-react'
 // MODIFICATION : Import du client
 import { createClient } from '@/utils/supabase/client'
 
@@ -36,6 +36,15 @@ export default function AdminDashboard() {
   }
   
   const modules = [
+    {
+      title: "Demandes & Validations",
+      desc: "Valider les créations et modifications de joueurs faites par les coachs.",
+      href: "/admin/demandes",
+      icon: Inbox, // Pense à importer Inbox depuis 'lucide-react' en haut
+      color: "text-amber-500",
+      bg: "group-hover:bg-amber-500/10",
+      border: "group-hover:border-amber-500/50"
+    },
     {
       title: "Joueurs & Effectifs",
       desc: "Gestion du mercato, catégories et fiches joueurs.",

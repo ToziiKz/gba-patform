@@ -1,52 +1,60 @@
 'use client'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef,useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { Zap, ArrowUpRight, ArrowRight, Instagram, Facebook, Twitter, Mail, Sparkles, Shield, Flame, Crown, Target } from 'lucide-react'
 import { Teko, Inter, Cinzel } from 'next/font/google'
-import { motion, useScroll, useTransform, useMotionValue } from 'framer-motion'
+import { motion, useScroll, useTransform, useMotionValue, useMotionTemplate } from 'framer-motion'
 import { supabase } from '@/utils/supabase'
+// --- AJOUT DE L'IMPORT ICI ---
+import CinematicIntro from '@/components/CinematicIntro'
 
 // --- POLICES ---
 const teko = Teko({ subsets: ['latin'], weight: ['300', '400', '500', '600', '700'] })
 const inter = Inter({ subsets: ['latin'] })
 const cinzel = Cinzel({ subsets: ['latin'], weight: ['400', '600', '700'] })
 
-// --- COMPOSANT : BANDE DÉFILANTE (MARQUEE PREMIUM / OUTLINE) ---
-function Marquee({ text }: { text: string }) {
-  return (
-    <div className="relative flex overflow-hidden py-6 bg-black border-y border-white/10 select-none">
-      {/* Fade In/Out sur les côtés */}
-      <div className="absolute left-0 top-0 bottom-0 w-20 bg-gradient-to-r from-black to-transparent z-10"></div>
-      <div className="absolute right-0 top-0 bottom-0 w-20 bg-gradient-to-l from-black to-transparent z-10"></div>
+// --- COMPOSANT : SCROLL FILL BANNER (Version Minimaliste) ---
+function ScrollFillBanner({ text }: { text: string }) {
+  const containerRef = useRef(null)
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start end", "end start"]
+  })
 
-      <div className="animate-marquee whitespace-nowrap flex gap-12 items-center">
-        {[...Array(8)].map((_, i) => (
-          <div key={i} className="flex items-center gap-12">
-            {/* Style Outline : Texte transparent avec contour blanc */}
-            <span 
-                className={`${teko.className} text-6xl md:text-7xl font-bold uppercase tracking-widest text-transparent opacity-40`}
-                style={{ WebkitTextStroke: '1px white' }}
-            >
-              {text}
-            </span>
-            <Zap size={32} className="text-[#0065BD] drop-shadow-[0_0_10px_rgba(0,101,189,0.8)]" fill="currentColor" />
-          </div>
-        ))}
-      </div>
+  // Le masque s'ouvre de 0% à 100% pendant le scroll
+  const maskSize = useTransform(scrollYProgress, [0.3, 0.7], ["0%", "100%"])
+
+  return (
+    <div ref={containerRef} className="relative py-10 bg-[#020202] border-y border-white/5 flex items-center justify-center overflow-hidden">
       
-      <div className="absolute top-0 py-6 animate-marquee2 whitespace-nowrap flex gap-12 items-center">
-        {[...Array(8)].map((_, i) => (
-          <div key={i} className="flex items-center gap-12">
-            <span 
-                className={`${teko.className} text-6xl md:text-7xl font-bold uppercase tracking-widest text-transparent opacity-40`}
-                style={{ WebkitTextStroke: '1px white' }}
+      {/* Fond Glow très léger */}
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(0,101,189,0.08),_transparent_60%)]"></div>
+
+      <div className="relative z-10 w-full px-4 text-center">
+        
+        <div className="relative inline-block">
+            {/* COUCHE 1 : Outline (Contour fin) */}
+            <h2 
+                className={`${teko.className} text-2xl md:text-4xl font-bold uppercase tracking-widest leading-none text-transparent whitespace-nowrap`}
+                style={{ WebkitTextStroke: '1px rgba(255,255,255,0.2)' }}
             >
               {text}
-            </span>
-            <Zap size={32} className="text-[#0065BD] drop-shadow-[0_0_10px_rgba(0,101,189,0.8)]" fill="currentColor" />
-          </div>
-        ))}
+            </h2>
+
+            {/* COUCHE 2 : Plein (Animation de remplissage) */}
+            <motion.div 
+                className="absolute inset-0 flex items-center justify-center pointer-events-none"
+                style={{ 
+                    clipPath: useMotionTemplate`inset(0 ${useTransform(maskSize, (val) => `${100 - parseFloat(val)}%`)} 0 0)` 
+                }}
+            >
+                <h2 className={`${teko.className} text-2xl md:text-4xl font-bold uppercase tracking-widest leading-none text-white whitespace-nowrap drop-shadow-[0_0_10px_rgba(0,101,189,0.4)]`}>
+                    {text}
+                </h2>
+            </motion.div>
+        </div>
+
       </div>
     </div>
   )
@@ -159,33 +167,56 @@ export default function Home() {
   return (
     <main className={`bg-[#020202] text-white overflow-x-hidden ${inter.className}`}>
       
-      {/* --- SECTION 1 : HERO (CONTAINED) --- */}
+      {/* --- AJOUT DE L'INTRO CINÉMATIQUE ICI --- */}
+      <CinematicIntro />
+
+{/* --- SECTION 1 : HERO (CINEMATIC VIDEO) --- */}
       <section className="relative h-[100vh] min-h-[650px] flex flex-col items-center justify-center overflow-hidden bg-[#020202]">
         
-        {/* FOND IMAGE (Hard-Contained) */}
+        {/* FOND VIDÉO PARALLAXE */}
         <motion.div 
             style={{ y: yBg }} 
-            className="absolute -top-[5%] left-0 w-full h-[115%] z-0 pointer-events-none"
+            className="absolute -top-[10%] left-0 w-full h-[120%] z-0 pointer-events-none"
         >
-             <Image 
-                src="/brand/hero.jpg" 
-                alt="GBA Player"
-                fill
-                className="object-cover" 
-                priority
-             />
-             {/* FILTRES + MASQUE NOIR EN BAS */}
-             <div className="absolute inset-0 bg-gradient-to-t from-[#020202] via-[#020202]/70 to-[#0065BD]/20 mix-blend-multiply"></div>
-             {/* Le masque ci-dessous coupe l'image proprement avant le bas */}
-             <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent via-50% to-[#020202] to-90%"></div>
-             <div className="absolute top-[10%] left-[-10%] w-[70vw] h-[70vw] bg-[#0065BD] blur-[180px] rounded-full opacity-50 mix-blend-screen"></div>
-             <div className="absolute -bottom-[25%] right-[-10%] w-[60vw] h-[60vw] bg-white/10 blur-[220px] rounded-full opacity-40 mix-blend-screen animate-[pulse-glow_12s_ease-in-out_infinite]"></div>
-             <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(0,101,189,0.35),_transparent_55%)]"></div>
-             <div className="absolute inset-0 bg-grid opacity-[0.08] mix-blend-overlay"></div>
-             <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-[0.05] mix-blend-overlay"></div>
+             {/* VIDÉO DE FOND */}
+             <video 
+                autoPlay 
+                loop 
+                muted 
+                playsInline 
+                className="w-full h-full object-cover opacity-60" // Opacité réduite pour bien voir le texte
+             >
+                {/* Remplace par ton fichier local quand tu l'auras : /brand/hero.mp4 */}
+                <source src="/brand/hero.mp4" type="video/mp4" />
+                {/* Fallback image si la vidéo ne charge pas */}
+                <Image 
+                    src="/brand/hero.jpg" 
+                    alt="Hero Fallback"
+                    fill
+                    className="object-cover"
+                />
+             </video>
+
+             {/* --- FILTRES CINÉMATIQUES (Indispensables pour la lisibilité) --- */}
+             
+             {/* 1. Assombrissement global pour faire ressortir le blanc */}
+             <div className="absolute inset-0 bg-black/40"></div>
+
+             {/* 2. Dégradé bas vers haut (Fusion avec la section suivante) */}
+             <div className="absolute inset-0 bg-gradient-to-t from-[#020202] via-transparent to-black/60"></div>
+
+             {/* 3. Touches de lumière bleue GBA (Ambiance Cyber) */}
+             <div className="absolute top-[10%] left-[-10%] w-[70vw] h-[70vw] bg-[#0065BD] blur-[150px] rounded-full opacity-30 mix-blend-screen animate-pulse duration-[5000ms]"></div>
+             <div className="absolute bottom-[10%] right-[-10%] w-[60vw] h-[60vw] bg-[#0065BD] blur-[150px] rounded-full opacity-20 mix-blend-screen"></div>
+
+             {/* 4. Texture "Grain" pour l'aspect film */}
+             <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-[0.07] mix-blend-overlay"></div>
+             
+             {/* 5. Grille tactique subtile */}
+             <div className="absolute inset-0 bg-grid opacity-[0.05] mix-blend-overlay"></div>
         </motion.div>
 
-        {/* HEADER */}
+        {/* HEADER (Reste fixe au dessus) */}
         <header className="fixed top-0 left-0 w-full z-50 px-4 py-4 transition-all duration-500">
             <div className="max-w-7xl mx-auto relative flex items-center justify-between h-16 px-6 bg-[#020202]/80 backdrop-blur-xl rounded-full border border-white/10 shadow-[0_0_20px_rgba(0,0,0,0.5)]">
                 <div className="flex-1 flex justify-start">
@@ -194,7 +225,7 @@ export default function Home() {
                     </Link>
                 </div>
                 <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-full flex items-center justify-center py-2">
-                     <Image src="/brand/logo.png" alt="GBA" width={60} height={60} className="h-full w-auto object-contain drop-shadow-2xl hover:scale-105 transition-transform duration-300" />
+                      <Image src="/brand/logo.png" alt="GBA" width={60} height={60} className="h-full w-auto object-contain drop-shadow-2xl hover:scale-105 transition-transform duration-300" />
                 </div>
                 <div className="flex-1 flex justify-end items-center gap-6">
                     <nav className="hidden md:flex items-center gap-5 text-[11px] uppercase tracking-widest font-bold text-white/50">
@@ -202,13 +233,13 @@ export default function Home() {
                         <Link href="/boutique" className="hover:text-[#0065BD] transition-colors">Boutique</Link>
                     </nav>
                     <Link href="/login" className="bg-[#0065BD] text-white px-5 py-2 rounded-full text-[10px] md:text-xs font-bold uppercase tracking-widest shadow-lg shadow-[#0065BD]/10 hover:bg-white hover:text-[#0065BD] transition-all">
-                        Intranet
+                      Accès club
                     </Link>
                 </div>
             </div>
         </header>
 
-        {/* CONTENU HERO */}
+        {/* CONTENU TEXTE HERO (Inchangé mais par dessus la vidéo) */}
         <motion.div style={{ y: yText }} className="relative z-10 flex flex-col items-center w-full px-4 mt-40 md:mt-48">
             <div className="relative w-full text-center">
                 <h1 
@@ -230,10 +261,8 @@ export default function Home() {
                     Porter nos couleurs <ArrowUpRight size={16} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                 </Link>
             </div>
-
         </motion.div>
-      </section> 
-      {/* FIN DE SECTION HERO - IMPORTANT : Tout ce qui suit est EN DESSOUS */}
+      </section>
 
 {/* --- SECTION 2 : BARRE SIGNATURE (LUXE & SOBRIÉTÉ) --- */}
       {/* Fond noir pur, bordures très fines. Pas d'animation brusque. */}
@@ -391,19 +420,34 @@ export default function Home() {
         </div>
       </section>
 
-      <Marquee text="AMATEUR MAIS IMMENSE" />
+      {/* --- SECTION SCROLL FILL --- */}
+<ScrollFillBanner text="FORGER LE CARACTÈRE • RÉVÉLER LE TALENT" />
 
-      {/* --- SECTION 2C : PROCHAIN CHOC --- */}
-      <section className="relative z-10 py-24 px-4 bg-black overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_right,_rgba(0,101,189,0.25),_transparent_60%)]"></div>
-        <div className="absolute inset-0 bg-grid opacity-[0.06]"></div>
-        <div className="absolute -top-[30%] right-[-15%] w-[50vw] h-[50vw] bg-[#0065BD]/30 blur-[180px] rounded-full opacity-70 animate-[pulse-glow_10s_ease-in-out_infinite]"></div>
+      {/* --- SECTION 2C : PROCHAIN CHOC (STADIUM VIBE) --- */}
+      <section className="relative z-10 py-24 px-4 bg-[#020202] overflow-hidden">
+        
+        {/* FOND STADE PREMIUM */}
+        <div className="absolute inset-0 pointer-events-none z-0">
+            {/* IMAGE LOCALE : J'ai augmenté l'opacité à 40% pour qu'on la voie mieux */}
+            <Image 
+                src="/brand/stade.png" 
+                alt="Stadium Atmosphere"
+                fill
+                className="object-cover opacity-40 grayscale scale-105"
+            />
+            {/* FILTRE : J'ai réduit un peu l'opacité du dégradé central (70% au lieu de 85%) */}
+            <div className="absolute inset-0 bg-gradient-to-b from-[#020202] via-[#020202]/70 to-[#020202]"></div>
+            {/* Vignette forte pour assombrir les bords */}
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_transparent_10%,_#020202_90%)]"></div>
+            {/* Touche de bleu GBA subtile au centre */}
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80vw] h-[80vw] bg-[#0065BD]/10 blur-[200px] rounded-full opacity-60"></div>
+        </div>
 
         <div className="max-w-7xl mx-auto relative z-10">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div>
-              <span className="text-[#0065BD] text-xs uppercase tracking-[0.4em]">Prochain choc</span>
-              <h2 className={`${teko.className} text-5xl md:text-7xl font-bold uppercase leading-[0.9]`}>
+              <span className="text-[#0065BD] text-xs uppercase tracking-[0.4em] font-bold">Prochain choc</span>
+              <h2 className={`${teko.className} text-5xl md:text-7xl font-bold uppercase leading-[0.9] text-white drop-shadow-xl`}>
                 Le rendez-vous
               </h2>
             </div>
@@ -413,58 +457,61 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="grid md:grid-cols-[1fr_auto_1fr] gap-6 items-center">
-            <div className="relative group rounded-2xl border border-white/10 bg-white/5 p-6 overflow-hidden">
-              <div className="absolute inset-0 bg-gradient-to-b from-white/10 to-transparent opacity-50"></div>
-              <div className="absolute inset-0 opacity-40">
-                <div className="absolute inset-0 bg-gradient-to-b from-transparent via-white/20 to-transparent animate-[scan_6s_linear_infinite]"></div>
-              </div>
+          <div className="grid md:grid-cols-[1fr_auto_1fr] gap-8 items-center">
+            
+            {/* ÉQUIPE DOMICILE */}
+            <div className="relative group rounded-2xl border border-white/10 bg-black/50 p-8 overflow-hidden backdrop-blur-md transition-all hover:border-[#0065BD]/50 hover:bg-black/70">
+              <div className="absolute inset-0 bg-gradient-to-b from-white/5 to-transparent opacity-50"></div>
               <div className="relative z-10">
-                <div className="text-[10px] uppercase tracking-[0.3em] text-white/50">GBA</div>
-                <div className={`${teko.className} text-4xl md:text-6xl uppercase text-white mt-2`}>
+                <div className="text-[10px] uppercase tracking-[0.3em] text-white/50 mb-2 font-bold">Domicile</div>
+                <div className={`${teko.className} text-5xl md:text-7xl uppercase text-white leading-none`}>
                   {match?.equipe_dom || 'GBA'}
                 </div>
               </div>
             </div>
 
-            <div className={`${teko.className} text-5xl md:text-7xl text-[#0065BD] drop-shadow-[0_0_20px_rgba(0,101,189,0.8)]`}>
-              VS
+            {/* VS CENTRAL */}
+            <div className="flex flex-col items-center justify-center">
+                <div className={`${teko.className} text-6xl md:text-8xl text-transparent bg-clip-text bg-gradient-to-b from-white to-slate-500 drop-shadow-[0_0_30px_rgba(0,101,189,0.6)]`}>
+                VS
+                </div>
             </div>
 
-            <div className="relative group rounded-2xl border border-white/10 bg-white/5 p-6 overflow-hidden">
-              <div className="absolute inset-0 bg-gradient-to-b from-white/10 to-transparent opacity-50"></div>
-              <div className="absolute inset-0 opacity-40">
-                <div className="absolute inset-0 bg-gradient-to-b from-transparent via-white/20 to-transparent animate-[scan_6s_linear_infinite]"></div>
-              </div>
-              <div className="relative z-10">
-                <div className="text-[10px] uppercase tracking-[0.3em] text-white/50">Adversaire</div>
-                <div className={`${teko.className} text-4xl md:text-6xl uppercase text-white mt-2`}>
-                  {match?.equipe_ext || 'Adversaire a confirmer'}
+            {/* ÉQUIPE EXTÉRIEURE */}
+            <div className="relative group rounded-2xl border border-white/10 bg-black/50 p-8 overflow-hidden backdrop-blur-md transition-all hover:border-white/30 hover:bg-black/70">
+              <div className="absolute inset-0 bg-gradient-to-b from-white/5 to-transparent opacity-50"></div>
+              <div className="relative z-10 text-right">
+                <div className="text-[10px] uppercase tracking-[0.3em] text-white/50 mb-2 font-bold">Extérieur</div>
+                <div className={`${teko.className} text-5xl md:text-7xl uppercase text-white leading-none`}>
+                  {match?.equipe_ext || 'Adversaire'}
                 </div>
               </div>
             </div>
           </div>
 
-          <div className="mt-8 grid md:grid-cols-3 gap-4">
-            <div className="rounded-xl border border-white/10 bg-white/5 p-4">
-              <div className="text-[10px] uppercase tracking-[0.3em] text-white/50">Date</div>
-              <div className={`${cinzel.className} text-lg text-white mt-2`}>
-                {matchDateLabel}{matchTimeLabel ? ` • ${matchTimeLabel}` : ''}
-              </div>
+          {/* DÉTAILS DU MATCH (Barre du bas) */}
+          <div className="mt-12 grid md:grid-cols-3 gap-px bg-white/20 rounded-xl overflow-hidden border border-white/10 shadow-2xl">
+            <div className="bg-black/70 backdrop-blur-xl p-6 flex flex-col items-center text-center hover:bg-[#0065BD]/20 transition-colors group">
+              <span className="text-[9px] uppercase tracking-[0.3em] text-white/50 mb-3 font-bold group-hover:text-white/70">Date</span>
+              <span className={`${cinzel.className} text-xl text-white font-bold capitalize`}>
+                {matchDateLabel}
+              </span>
+              <span className="text-sm text-[#0065BD] font-bold mt-1">{matchTimeLabel}</span>
             </div>
-            <div className="rounded-xl border border-white/10 bg-white/5 p-4">
-              <div className="text-[10px] uppercase tracking-[0.3em] text-white/50">Competition</div>
-              <div className={`${cinzel.className} text-lg text-white mt-2`}>
-                {match?.competition || 'Competition a confirmer'}
-              </div>
+            <div className="bg-black/70 backdrop-blur-xl p-6 flex flex-col items-center text-center hover:bg-[#0065BD]/20 transition-colors group border-x border-white/5">
+              <span className="text-[9px] uppercase tracking-[0.3em] text-white/50 mb-3 font-bold group-hover:text-white/70">Compétition</span>
+              <span className={`${cinzel.className} text-xl text-white font-bold`}>
+                {match?.competition || 'Non défini'}
+              </span>
             </div>
-            <div className="rounded-xl border border-white/10 bg-white/5 p-4">
-              <div className="text-[10px] uppercase tracking-[0.3em] text-white/50">Lieu</div>
-              <div className={`${cinzel.className} text-lg text-white mt-2`}>
-                {match?.lieu || 'Lieu a confirmer'}
-              </div>
+            <div className="bg-black/70 backdrop-blur-xl p-6 flex flex-col items-center text-center hover:bg-[#0065BD]/20 transition-colors group">
+              <span className="text-[9px] uppercase tracking-[0.3em] text-white/50 mb-3 font-bold group-hover:text-white/70">Stade</span>
+              <span className={`${cinzel.className} text-xl text-white font-bold`}>
+                {match?.lieu || 'Non défini'}
+              </span>
             </div>
           </div>
+
         </div>
       </section>
 
@@ -537,7 +584,7 @@ export default function Home() {
                   Porter le maillot <ArrowUpRight size={16} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                 </Link>
                 <Link href="/login" className="inline-flex items-center justify-center gap-3 border border-white/20 text-white px-6 py-3 rounded-full text-xs md:text-sm font-bold uppercase tracking-widest hover:border-white hover:bg-white/10 transition-all">
-                  Acces intranet
+                  Accès club
                 </Link>
               </div>
             </div>
